@@ -1,0 +1,25 @@
+# Dependências (instaladas por pacote; cada pacote é uma unidade de instalação independente)
+node_modules/
+
+# Logs e artefatos temporários
+*.log
+*.tgz
+.DS_Store
+Thumbs.db
+
+# Ambiente
+.env
+.env.*
+!.env.example
+
+# Cobertura e builds
+coverage/
+.nyc_output/
+*.tsbuildinfo
+
+# Cache de ferramentas
+.cache/
+.eslintcache
+
+# Estado local de plugins
+.code-security/

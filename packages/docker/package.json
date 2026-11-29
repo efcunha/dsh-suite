@@ -1,0 +1,85 @@
+{
+  "name": "@stardustlc/dsh-docker",
+  "version": "0.5.25",
+  "description": "Plugin de gerenciamento de Docker do DeepSeek Harness: inspeção de contêineres e imagens, diagnóstico por logs, execução sob controle e aprovação do host. Suporta daemon remoto por SSH. Issues e PRs são bem-vindos.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./client": "./lib/update-client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/plugin-icon.webp"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "README.zh.md",
+    "docs",
+    "CHANGELOG.md",
+    "assets/plugin-icon.webp",
+    "locale"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-updates.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "prepublishOnly": "npm run build"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "docker",
+    "container",
+    "devops",
+    "deepseek",
+    "ai-agent",
+    "containers",
+    "容器",
+    "contêiner",
+    "inspeção-de-contêineres"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.3"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/STARDUSTLC666/dsh-docker.git"
+  },
+  "bugs": {
+    "url": "https://github.com/STARDUSTLC666/dsh-docker/issues"
+  },
+  "homepage": "https://github.com/STARDUSTLC666/dsh-docker#readme",
+  "author": "stardustlc",
+  "packageManager": "pnpm@11.7.0",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@stardustlc/dsh-updates": "0.2.11"
+  },
+  "icon": "./assets/plugin-icon.webp"
+}

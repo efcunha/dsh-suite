@@ -1,0 +1,27 @@
+{
+  "name": "dsh-suite",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Suíte de plugins do DeepSeek Harness: code-security, docker, redis e sql reunidos em um único repositório.",
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0"
+  },
+  "scripts": {
+    "build": "npm run build:code-security && npm run build:docker && npm run build:redis && npm run build:sql",
+    "build:code-security": "npm --prefix packages/code-security run build",
+    "build:docker": "npm --prefix packages/docker run build",
+    "build:redis": "npm --prefix packages/redis run build",
+    "build:sql": "npm --prefix packages/sql run build",
+    "typecheck": "npm run typecheck:code-security && npm run typecheck:docker && npm run typecheck:redis && npm run typecheck:sql",
+    "typecheck:code-security": "npm --prefix packages/code-security run typecheck",
+    "typecheck:docker": "npm --prefix packages/docker run typecheck",
+    "typecheck:redis": "npm --prefix packages/redis run typecheck",
+    "typecheck:sql": "npm --prefix packages/sql run typecheck",
+    "test": "npm run test:code-security && npm run test:docker && npm run test:redis && npm run test:sql",
+    "test:code-security": "npm --prefix packages/code-security run test",
+    "test:docker": "npm --prefix packages/docker run test",
+    "test:redis": "npm --prefix packages/redis run test",
+    "test:sql": "npm --prefix packages/sql run test"
+  }
+}

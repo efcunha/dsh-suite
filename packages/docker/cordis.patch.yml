@@ -1,0 +1,46 @@
+# Patch do bundle dsh-docker: insere a linha do plugin de gerenciamento de
+# contêineres no profile.
+# Este patch sobrescreve por id; o usuário deve sobrescrever o config inteiro
+# da linha no cordis.patch.yml do próprio profile (veja o exemplo no README).
+# Sem configuração, o plugin ainda carrega (usa o docker do PATH).
+#
+# Exemplo (no cordis.patch.yml do profile do usuário):
+#   - id: docker
+#     name: '@stardustlc/dsh-docker'
+#     config:
+#       # dockerPath: C:\Program Files\Docker\Docker\resources\bin\docker.exe
+#       timeoutMs: 60000       # tempo limite de cada operação (padrão 60 s, 5 s - 10 min)
+#       # graceMs: 15000       # espera pela saída graciosa do subprocesso após cancelar (padrão 15 s, 1 s - 2 min)
+#       # execApproval: false  # desliga a porta de aprovação do docker_exec (padrão true)
+#       # manageApproval: false # desliga a porta de aprovação de stop/restart/rm (padrão true, não recomendado)
+#
+# Modo remoto (os contêineres rodam em outra máquina, como uma VPS):
+#   - id: docker
+#     name: '@stardustlc/dsh-docker'
+#     config:
+#       remote: true                 # os comandos passam pelo SSH, sem chamar o motor local
+#       remoteHost: admin@86.48.21.112   # host de destino (também aceita remoteHost + remoteUser)
+#       remoteKeyPath: ~/.ssh/id_ed25519_contabo  # caminho da chave privada (aceita ~)
+#       # remotePort: 22            # porta SSH
+#       # remoteBinary: podman      # motor de contêineres remoto (padrão podman)
+#       # remoteCommand:            # prefixo do comando remoto (padrão sudo -n stackctl shell --)
+#       #   - sudo
+#       #   - -n
+#       #   - stackctl
+#       #   - shell
+#       #   - --
+#       timeoutMs: 60000
+#
+- insert:
+    - id: docker
+      name: '@stardustlc/dsh-docker'
+      config:
+        timeoutMs: 60000
+        # VPS CloudPilot: o runtime de contêineres é Podman rootless, visível
+        # apenas dentro do stackctl, então os comandos vão por SSH para a VPS
+        # e o CLI local do Docker não é usado.
+        remote: true
+        remoteHost: admin@86.48.21.112
+        remoteKeyPath: 'C:\Users\ECUNHA\.ssh\id_ed25519_contabo'
+        remoteBinary: podman
+        remoteCommand: ['sudo', '-n', 'stackctl', 'shell', '--']

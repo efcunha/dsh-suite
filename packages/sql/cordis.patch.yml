@@ -1,0 +1,31 @@
+# Patch do pacote de composição dsh-sql: insere a linha do plugin de ferramentas de
+# banco de dados no profile. Este patch sobrescreve por id; o usuário deve sobrescrever
+# o `config` inteiro desta linha no cordis.patch.yml do próprio profile (ver exemplo
+# de configuração no README). Sem configuração o plugin ainda carrega e registra por
+# padrão uma conexão SQLite em memória (visível em sql_list).
+#
+# Exemplo (cordis.patch.yml do profile do usuário):
+#   - id: sql
+#     name: 'dsh-sql'
+#     config:
+#       connections:
+#         - name: local
+#           engine: sqlite
+#           file: E:\data\app.db
+#         - name: prod
+#           engine: postgres
+#           url: postgres://readonly_user@db.internal:5432/app?sslmode=verify-full
+#           ssl: require       # disable / allow / prefer / require / verify-ca / verify-full / boolean / { rejectUnauthorized, ca }
+#           readOnly: true     # trava somente leitura só desta conexão (proíbe escrever nela)
+#       maxRows: 1000          # limite de linhas devolvidas por sql_query (1-10000, padrão 1000)
+#       queryTimeoutMs: 60000  # tempo limite de uma consulta (5 s - 10 min)
+#       execTimeoutMs: 120000  # tempo limite de uma operação de escrita (5 s - 10 min)
+#       readOnly: false        # true desativa sql_exec globalmente
+#       writeApproval: true    # escrita pede aprovação antes (padrão true, aplica na hora)
+#       redactColumns: false   # true ativa o mascaramento embutido de colunas sensíveis; ou liste colunas/regex -> [REDACTED] (aplica na hora)
+#
+- insert:
+    - id: sql
+      name: 'dsh-sql'
+      config:
+        maxRows: 1000

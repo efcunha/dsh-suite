@@ -1,0 +1,9 @@
+{
+  "source": "original vector-ish artwork drawn with Pillow",
+  "script": "scripts/make-icon.py",
+  "description": "Emblema original de pilha de barras (a forma que o Redis usa para representar seus tipos de dado), em índigo com a barra superior em ciano e contorno navy.",
+  "license": "MIT (criado para este repositório)",
+  "transform": "desenho 1024x1024 -> recorte pela área opaca -> redução LANCZOS para 204x204 -> WebP 256x256 com fundo transparente",
+  "width": 256,
+  "height": 256
+}

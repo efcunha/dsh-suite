@@ -1,0 +1,42 @@
+# Patch do bundle dsh-code-security: insere a linha do plugin de análise de
+# segurança de código no profile.
+#
+# Exemplo (no cordis.patch.yml do profile do usuário):
+#   - id: code-security
+#     name: 'dsh-code-security'
+#     config:
+#       engines: ['builtin']            # opcional: builtin / betterleaks / semgrep
+#       enginePaths:                    # opcional: caminho do executável de cada motor externo
+#         betterleaks: ''
+#         semgrep: ''
+#         osv: ''
+#       engineTimeoutMs: 60000          # tempo limite de cada motor externo (1000-180000 ms)
+#       osvDatabaseDir: ''              # opcional: cache local do banco de vulnerabilidades OSV
+#       maxFiles: 5000                  # máximo de arquivos por varredura completa (10-100000)
+#       maxFileBytes: 2097152           # tamanho máximo por arquivo (65536-20971520 bytes)
+#       failOn: medium                  # severidade que reprova o gate: critical / high / medium / low
+#       stateDir: .code-security        # diretório de estado (caminho relativo ao workspace da sessão)
+#
+# Varredura remota: o código da aplicação na VPS só existe dentro dos
+# contêineres. Com remoteHost configurado, o secure_scan aceita
+# remote: { container, path } e analisa o código de dentro do contêiner.
+#   - id: code-security
+#     name: 'dsh-code-security'
+#     config:
+#       remoteHost: admin@86.48.21.112
+#       remoteKeyPath: 'C:\Users\ECUNHA\.ssh\id_ed25519_contabo'
+#       remoteContainer: cip-api        # contêiner padrão
+#       remotePath: /app/src            # caminho padrão dentro do contêiner
+#
+- insert:
+    - id: code-security
+      name: 'dsh-code-security'
+      config:
+        maxFiles: 5000
+        failOn: medium
+        # VPS CloudPilot: o código dentro do contêiner é a única cópia
+        # implantada visível, então a varredura remota aponta para ele.
+        remoteHost: admin@86.48.21.112
+        remoteKeyPath: 'C:\Users\ECUNHA\.ssh\id_ed25519_contabo'
+        remoteContainer: cip-api
+        remotePath: /app/src

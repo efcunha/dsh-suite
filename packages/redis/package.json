@@ -1,0 +1,89 @@
+{
+  "name": "dsh-redis",
+  "version": "0.1.0",
+  "description": "Plugin de cache e datastore Redis para o DeepSeek Harness: conexões com pool limitado, codecs, chaveiro por prefixo, lock distribuído com renovação automática e ferramentas de Redis sob aprovação de escrita.",
+  "type": "module",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "default": "./lib/index.js"
+    },
+    "./core": {
+      "types": "./lib/core.d.ts",
+      "default": "./lib/core.js"
+    },
+    "./cordis.patch.yml": "./cordis.patch.yml",
+    "./package.json": "./package.json",
+    "./client": "./lib/client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./assets/plugin-icon.webp"
+  },
+  "files": [
+    "lib",
+    "cordis.patch.yml",
+    "README.md",
+    "README.en.md",
+    "docs",
+    "CHANGELOG.md",
+    "assets/plugin-icon.webp",
+    "locale"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json && node scripts/build-client.mjs",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test \"test/*.test.mjs\"",
+    "test:integration": "npm run build && node --test test/integration.test.mjs",
+    "prepublishOnly": "npm run build"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-settings"
+      ]
+    }
+  },
+  "keywords": [
+    "dsh",
+    "deepseek-harness",
+    "plugin",
+    "redis",
+    "ioredis",
+    "cache",
+    "distributed-lock",
+    "dsh-plugin",
+    "deepseek",
+    "ai-agent",
+    "redis-cache",
+    "pt-br"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.3"
+  },
+  "dependencies": {
+    "ioredis": "^5.11.1"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.6.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/efcunha/dsh-database.git",
+    "directory": "packages/redis"
+  },
+  "bugs": {
+    "url": "https://github.com/efcunha/dsh-database/issues"
+  },
+  "homepage": "https://github.com/efcunha/dsh-database#readme",
+  "author": "stardustlc",
+  "icon": "./assets/plugin-icon.webp"
+}
