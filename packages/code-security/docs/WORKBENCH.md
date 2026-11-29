@@ -4,6 +4,73 @@
 
 Security workbench featuring a default Braun/TE-inspired Hardware Instrument Cockpit (ceramic bezel, recessed dark-olive OLED posture display, interactive 24-dot LED scan matrix, mechanical filter/transport keycaps, and Code Microscope inspection bay, plus 1-click classic List split view), 13 themes + 8 fonts, interactive `? Tour`, narrow-panel header adaptation, unsaved-settings protection, and native session file opening.
 
+## 在 DSH 中安装 / Installing on DSH
+
+本插件以 npm 包形式分发，可安装到 DSH 的 **desktop** 配置（本机应用）或 **web** 配置（DSH web）。
+
+**desktop 配置：**
+
+```bash
+dsh plugin --profile desktop add dsh-code-security
+```
+
+**web 配置：**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+在界面中，等价操作是 **Plugins → Add plugin** 并填写包名。安装后需**重启 DSH**：配置组合会在启动时重建。
+
+宿主要求：DSH `>=0.2.2-rc.3`。
+
+### npm 版本与本仓库的差异 / npm version vs this repository
+
+上述命令安装的是 **npm 上已发布的最新版本**，它可能**早于**本仓库中的代码——用 `npm view dsh-code-security version`
+核对，并与本包 `package.json` 中的 `version` 比较。若要运行此处的代码，请用 `link:` 安装本地目录：
+它会创建符号链接，插件直接从该目录加载代码——无需重新构建，也无需发布：
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/code-security
+```
+
+套件的完整指南（包矩阵、本地安装、移除、更新与验证）见
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md)。
+
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
+
+```bash
+dsh plugin --profile desktop add dsh-code-security
+```
+
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-code-security version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/code-security
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
+
 ## 使用 / Use
 
 更新插件并重启 DSH，在原生左侧栏打开工作台；没有固定时可在“更多”中找到。原有“设置”入口继续可用。侧栏排序和固定由 DSH 管理。

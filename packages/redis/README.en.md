@@ -17,15 +17,42 @@ Redis plugin for the DeepSeek Harness (`>=0.2.2-rc.3`) with multiple connections
 | **Distributed lock** | Atomic acquisition (`SET NX PX`), token-guarded release and renewal through Lua scripts, and a watchdog that renews held locks so a long critical section never loses the lock to TTL expiry |
 | **Three protection layers** | Read-only mode (global and per connection), human approval before every write (showing the connection, key, and value on the card), and a block on destructive tools (`redis_del` ships disabled) |
 
-## Installation
+## Installing on DSH
 
-Open **Plugins** in the DSH desktop app and install `dsh-redis`, or use the command line:
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-redis
 ```
 
-On the web build, swap `desktop` for `web` and restart DSH. Requires DSH `>=0.2.2-rc.3`.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-redis
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-redis version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/redis
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/redis
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Get started in 3 steps
 
@@ -174,7 +201,8 @@ Inside DSH, other plugins in the same profile can use the service exposed on `ct
 ## Documentation and feedback
 
 - [Usage guide](docs/USAGE.en.md) · [Full reference](docs/REFERENCE.en.md) · [Release notes](CHANGELOG.md)
-- Stars, [issues](https://github.com/efcunha/dsh-database/issues), and [PRs](https://github.com/efcunha/dsh-database/pulls) are welcome (remove credentials first).
+- Suite: [installation guide and overview](https://github.com/efcunha/dsh-suite/blob/main/README.md)
+- Stars, [issues](https://github.com/efcunha/dsh-suite/issues), and [PRs](https://github.com/efcunha/dsh-suite/pulls) are welcome (remove credentials first).
 
 ## License
 

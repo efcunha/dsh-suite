@@ -1,5 +1,55 @@
 # dsh-sql Validation Record
 
+## Installing on DSH
+
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
+
+```bash
+dsh plugin --profile desktop add dsh-sql
+```
+
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-sql
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-sql version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/sql
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/sql
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
+
+### Bundle install and validation verification
+
+The validation rounds recorded below ran with the plugin installed from this suite. To reproduce them,
+install the local folder with `link:` in the profile where the validation runs (desktop or web) and run the
+test suite:
+
+```bash
+pnpm install
+pnpm test
+```
+
+The optional PostgreSQL regression still requires `DSH_SQL_TEST_POSTGRES` (see the 0.5.4 round below).
+
 ## 2026-10-28: 0.5.5
 
 [Fixes and acceptance boundaries for this round](validation-0.5.5.en.md).

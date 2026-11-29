@@ -2,7 +2,7 @@
 
 Este guia cobre o uso no dia a dia do plugin de Redis para o DeepSeek Harness.
 
-- [1. Instalação](#1-instalação)
+- [1. Instalação no DSH](#1-instalação-no-dsh)
 - [2. Primeiros passos](#2-primeiros-passos)
 - [3. Ferramentas](#3-ferramentas)
 - [4. Proteções de escrita](#4-proteções-de-escrita)
@@ -14,13 +14,42 @@ Este guia cobre o uso no dia a dia do plugin de Redis para o DeepSeek Harness.
 - [10. Uso como biblioteca](#10-uso-como-biblioteca)
 - [11. Diagnóstico](#11-diagnóstico)
 
-## 1. Instalação
+## 1. Instalação no DSH
+
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add dsh-redis
 ```
 
-Na versão web, troque `desktop` por `web` e reinicie o DSH. Requer DSH `>=0.2.2-rc.3`.
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add dsh-redis
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view dsh-redis version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/redis
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/redis
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 O pacote não traz o SDK do host como dependência: `ioredis` é a única dependência de execução, e
 o núcleo (`dsh-redis/core`) não depende do DSH.

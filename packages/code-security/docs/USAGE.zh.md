@@ -2,6 +2,40 @@
 
 [返回简介](../README.md) · [更新记录](../CHANGELOG.md) · [验证范围](VALIDATION.md)
 
+## 在 DSH 中安装
+
+本插件以 npm 包形式分发，可安装到 DSH 的 **desktop** 配置（本机应用）或 **web** 配置（DSH web）。
+
+**desktop 配置：**
+
+```bash
+dsh plugin --profile desktop add dsh-code-security
+```
+
+**web 配置：**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+在界面中，等价操作是 **Plugins → Add plugin** 并填写包名。安装后需**重启 DSH**：配置组合会在启动时重建。
+
+宿主要求：DSH `>=0.2.2-rc.3`。
+
+### npm 版本与本仓库的差异
+
+上述命令安装的是 **npm 上已发布的最新版本**，它可能**早于**本仓库中的代码——用 `npm view dsh-code-security version`
+核对，并与本包 `package.json` 中的 `version` 比较。若要运行此处的代码，请用 `link:` 安装本地目录：
+它会创建符号链接，插件直接从该目录加载代码——无需重新构建，也无需发布：
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/code-security
+```
+
+套件的完整指南（包矩阵、本地安装、移除、更新与验证）见
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md)。
+
 ## 旧 Git 的处理
 
 若 Git 不支持安全的属性隔离，diff 检查返回未完成，不会退回可能运行仓库过滤器的命令。请升级 Git，或改用插件的全文件扫描；不能把未完成当作安全通过。

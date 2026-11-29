@@ -10,13 +10,44 @@ execApproval e manageApproval permanecem habilitados por padrão. A política ne
 
 Prefira docker_exec com container="web" e argv=["printf","%s","a b"]. Forneça exatamente um entre command ou argv. O host não faz expansão de variáveis, pipes nem substituição de comandos. Chamadas explícitas de shell no contêiner, como ["sh","-c","..."], continuam exigindo aprovação.
 
-## Instalação
+## Instalação no DSH
+
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
+
+```bash
+dsh plugin --profile desktop add @stardustlc/dsh-docker
+```
+
+**Perfil web:**
 
 ```bash
 dsh plugin --profile web add @stardustlc/dsh-docker
 ```
 
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
 Requer Docker instalado localmente (`docker version` deve funcionar); use `dockerPath` quando ele não estiver no PATH.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view @stardustlc/dsh-docker version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/docker
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/docker
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Desinstalação
 

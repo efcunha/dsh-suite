@@ -4,7 +4,7 @@
 
 [Português (Brasil)](./REFERENCE.pt-BR.md) · [Overview](../README.en.md)
 
-![dsh-sql whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-database/main/assets/cover-whale-girl.png)
+![dsh-sql whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-whale-girl.png)
 
 Connect SQLite, MySQL or PostgreSQL to manage connections in a visual live Settings panel, query data, and batch-inspect schemas and statistics from DSH. Includes engine-level read-only protection, sensitive column redaction (`redactColumns`), result and timeout limits, configurable approval-gated writes, and separate connection and permission checks.
 
@@ -12,7 +12,7 @@ Connect SQLite, MySQL or PostgreSQL to manage connections in a visual live Setti
 
 [Download statistics](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-Feedback and contributions are welcome: report [issues](https://github.com/efcunha/dsh-database/issues) or submit [pull requests](https://github.com/efcunha/dsh-database/pulls).
+Feedback and contributions are welcome: report [issues](https://github.com/efcunha/dsh-suite/issues) or submit [pull requests](https://github.com/efcunha/dsh-suite/pulls).
 
 ## What it does
 
@@ -21,15 +21,42 @@ Feedback and contributions are welcome: report [issues](https://github.com/efcun
 - Engine-level read-only queries with row and timeout limits (SQLite `PRAGMA query_only`, isolated MySQL / PostgreSQL `READ ONLY` transactions), live `redactColumns` masking (`[REDACTED]`), and GFM Markdown / CSV / JSON output.
 - Global or per-connection `readOnly` locks, approval-gated writes with risk warnings, and connection health checks.
 
-## Install
+## Installing on DSH
 
-In DSH Desktop, install `dsh-sql` from the Plugins panel. If the bundled dsh command is available:
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-sql
 ```
 
-For the web version, replace `desktop` with `web`. Restart DSH after installation.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-sql
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-sql version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/sql
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/sql
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Start using it
 
@@ -49,7 +76,7 @@ Detailed configuration (including `url`, `ssl`, per-connection `readOnly`, and `
 - [Usage and troubleshooting](USAGE.en.md)
 - [Changelog](../CHANGELOG.md)
 - [Validation scope and history](VALIDATION.en.md)
-- [Report a problem or suggest a feature](https://github.com/efcunha/dsh-database/issues)
+- [Report a problem or suggest a feature](https://github.com/efcunha/dsh-suite/issues)
 
 ## Plugin updates
 

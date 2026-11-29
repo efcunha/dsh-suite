@@ -34,7 +34,40 @@ upstream no campo `repository` de cada `package.json`:
 > na suíte, os dois viraram pacotes irmãos — o campo `repository.directory` de `packages/redis` ainda aponta
 > para `packages/redis` do upstream, que é a referência correta do código de origem.
 
-## Instalação
+## Instalação no DSH (desktop e web)
+
+Cada plugin da suíte instala no perfil **desktop** (aplicativo local) ou no perfil **web** (DSH web). Os
+perfis são independentes: instalar em um não instala no outro.
+
+| Plugin | Pacote no npm | Pasta na suíte |
+| --- | --- | --- |
+| SQL | `dsh-sql` | `packages/sql` |
+| Redis | `dsh-redis` | `packages/redis` |
+| Segurança de código | `dsh-code-security` | `packages/code-security` |
+| Docker | `@stardustlc/dsh-docker` | `packages/docker` |
+
+```bash
+# Perfil desktop
+dsh plugin --profile desktop add dsh-sql
+# Perfil web
+dsh plugin --profile web add dsh-sql
+```
+
+O mesmo vale para `dsh-redis`, `dsh-code-security` e `@stardustlc/dsh-docker`. Pelo painel, o caminho
+equivalente é **Plugins → Adicionar plugin**. **Reinicie o DSH depois de instalar** — a composição do
+perfil é montada no boot.
+
+`dsh-sql` e `dsh-redis` estão no repositório à frente do npm: instalar pelo npm entrega uma versão mais
+antiga. Para rodar o código daqui, instale a pasta local por `link:`:
+
+```bash
+dsh plugin --profile desktop add link:D:/Projetos/dsh-suite/packages/sql
+```
+
+O guia completo — matriz de pacotes, instalação local, remoção, atualização e verificação — está em
+**[`docs/INSTALL.md`](docs/INSTALL.md)**.
+
+## Desenvolvimento: instalar as dependências
 
 Cada pacote é instalado **na sua própria pasta**. Não há lockfile único: cada um carrega o seu, para que
 atualizações de dependência de um plugin não quebrem o release de outro.
@@ -67,10 +100,10 @@ npm run test        # suíte de testes dos quatro
 
 Ou por pacote: `npm --prefix packages/sql test`.
 
-## Consumo pelo DSH
+## Consumo pelo DSH (desenvolvimento local)
 
-O perfil DSH aponta para as pastas da suíte via dependências `link:`, então alterações no código são
-vistas pelo plugin sem republicar no npm:
+Para trabalhar nos plugins sem publicar nada, aponte o perfil DSH para as pastas da suíte via dependências
+`link:` — alterações no código são vistas pelo plugin sem republicar no npm:
 
 ```jsonc
 // C:\Users\ECUNHA\.dsh\profiles\desktop\package.json
@@ -80,7 +113,7 @@ vistas pelo plugin sem republicar no npm:
 "dsh-sql":                "link:D:/Projetos/dsh-suite/packages/sql"
 ```
 
-Depois de mudar os caminhos, recreie os links e reinicie o DSH:
+O mesmo vale para o perfil `web`. Depois de mudar os caminhos, recreie os links e reinicie o DSH:
 
 ```powershell
 $nm = "$env:USERPROFILE\.dsh\profiles\desktop\node_modules"
@@ -90,6 +123,19 @@ New-Item -ItemType SymbolicLink -Path "$nm\dsh-sql" -Target "D:\Projetos\dsh-sui
 
 `lib/` é versionado de propósito: o `main` de cada plugin aponta para `lib/index.js`, e o `link:` do perfil
 precisa de um pacote já compilado para carregar.
+
+## Documentação
+
+| Documento | Conteúdo |
+| --- | --- |
+| [`docs/INSTALL.md`](docs/INSTALL.md) | **Instalação no DSH (desktop e web)**, remoção, atualização e verificação |
+| `packages/sql/docs/USAGE.md` | Como usar o SQL |
+| `packages/redis/docs/USAGE.md` | Como usar o Redis |
+| `packages/code-security/docs/USAGE.md` | Como usar a segurança de código |
+| `packages/docker/docs/USAGE.md` | Como usar o Docker |
+
+Cada pacote também traz `README` (pt, en e zh quando o plugin tem as três) e `docs/REFERENCE.*.md` com a
+referência de configuração.
 
 ## Release
 

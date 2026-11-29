@@ -151,15 +151,56 @@ Recommendations:
 - The tunnel is a user process: it goes down when the machine restarts. Run the helper again (or schedule it) before using the connection; if the port is closed, `sql_health` reports the connection as unavailable.
 - If the remote endpoint changes (recreated container), update the forward target and restart the tunnel.
 
-## Install, Uninstall & Development
+## Installing on DSH
+
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
-# Install (use desktop instead of web for DSH Desktop)
+dsh plugin --profile desktop add dsh-sql
+```
+
+**Web profile:**
+
+```bash
 dsh plugin --profile web add dsh-sql
+```
 
-# Uninstall
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-sql version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/sql
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/sql
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
+
+### Uninstall
+
+```bash
+# Uninstall from the desktop profile
+dsh plugin --profile desktop remove dsh-sql
+
+# Uninstall from the web profile
 dsh plugin --profile web remove dsh-sql
+```
 
+### Development
+
+```bash
 # Typecheck, build & run full test suite (including real SQLite integration tests)
 pnpm install
 pnpm typecheck

@@ -1,11 +1,49 @@
 # Referência completa — dsh-redis
 
+- [Instalação no DSH](#instalação-no-dsh)
 - [1. Superfície da ferramenta](#1-superfície-da-ferramenta)
 - [2. Configuração](#2-configuração)
 - [3. API do núcleo](#3-api-do-núcleo)
 - [4. Rotas HTTP](#4-rotas-http)
 - [5. Eventos do host](#5-eventos-do-host)
 - [6. Arquitetura](#6-arquitetura)
+
+## Instalação no DSH
+
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
+
+```bash
+dsh plugin --profile desktop add dsh-redis
+```
+
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add dsh-redis
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view dsh-redis version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/redis
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/redis
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## 1. Superfície da ferramenta
 

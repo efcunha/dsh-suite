@@ -8,13 +8,13 @@ DeepSeek Harness (`>=0.2.2-rc.3`) plugin de gerenciamento de Docker: inspeção 
 
 [![npm](https://img.shields.io/npm/v/@stardustlc/dsh-docker)](https://www.npmjs.com/package/@stardustlc/dsh-docker) [![downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-docker-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-docker) [![total downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-docker-total-downloads.svg)](https://www.npmjs.com/package/@stardustlc/dsh-docker)
 
-**[Principais recursos](#principais-recursos) · [Instalação](#instalação) · [Como usar](#como-usar) · [Referência completa](https://github.com/STARDUSTLC666/dsh-docker/blob/master/docs/REFERENCE.pt.md)**
+**[Principais recursos](#principais-recursos) · [Instalação no DSH](#instalação-no-dsh) · [Como usar](#como-usar) · [Referência completa](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/docs/REFERENCE.pt.md)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/docs/assets/intro/workflow-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/docs/assets/intro/workflow-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/docs/assets/intro/workflow-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/docs/assets/intro/workflow-zh-light.svg" alt="No DSH, veja o estado dos contêineres, leia logs e resolva problemas. · Fluxo ilustrado" width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-dark.svg">
+  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-light.svg" alt="No DSH, veja o estado dos contêineres, leia logs e resolva problemas. · Fluxo ilustrado" width="100%">
 </picture>
 
 ## Principais recursos
@@ -25,15 +25,42 @@ DeepSeek Harness (`>=0.2.2-rc.3`) plugin de gerenciamento de Docker: inspeção 
 | **Diagnóstico por logs** | Puxe os logs recentes de contêineres com falha ou encerrados e localize a causa do erro combinando com o código do workspace |
 | **Execução controlada e gate de aprovação** | Comandos de diagnóstico dentro do contêiner (`exec`) e operações destrutivas de ciclo de vida (`stop` / `restart` / `rm`) passam por aprovação explícita do host (`start` é liberado direto), com retorno claro do motivo da permissão |
 
-## Instalação
+## Instalação no DSH
 
-Instale `@stardustlc/dsh-docker` pelo painel **Plug-ins** do DSH Desktop ou pela linha de comando:
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add @stardustlc/dsh-docker
 ```
 
-Na versão web, troque `desktop` por `web` e reinicie o DSH após a instalação. Requisito do host: `>=0.2.2-rc.3`.
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add @stardustlc/dsh-docker
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view @stardustlc/dsh-docker version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/docker
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/docker
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Como usar
 
@@ -76,7 +103,7 @@ Use `docker_health` para conferir a conexão: ele valida a chave SSH, o destino 
 
 - É preciso um Docker Engine em execução na máquina local e o usuário atual precisa ter acesso; as operações de escrita são limitadas pela política de aprovação do host.
 - No modo remoto, a chave SSH precisa existir no caminho configurado e o usuário remoto precisa poder executar o prefixo de `remoteCommand` sem senha interativa.
-- Configuração completa, ferramentas e diagnóstico de erros em [Referência completa](https://github.com/STARDUSTLC666/dsh-docker/blob/master/docs/REFERENCE.pt.md).
+- Configuração completa, ferramentas e diagnóstico de erros em [Referência completa](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/docs/REFERENCE.pt.md).
 
 ## Atualização do plugin
 
@@ -84,11 +111,11 @@ Confira atualizações na parte de baixo da página nativa do plugin. A verifica
 
 ## Documentação e feedback
 
-- [Uso, configuração e limites completos](https://github.com/STARDUSTLC666/dsh-docker/blob/master/docs/REFERENCE.pt.md) · [Registro de mudanças](https://github.com/STARDUSTLC666/dsh-docker/blob/master/CHANGELOG.md) · [Histórico de validação](https://github.com/STARDUSTLC666/dsh-docker/blob/master/docs/VALIDATION.md)
-- Contribua com Star, [Issues](https://github.com/STARDUSTLC666/dsh-docker/issues) e [PRs](https://github.com/STARDUSTLC666/dsh-docker/pulls) (no feedback, informe a versão e os passos de reprodução e remova credenciais).
+- [Uso, configuração e limites completos](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/docs/REFERENCE.pt.md) · [Registro de mudanças](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/CHANGELOG.md) · [Histórico de validação](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/docs/VALIDATION.md)
+- Contribua com Star, [Issues](https://github.com/efcunha/dsh-suite/issues) e [PRs](https://github.com/efcunha/dsh-suite/pulls) (no feedback, informe a versão e os passos de reprodução e remova credenciais).
 
 ## License
 
-[MIT](https://github.com/STARDUSTLC666/dsh-docker/blob/master/LICENSE)
+[MIT](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/LICENSE)
 
 <a id="dependencias-e-configuracao"></a>

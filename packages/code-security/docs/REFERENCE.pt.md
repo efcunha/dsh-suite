@@ -4,7 +4,7 @@
 
 [Chinês](./REFERENCE.zh.md)
 
-![dsh-code-security whale girl plugin cover](https://raw.githubusercontent.com/STARDUSTLC666/dsh-code-security/master/assets/cover-whale-girl.png)
+![dsh-code-security whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/assets/cover-whale-girl.png)
 
 Inspecione código e alterações do Git a partir do DSH, revise as evidências dos achados e verifique as correções. As regras locais embutidas podem ser complementadas por Semgrep, Betterleaks e OSV, com achados, skips e verificações incompletas reportados separadamente.
 
@@ -12,7 +12,7 @@ Inspecione código e alterações do Git a partir do DSH, revise as evidências 
 
 [Estatísticas de download](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-Feedback e contribuições são bem-vindos: reporte [issues](https://github.com/STARDUSTLC666/dsh-code-security/issues) ou envie [pull requests](https://github.com/STARDUSTLC666/dsh-code-security/pulls).
+Feedback e contribuições são bem-vindos: reporte [issues](https://github.com/efcunha/dsh-suite/issues) ou envie [pull requests](https://github.com/efcunha/dsh-suite/pulls).
 
 Abra o workbench pela barra lateral nativa do DSH. Consulte o [guia do workbench](WORKBENCH.md) para a configuração e os limites de operação.
 
@@ -23,15 +23,42 @@ Abra o workbench pela barra lateral nativa do DSH. Consulte o [guia do workbench
 - Usar opcionalmente o Betterleaks para segredos, o Semgrep CE para fluxo de dados e o OSV para avisos de dependências.
 - Exportar Markdown/SARIF, manter linhas de base e aderir a verificações silenciosas de alterações por projeto.
 
-## Instalação
+## Instalação no DSH
 
-No DSH Desktop, instale `dsh-code-security` pelo painel de Plugins. Se o comando dsh embutido estiver disponível:
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add dsh-code-security
 ```
 
-Para a versão web, substitua `desktop` por `web`. Reinicie o DSH após a instalação.
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view dsh-code-security version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/code-security
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Começando a usar
 
@@ -51,7 +78,7 @@ A configuração detalhada, os argumentos das ferramentas e a solução de probl
 - [Uso e solução de problemas](USAGE.en.md)
 - [Registro de alterações](../CHANGELOG.md)
 - [Escopo e histórico de validação](VALIDATION.md)
-- [Reporte um problema ou sugira um recurso](https://github.com/STARDUSTLC666/dsh-code-security/issues)
+- [Reporte um problema ou sugira um recurso](https://github.com/efcunha/dsh-suite/issues)
 
 ## Atualizações do plugin
 

@@ -4,7 +4,7 @@
 
 [Chinês](./REFERENCE.zh.md)
 
-![dsh-docker whale girl plugin cover](https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/assets/cover-whale-girl.png)
+![dsh-docker whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/assets/cover-whale-girl.png)
 
 Inspecione e gerencie contêineres e imagens Docker locais a partir do DSH, leia logs e execute operações sob os controles configurados. As verificações de saúde distinguem a conectividade do motor da disponibilidade da aprovação.
 
@@ -12,7 +12,7 @@ Inspecione e gerencie contêineres e imagens Docker locais a partir do DSH, leia
 
 [Estatísticas de download](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-Feedback e contribuições são bem-vindos: reporte [issues](https://github.com/STARDUSTLC666/dsh-docker/issues) ou envie [pull requests](https://github.com/STARDUSTLC666/dsh-docker/pulls).
+Feedback e contribuições são bem-vindos: reporte [issues](https://github.com/efcunha/dsh-suite/issues) ou envie [pull requests](https://github.com/efcunha/dsh-suite/pulls).
 
 ## O que ele faz
 
@@ -20,15 +20,42 @@ Feedback e contribuições são bem-vindos: reporte [issues](https://github.com/
 - Executar comandos em contêineres e operações comuns de gerenciamento.
 - Manter a execução e as operações destrutivas sob aprovação do host.
 
-## Instalação
+## Instalação no DSH
 
-No DSH Desktop, instale `@stardustlc/dsh-docker` pelo painel de Plugins. Se o comando dsh embutido estiver disponível:
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add @stardustlc/dsh-docker
 ```
 
-Para a versão web, substitua `desktop` por `web`. Reinicie o DSH após a instalação.
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add @stardustlc/dsh-docker
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view @stardustlc/dsh-docker version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/docker
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/docker
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Começando a usar
 
@@ -48,7 +75,7 @@ A configuração detalhada, os argumentos das ferramentas e a solução de probl
 - [Uso e solução de problemas](USAGE.en.md)
 - [Registro de alterações](../CHANGELOG.md)
 - [Escopo e histórico de validação](VALIDATION.md)
-- [Reporte um problema ou sugira um recurso](https://github.com/STARDUSTLC666/dsh-docker/issues)
+- [Reporte um problema ou sugira um recurso](https://github.com/efcunha/dsh-suite/issues)
 
 ## Atualizações do plugin
 

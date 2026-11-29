@@ -4,7 +4,7 @@
 
 [中文](./REFERENCE.zh.md)
 
-![dsh-code-security whale girl plugin cover](https://raw.githubusercontent.com/STARDUSTLC666/dsh-code-security/master/assets/cover-whale-girl.png)
+![dsh-code-security whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/assets/cover-whale-girl.png)
 
 Inspect code and Git changes from DSH, review finding evidence and verify fixes. Built-in local rules can be complemented by Semgrep, Betterleaks and OSV, with findings, skips and incomplete checks reported separately.
 
@@ -12,7 +12,7 @@ Inspect code and Git changes from DSH, review finding evidence and verify fixes.
 
 [Download statistics](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-Feedback and contributions are welcome: report [issues](https://github.com/STARDUSTLC666/dsh-code-security/issues) or submit [pull requests](https://github.com/STARDUSTLC666/dsh-code-security/pulls).
+Feedback and contributions are welcome: report [issues](https://github.com/efcunha/dsh-suite/issues) or submit [pull requests](https://github.com/efcunha/dsh-suite/pulls).
 
 Open the workbench from the native DSH sidebar. See the [workbench guide](WORKBENCH.md) for configuration and operating boundaries.
 
@@ -23,15 +23,42 @@ Open the workbench from the native DSH sidebar. See the [workbench guide](WORKBE
 - Optionally use Betterleaks for secrets, Semgrep CE for data flow and OSV for dependency advisories.
 - Export Markdown/SARIF, maintain baselines, and opt into quiet per-project change checks.
 
-## Install
+## Installing on DSH
 
-In DSH Desktop, install `dsh-code-security` from the Plugins panel. If the bundled dsh command is available:
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-code-security
 ```
 
-For the web version, replace `desktop` with `web`. Restart DSH after installation.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-code-security version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/code-security
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Start using it
 
@@ -51,7 +78,7 @@ Detailed configuration, tool arguments and troubleshooting are in the [usage gui
 - [Usage and troubleshooting](USAGE.en.md)
 - [Changelog](../CHANGELOG.md)
 - [Validation scope and history](VALIDATION.md)
-- [Report a problem or suggest a feature](https://github.com/STARDUSTLC666/dsh-code-security/issues)
+- [Report a problem or suggest a feature](https://github.com/efcunha/dsh-suite/issues)
 
 ## Plugin updates
 

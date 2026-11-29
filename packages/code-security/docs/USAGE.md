@@ -2,6 +2,43 @@
 
 [Visão geral](../README.en.md) · [Registro de alterações](../CHANGELOG.md) · [Validação](VALIDATION.md)
 
+## Instalação no DSH
+
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
+
+```bash
+dsh plugin --profile desktop add dsh-code-security
+```
+
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add dsh-code-security
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view dsh-code-security version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/code-security
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/code-security
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
+
 ## Git não suportado
 
 Se o Git não conseguir isolar atributos com segurança, a varredura de diff informa resultado incompleto em vez de recorrer a comandos que poderiam executar filtros do repositório. Atualize o Git ou use a varredura de arquivo completo; incompleto não é aprovação de segurança.

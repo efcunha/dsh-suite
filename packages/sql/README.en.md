@@ -8,13 +8,13 @@ Database plugin for DeepSeek Harness (`>=0.2.2-rc.3`) supporting SQLite, MySQL, 
 
 [![npm](https://img.shields.io/npm/v/dsh-sql)](https://www.npmjs.com/package/dsh-sql) [![downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-sql-downloads.svg)](https://www.npmjs.com/package/dsh-sql) [![total downloads](https://raw.githubusercontent.com/STARDUSTLC666/dsh-suite/npm-downloads/assets/dsh-sql-total-downloads.svg)](https://www.npmjs.com/package/dsh-sql)
 
-**[Features](#features) · [Install](#install) · [Get Started in 3 Steps](#get-started-in-3-steps) · [Redis](#redis-plugin-in-this-repository) · [Full Guide](https://github.com/efcunha/dsh-database/blob/main/docs/USAGE.en.md)**
+**[Features](#features) · [Installing on DSH](#installing-on-dsh) · [Get Started in 3 Steps](#get-started-in-3-steps) · [Redis](#redis-plugin-in-this-suite) · [Full Guide](https://github.com/efcunha/dsh-suite/blob/main/packages/sql/docs/USAGE.en.md)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-database/main/docs/assets/intro/workflow-en-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-database/main/docs/assets/intro/workflow-en-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-database/main/docs/assets/intro/workflow-en-dark.svg">
-  <img src="https://raw.githubusercontent.com/efcunha/dsh-database/main/docs/assets/intro/workflow-en-light.svg" alt="Inspect the schema, then answer questions with data. · workflow illustration" width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/docs/assets/intro/workflow-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/docs/assets/intro/workflow-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/docs/assets/intro/workflow-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/docs/assets/intro/workflow-en-light.svg" alt="Inspect the schema, then answer questions with data. · workflow illustration" width="100%">
 </picture>
 
 ## Features
@@ -38,15 +38,42 @@ Database plugin for DeepSeek Harness (`>=0.2.2-rc.3`) supporting SQLite, MySQL, 
 | `sql_query` | Read-only query with `limit`, `params`, and `format` (`table` / `markdown` / `csv` / `json`) | no |
 | `sql_exec` | Writes and DDL, with optional `params` or multi-statement scripts | **yes** |
 
-## Install
+## Installing on DSH
 
-Open **Plugins** in the DSH desktop app and install `dsh-sql`, or use the CLI:
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-sql
 ```
 
-For the web profile, replace `desktop` with `web` and restart DSH. Requires DSH `>=0.2.2-rc.3`.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-sql
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-sql version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/sql
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/sql
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 <a id="start-using-it"></a>
 ## Get Started in 3 Steps
@@ -77,19 +104,50 @@ For the web profile, replace `desktop` with `web` and restart DSH. Requires DSH 
 
 Check updates at the bottom of native plugin details. Automatic checks are on by default; **automatic installation is off**. Suite-managed components update with their bundle.
 
-## Redis plugin in this repository
+## Redis plugin in this suite
 
-This repository also publishes **`dsh-redis`**: Redis cache and datastore for DSH, with a bounded connection pool health-checked by `PING`, safe cursor-based scanning (never `KEYS`), a distributed lock with automatic renewal, a live settings panel, and the same approval-gated write protections.
+**`dsh-redis`** is part of this suite, in the `packages/redis` folder: Redis cache and
+datastore for DSH, with a bounded connection pool health-checked by `PING`, safe cursor-based scanning (never
+`KEYS`), a distributed lock with automatic renewal, a live settings panel, and the same approval-gated write
+protections.
 
-### Redis installation
+### Installing on DSH
 
-Open **Plugins** in the DSH desktop app and install `dsh-redis`, or use the command line:
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-redis
 ```
 
-On the web build, swap `desktop` for `web` and restart DSH. Requires DSH `>=0.2.2-rc.3`.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-redis
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-redis version` and compare it with the `version` in the `dsh-redis`
+package's `package.json` (folder `packages/redis`). To run exactly the code here, install the local folder
+with `link:`, which creates a symbolic link to the folder and loads the code from there, with no rebuild and
+nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/redis
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/redis
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ### Redis features
 
@@ -122,37 +180,50 @@ On the web build, swap `desktop` for `web` and restart DSH. Requires DSH `>=0.2.
 | `redis_incrby` | Atomically increments (or decrements) a counter | **yes** |
 | `redis_lock` / `redis_unlock` | Distributed lock with an opaque token | no |
 
-Full guide, configuration, and library usage: [`packages/redis`](packages/redis) · [Usage guide](packages/redis/docs/USAGE.en.md) · [Reference](packages/redis/docs/REFERENCE.en.md) · [Release notes](packages/redis/CHANGELOG.md)
+Full guide, configuration, and library usage: [`packages/redis`](../redis) · [Usage guide](../redis/docs/USAGE.en.md) · [Reference](../redis/docs/REFERENCE.en.md) · [Release notes](../redis/CHANGELOG.md)
 
 ## Repository layout
 
-Monorepo with two independently publishable plugins:
+This plugin lives in the [`dsh-suite`](https://github.com/efcunha/dsh-suite), which brings together four
+independently publishable plugins. Each one has its own folder, its own `package.json`, and its own release
+cycle:
 
-| Path | Package | Contents |
+| Path in the suite | Package | Contents |
 | :--- | :--- | :--- |
-| `./` (root) | `dsh-sql` | Database plugin: `sql_*` tools, visual Settings panel, SQLite/MySQL/PostgreSQL adapters, and tests |
+| `packages/sql/` | `dsh-sql` | Database plugin: `sql_*` tools, visual Settings panel, SQLite/MySQL/PostgreSQL adapters, and tests |
 | `packages/redis/` | `dsh-redis` | Redis plugin: pool, codecs, key-prefix namespacing, distributed lock, and approval-gated tools |
-| `docs/` | — | `dsh-sql` usage guide, full reference, and validation record (pt-BR and English) |
-| `packages/redis/docs/` | — | `dsh-redis` usage guide, reference, and validation record (pt-BR and English) |
-| `test/` | — | `dsh-sql` suite (`node --test`); the Redis suite lives in `packages/redis/test/` |
-| `scripts/` | — | Client-panel build, release-note generation/localization, and an example SSH tunnel |
+| `packages/code-security/` | `dsh-code-security` | Code-security plugin: static scanning, diff review, dependency audit |
+| `packages/docker/` | `@stardustlc/dsh-docker` | Container plugin: inspection, logs, and approval-gated execution |
 
-To develop, run this at the root (the `packages/redis` directory has the same commands):
+Inside `packages/sql/`:
+
+| Path | Contents |
+| :--- | :--- |
+| `docs/` | `dsh-sql` usage guide, full reference, and validation record (pt-BR and English) |
+| `test/` | `dsh-sql` suite (`node --test`) |
+| `scripts/` | Client-panel build, release-note generation/localization, and an example SSH tunnel |
+
+To develop, run this inside `packages/sql` (the `packages/redis` directory has the same commands):
 
 ```bash
+cd packages/sql
 npm install
 npm run build   # tsc + client panel + release notes
 npm test        # build + node --test
 ```
 
+The installation guide for all four plugins, on the desktop and web profiles, is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
+
 ## Documentation & feedback
 
-- [Usage guide](https://github.com/efcunha/dsh-database/blob/main/docs/USAGE.en.md) · [Full reference](https://github.com/efcunha/dsh-database/blob/main/docs/REFERENCE.en.md) · [Release notes](https://github.com/efcunha/dsh-database/blob/main/CHANGELOG.md) · [Validation history](https://github.com/efcunha/dsh-database/blob/main/docs/VALIDATION.en.md)
-- Stars, [Issues](https://github.com/efcunha/dsh-database/issues), and [PRs](https://github.com/efcunha/dsh-database/pulls) are welcome (strip credentials first).
+- [Usage guide](docs/USAGE.en.md) · [Full reference](docs/REFERENCE.en.md) · [Release notes](CHANGELOG.md) · [Validation history](docs/VALIDATION.en.md)
+- Suite: [installation guide and overview](https://github.com/efcunha/dsh-suite/blob/main/README.md)
+- Stars, [Issues](https://github.com/efcunha/dsh-suite/issues), and [PRs](https://github.com/efcunha/dsh-suite/pulls) are welcome (strip credentials first).
 
 ## License
 
-[MIT](https://github.com/efcunha/dsh-database/blob/main/LICENSE)
+[MIT](https://github.com/efcunha/dsh-suite/blob/main/packages/sql/LICENSE)
 
 <a id="what-it-does"></a>
 <a id="requirements-and-configuration"></a>

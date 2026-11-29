@@ -4,7 +4,7 @@
 
 [English](./REFERENCE.en.md)
 
-![dsh-docker 鲸鱼娘插件封面](https://raw.githubusercontent.com/STARDUSTLC666/dsh-docker/master/assets/cover-whale-girl.png)
+![dsh-docker 鲸鱼娘插件封面](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/assets/cover-whale-girl.png)
 
 在 DSH 中查看和管理本机 Docker 容器与镜像，读取日志、检查状态并执行受配置约束的操作。健康检查区分引擎连接与操作确认是否可用。
 
@@ -12,7 +12,7 @@
 
 [下载统计说明](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-欢迎使用，遇到问题或有改进建议，请提交 [issues](https://github.com/STARDUSTLC666/dsh-docker/issues) 和 [PR](https://github.com/STARDUSTLC666/dsh-docker/pulls)。
+欢迎使用，遇到问题或有改进建议，请提交 [issues](https://github.com/efcunha/dsh-suite/issues) 和 [PR](https://github.com/efcunha/dsh-suite/pulls)。
 
 ## 功能
 
@@ -20,15 +20,39 @@
 - 运行容器内命令，执行常用管理操作。
 - 执行和破坏性操作遵循宿主审批。
 
-## 安装
+## 在 DSH 中安装
 
-桌面版可在「插件」面板按包名 `@stardustlc/dsh-docker` 安装。已配置 dsh 命令时也可使用：
+本插件以 npm 包形式分发，可安装到 DSH 的 **desktop** 配置（本机应用）或 **web** 配置（DSH web）。
+
+**desktop 配置：**
 
 ```bash
 dsh plugin --profile desktop add @stardustlc/dsh-docker
 ```
 
-网页版把命令中的 `desktop` 改为 `web`。安装后重启 DSH。
+**web 配置：**
+
+```bash
+dsh plugin --profile web add @stardustlc/dsh-docker
+```
+
+在界面中，等价操作是 **Plugins → Add plugin** 并填写包名。安装后需**重启 DSH**：配置组合会在启动时重建。
+
+宿主要求：DSH `>=0.2.2-rc.3`。
+
+### npm 版本与本仓库的差异
+
+上述命令安装的是 **npm 上已发布的最新版本**，它可能**早于**本仓库中的代码——用 `npm view @stardustlc/dsh-docker version`
+核对，并与本包 `package.json` 中的 `version` 比较。若要运行此处的代码，请用 `link:` 安装本地目录：
+它会创建符号链接，插件直接从该目录加载代码——无需重新构建，也无需发布：
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/docker
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/docker
+```
+
+套件的完整指南（包矩阵、本地安装、移除、更新与验证）见
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md)。
 
 ## 开始使用
 
@@ -48,7 +72,7 @@ dsh plugin --profile desktop add @stardustlc/dsh-docker
 - [使用与排错](USAGE.md)
 - [更新记录](../CHANGELOG.md)
 - [验证范围与历史记录](VALIDATION.md)
-- [问题反馈与功能建议](https://github.com/STARDUSTLC666/dsh-docker/issues)
+- [问题反馈与功能建议](https://github.com/efcunha/dsh-suite/issues)
 
 ## 插件更新
 

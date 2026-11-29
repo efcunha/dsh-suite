@@ -2,7 +2,7 @@
 
 This guide covers day-to-day use of the Redis plugin for the DeepSeek Harness.
 
-- [1. Installation](#1-installation)
+- [1. Installing on DSH](#1-installing-on-dsh)
 - [2. First steps](#2-first-steps)
 - [3. Tools](#3-tools)
 - [4. Write guardrails](#4-write-guardrails)
@@ -14,13 +14,42 @@ This guide covers day-to-day use of the Redis plugin for the DeepSeek Harness.
 - [10. Use as a library](#10-use-as-a-library)
 - [11. Troubleshooting](#11-troubleshooting)
 
-## 1. Installation
+## 1. Installing on DSH
+
+This plugin ships as an npm package and can be installed in the DSH **desktop** profile (local app) or the
+**web** profile (DSH web).
+
+**Desktop profile:**
 
 ```bash
 dsh plugin --profile desktop add dsh-redis
 ```
 
-On the web build, swap `desktop` for `web` and restart DSH. Requires DSH `>=0.2.2-rc.3`.
+**Web profile:**
+
+```bash
+dsh plugin --profile web add dsh-redis
+```
+
+From the UI, the equivalent is **Plugins → Add plugin** with the package name. **Restart the DSH** after
+installing: the profile composition is rebuilt on boot.
+
+Host requirement: DSH `>=0.2.2-rc.3`.
+
+### npm version vs this repository
+
+The command above installs the **latest version published on npm**, which may be **older** than the code in
+this repository — check `npm view dsh-redis version` and compare it with the `version` in this package's
+`package.json`. To run exactly the code here, install the local folder with `link:`, which creates a
+symbolic link to the folder and loads the code from there, with no rebuild and nothing published:
+
+```bash
+dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/redis
+dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/redis
+```
+
+The suite's complete guide (package matrix, local install, removal, update and verification) is in
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 The package does not depend on the host SDK: `ioredis` is the only runtime dependency, and the
 core (`dsh-redis/core`) does not depend on DSH at all.

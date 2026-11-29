@@ -4,7 +4,7 @@
 
 [English](./REFERENCE.en.md) · [Visão geral](../README.md)
 
-![Capa do plugin dsh-sql (garota baleia)](https://raw.githubusercontent.com/efcunha/dsh-database/main/assets/cover-whale-girl.png)
+![Capa do plugin dsh-sql (garota baleia)](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-whale-girl.png)
 
 Conecte SQLite, MySQL ou PostgreSQL e, no DSH, gerencie conexões por um painel visual de configuração com aplicação imediata, consulte dados e inspecione esquemas e estatísticas em lote. Oferece proteção somente leitura no nível do motor, mascaramento de colunas sensíveis (`redactColumns`), limites de resultado e de tempo limite, porta de aprovação configurável para operações de escrita de alto risco e relatórios separados de estado da conexão e das permissões.
 
@@ -12,7 +12,7 @@ Conecte SQLite, MySQL ou PostgreSQL e, no DSH, gerencie conexões por um painel 
 
 [Explicação das estatísticas de download](https://github.com/STARDUSTLC666/dsh-suite/blob/npm-downloads/README.md)
 
-Seja bem-vindo: se encontrar problemas ou tiver sugestões de melhoria, envie [issues](https://github.com/efcunha/dsh-database/issues) e [PRs](https://github.com/efcunha/dsh-database/pulls).
+Seja bem-vindo: se encontrar problemas ou tiver sugestões de melhoria, envie [issues](https://github.com/efcunha/dsh-suite/issues) e [PRs](https://github.com/efcunha/dsh-suite/pulls).
 
 ## Recursos
 
@@ -21,15 +21,42 @@ Seja bem-vindo: se encontrar problemas ou tiver sugestões de melhoria, envie [i
 - Consultas somente leitura no nível do motor, com limites de linhas e de tempo limite (SQLite `PRAGMA query_only`, transações somente leitura independentes no MySQL / PostgreSQL), mascaramento de colunas sensíveis com `redactColumns` (`[REDACTED]`) e saída Markdown / CSV / JSON.
 - Bloqueio rígido de escrita com `readOnly` global e por conexão, além de porta de aprovação para operações de escrita de alto risco confirmada pelo host e autoverificação de conexão.
 
-## Instalação
+## Instalação no DSH
 
-Na versão desktop, instale pelo painel **Plugins** usando o nome de pacote `dsh-sql`. Com o comando dsh já configurado, também é possível usar:
+O plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no
+perfil **web** (DSH web) do DSH.
+
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add dsh-sql
 ```
 
-Na versão web, troque `desktop` por `web` no comando. Reinicie o DSH após a instalação.
+**Perfil web:**
+
+```bash
+dsh plugin --profile web add dsh-sql
+```
+
+Pelo painel, o caminho equivalente é **Plugins → Adicionar plugin**, informando o nome do pacote. Depois de
+instalar, **reinicie o DSH**: a composição do perfil é montada no boot.
+
+Requisito do host: DSH `>=0.2.2-rc.3`.
+
+### Versão do npm × versão deste repositório
+
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste
+repositório — confira `npm view dsh-sql version` e compare com a `version` do `package.json` deste pacote.
+Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a
+pasta e carrega o código de lá, sem recompilar e sem publicar:
+
+```bash
+dsh plugin --profile desktop add link:/caminho/absoluto/dsh-suite/packages/sql
+dsh plugin --profile web    add link:/caminho/absoluto/dsh-suite/packages/sql
+```
+
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
 ## Comece a usar
 
@@ -50,7 +77,7 @@ Para a configuração detalhada (incluindo `url`, `ssl`, `readOnly` por conexão
 - [Uso e solução de problemas](USAGE.md)
 - [Histórico de alterações](../CHANGELOG.md)
 - [Escopo e histórico de validação](VALIDATION.md)
-- [Relatar problemas e sugerir recursos](https://github.com/efcunha/dsh-database/issues)
+- [Relatar problemas e sugerir recursos](https://github.com/efcunha/dsh-suite/issues)
 
 ## Atualização do plugin
 
