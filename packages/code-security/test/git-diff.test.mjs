@@ -58,15 +58,15 @@ async function project(t, files) {
   return { root, git, write, tools }
 }
 
-test('secure_diff reads real Git changes with Chinese paths and exports their workspace locations', async t => {
-  const file = 'src/中文 安全.js'
+test('secure_diff reads real Git changes with non-ASCII paths and exports their workspace locations', async t => {
+  const file = 'src/café space.js'
   const { root, write, tools } = await project(t, { [file]: 'const safe = 1\n' })
   await write(file, 'const safe = 1\neval(input)\n')
   const diff = tools.find(tool => tool.name === 'secure_diff')
   const result = await diff.execute({}, {})
   assert.equal(result.passed, false)
   assert.deepEqual(result.findings.map(f => [f.ruleId, f.file, f.line]), [['SEC-001', file, 2]])
-  assert.match(diff.output.render({}, result)[0].text, /中文 安全\.js:2/)
+  assert.match(diff.output.render({}, result)[0].text, /café space\.js:2/)
   const report = await tools.find(tool => tool.name === 'secure_report').execute({}, {})
   assert.equal(report.passed, false)
   const exported = await tools.find(tool => tool.name === 'secure_export').execute({ format: 'sarif' }, {})

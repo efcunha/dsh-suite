@@ -26,7 +26,6 @@ test('a operação no host não tem dependência extra de engine e o controle de
   assert.match(pkg.version, /^\d+\.\d+\.\d+$/)
   assert.equal(pkg.dsh.manifestVersion, 1)
   assert.equal(pkg.exports['./locale/*.json'], './locale/*.json')
-  assert.ok(existsSync(new URL('../locale/zh.json', import.meta.url)))
   assert.ok(existsSync(new URL('../locale/en.json', import.meta.url)))
 })
 

@@ -1,4 +1,4 @@
-[简体中文](README.md) · **English**
+**English** · [Português (BR)](README.md)
 
 # Docker
 

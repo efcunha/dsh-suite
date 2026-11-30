@@ -1,4 +1,4 @@
-**Português (BR)** · [简体中文](README.zh.md) · [English](README.en.md)
+**Português (BR)** · [English](README.en.md)
 
 # Docker
 
@@ -11,10 +11,10 @@ DeepSeek Harness (`>=0.2.2-rc.3`) plugin de gerenciamento de Docker: inspeção 
 **[Principais recursos](#principais-recursos) · [Instalação no DSH](#instalação-no-dsh) · [Como usar](#como-usar) · [Referência completa](https://github.com/efcunha/dsh-suite/blob/main/packages/docker/docs/REFERENCE.pt.md)**
 
 <picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-zh-light.svg" alt="No DSH, veja o estado dos contêineres, leia logs e resolva problemas. · Fluxo ilustrado" width="100%">
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-ptbr-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-ptbr-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-ptbr-dark.svg">
+  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/docs/assets/intro/workflow-ptbr-light.svg" alt="No DSH, veja o estado dos contêineres, leia logs e resolva problemas. · Fluxo ilustrado" width="100%">
 </picture>
 
 ## Principais recursos

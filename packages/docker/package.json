@@ -21,14 +21,13 @@
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
-    "README.zh.md",
     "docs",
     "CHANGELOG.md",
     "assets/plugin-icon.webp",
     "locale"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-updates.mjs",
+    "build": "tsc -p tsconfig.json && node scripts/build-updates.mjs && node scripts/localize-updates.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm run build"
@@ -52,7 +51,6 @@
     "deepseek",
     "ai-agent",
     "containers",
-    "容器",
     "contêiner",
     "inspeção-de-contêineres"
   ],

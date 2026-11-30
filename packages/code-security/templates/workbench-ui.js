@@ -332,7 +332,7 @@ function createWorkbenchUI(React, require) {
     manual = false,
     style = 'harness',
     font = DSH_DEFAULT_FONT,
-    lang = 'zh',
+    lang = 'en',
     layout: rawLayout,
     setLayout,
     onStep,
@@ -346,9 +346,8 @@ function createWorkbenchUI(React, require) {
     const [copied, setCopied] = useSafeState(false);
     const [copyNotice, setCopyNotice] = useSafeState('');
     const titleId = useSafeId('dsh-wb-tour') + '-title';
-    const isEn = String(lang || '').toLowerCase().startsWith('en');
     const isPt = String(lang || '').toLowerCase().startsWith('pt');
-    const l = (zh, en, pt) => (isPt ? (pt ?? en) : isEn ? en : zh);
+    const l = (en, pt) => (isPt ? (pt ?? en) : en);
     const current = steps[Math.max(0, Math.min(steps.length - 1, step))] || {};
     const layout = rawLayout && typeof rawLayout === 'object' && rawLayout.side
       ? rawLayout
@@ -427,7 +426,7 @@ function createWorkbenchUI(React, require) {
       if (ok !== false) {
         if (copyTimerRef.current && typeof clearTimeout === 'function') clearTimeout(copyTimerRef.current);
         setCopied(true);
-        let msg = l('已复制指令，粘贴到对话发送即可', 'Prompt copied — paste into chat', 'Prompt copiado — cole na conversa');
+        let msg = l('Prompt copied — paste into chat', 'Prompt copiado — cole na conversa');
         if (msg === lastWbCopyAnnouncement) msg += '\u00A0';
         lastWbCopyAnnouncement = msg;
         setCopyNotice(msg);
@@ -514,7 +513,7 @@ function createWorkbenchUI(React, require) {
               ),
             ),
           ),
-          h('button', { type: 'button', className: 'dsh-wb-tour-skip', 'data-tour-skip': '', onClick: finish }, l('跳过', 'Skip', 'Pular')),
+          h('button', { type: 'button', className: 'dsh-wb-tour-skip', 'data-tour-skip': '', onClick: finish }, l('Skip', 'Pular')),
         ),
         h('h2', { id: titleId, className: 'dsh-wb-tour-title', 'data-dsh-editorial-heading': '' }, current.title),
         h('p', { className: 'dsh-wb-tour-desc' }, current.desc),
@@ -534,7 +533,7 @@ function createWorkbenchUI(React, require) {
                   title: current.prompt,
                   onClick: () => { void handleCopy(); },
                 },
-                isCopied ? l('已复制', 'Copied', 'Copiado') : (current.promptLabel || l('复制对话指令', 'Copy prompt', 'Copiar prompt da conversa')),
+                isCopied ? l('Copied', 'Copiado') : (current.promptLabel || l('Copy prompt', 'Copiar prompt da conversa')),
               ),
               h(
                 'span',
@@ -551,7 +550,7 @@ function createWorkbenchUI(React, require) {
           'div',
           { className: 'dsh-wb-tour-footer' },
           step > 0
-            ? h(Button, { type: 'button', variant: 'ghost', onClick: () => onStep?.(step - 1, true), 'data-tour-prev': '' }, l('上一步', 'Back', 'Voltar'))
+            ? h(Button, { type: 'button', variant: 'ghost', onClick: () => onStep?.(step - 1, true), 'data-tour-prev': '' }, l('Back', 'Voltar'))
             : h('span', null),
           h(
             'div',
@@ -565,7 +564,7 @@ function createWorkbenchUI(React, require) {
                 'data-tour-next': '',
                 onClick: () => (isLast ? finish() : onStep?.(step + 1, true)),
               },
-              isLast ? l('完成引导', 'Done', 'Concluir') : l('下一步', 'Next', 'Avançar'),
+              isLast ? l('Done', 'Concluir') : l('Next', 'Avançar'),
             ),
           ),
         ),
@@ -577,7 +576,7 @@ function createWorkbenchUI(React, require) {
     title,
     subtitle,
     icon = 'shield',
-    lang = 'zh',
+    lang = 'en',
     navigation,
     toolbar,
     actions,
@@ -606,10 +605,9 @@ function createWorkbenchUI(React, require) {
     const [tour, setTour] = useSafeState({ open: false, step: 0, manual: false });
     const [tourLayout, setTourLayout] = useSafeState(null);
     const hasTour = Array.isArray(tourSteps) && tourSteps.length > 0;
-    const isEn = String(lang || '').toLowerCase().startsWith('en');
     const isPt = String(lang || '').toLowerCase().startsWith('pt');
-    const tourLabel = isPt ? 'Guia interativo' : isEn ? 'Interactive guide' : '使用引导';
-    const tourTrigger = isPt ? '? Guia' : isEn ? '? Tour' : '? 引导';
+    const tourLabel = isPt ? 'Guia interativo' : 'Interactive guide';
+    const tourTrigger = isPt ? '? Guia' : '? Tour';
 
     useSafeEffect(() => {
       if (!workbench || !hasTour || modalOpen || readTourDone(tourStorageKey)) return undefined;

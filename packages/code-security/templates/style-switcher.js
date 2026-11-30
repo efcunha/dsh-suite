@@ -21,8 +21,6 @@ export const DSH_DEFAULT_FONT = 'auto';
 export const DSH_FONTS = Object.freeze([
   Object.freeze({
     id: 'arcade',
-    zh: '幼圆等宽',
-    zhShort: '幼圆',
     pt: 'YouYuan monoespaçado',
     ptShort: 'YouYuan',
     en: 'YouYuan Mono',
@@ -30,8 +28,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'auto',
-    zh: '跟随风格专属字（默认）',
-    zhShort: '专属字',
     pt: 'Fonte do estilo (padrão)',
     ptShort: 'Fonte do estilo',
     en: 'Match Style Font (Default)',
@@ -39,8 +35,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'songkai',
-    zh: '中宋+楷书',
-    zhShort: '中宋楷',
     pt: 'Song + Kai',
     ptShort: 'Song+Kai',
     en: 'Song + Kai',
@@ -48,8 +42,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'fangsong',
-    zh: '工程仿宋',
-    zhShort: '仿宋',
     pt: 'FangSong de engenharia',
     ptShort: 'FangSong',
     en: 'Blueprint FangSong',
@@ -57,8 +49,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'poster',
-    zh: '重磅画报黑',
-    zhShort: '画报黑',
     pt: 'Poster Sans de peso pesado',
     ptShort: 'Poster',
     en: 'Poster Sans',
@@ -66,8 +56,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'retro98',
-    zh: '千禧新宋',
-    zhShort: '新宋98',
     pt: 'SimSun Retro 98',
     ptShort: 'Retro 98',
     en: 'Retro 98 SimSun',
@@ -75,8 +63,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'serif',
-    zh: '思源书宋',
-    zhShort: '书宋',
     pt: 'Serif editorial',
     ptShort: 'Serif',
     en: 'Book Serif',
@@ -84,8 +70,6 @@ export const DSH_FONTS = Object.freeze([
   }),
   Object.freeze({
     id: 'modern',
-    zh: '现代思源黑',
-    zhShort: '思源黑',
     pt: 'Sans moderna',
     ptShort: 'Moderno',
     en: 'Modern Sans',
@@ -96,8 +80,6 @@ export const DSH_FONTS = Object.freeze([
 export const DSH_STYLES = Object.freeze([
   Object.freeze({
     id: 'harness',
-    zh: '原生清透',
-    zhShort: '原生',
     pt: 'Nativo translúcido',
     ptShort: 'Nativo',
     en: 'Native Airy',
@@ -107,8 +89,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'cream',
-    zh: '米白纸感',
-    zhShort: '米白色',
     pt: 'Papel off-white',
     ptShort: 'Off-white',
     en: 'Warm Cream',
@@ -118,8 +98,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'claude',
-    zh: 'Claude 暖书卷',
-    zhShort: 'Claude风',
     pt: 'Claude acolhedor',
     ptShort: 'Claude',
     en: 'Claude Warmth',
@@ -129,8 +107,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'pixel8bit',
-    zh: '8-Bit 掌机',
-    zhShort: '8-Bit',
     pt: '8-Bit portátil',
     ptShort: '8-Bit',
     en: 'Bright 8-Bit',
@@ -140,8 +116,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'mint',
-    zh: '晴空薄荷',
-    zhShort: '薄荷',
     pt: 'Menta de céu claro',
     ptShort: 'Menta',
     en: 'Airy Mint',
@@ -151,8 +125,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'glass',
-    zh: '晴昼琉璃',
-    zhShort: '琉璃',
     pt: 'Vidro de dia claro',
     ptShort: 'Vidro',
     en: 'Daylight Glass',
@@ -162,8 +134,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'eink',
-    zh: '护眼墨水屏',
-    zhShort: '墨水屏',
     pt: 'Papel E-Ink',
     ptShort: 'E-Ink',
     en: 'E-Ink Paper',
@@ -173,8 +143,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'blueprint',
-    zh: '工程晒图',
-    zhShort: '晒图',
     pt: 'Blueprint de engenharia',
     ptShort: 'Blueprint',
     en: 'Blueprint',
@@ -184,8 +152,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'risograph',
-    zh: '波普孔版',
-    zhShort: '孔版',
     pt: 'Revista Riso',
     ptShort: 'Riso',
     en: 'Riso Zine',
@@ -195,8 +161,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'win98',
-    zh: '云母流光',
-    zhShort: '云母',
     pt: 'Mica fluida',
     ptShort: 'Mica',
     en: 'Mica Fluent',
@@ -206,8 +170,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'songhui',
-    zh: '宋韵朱砂',
-    zhShort: '宋韵',
     pt: 'Xuan no estilo Song',
     ptShort: 'Song',
     en: 'Song Xuan',
@@ -217,8 +179,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'frutiger',
-    zh: '晴空水晶',
-    zhShort: '水晶',
     pt: 'Cristal de céu claro',
     ptShort: 'Água',
     en: 'Aqua Crystal',
@@ -228,8 +188,6 @@ export const DSH_STYLES = Object.freeze([
   }),
   Object.freeze({
     id: 'gazette',
-    zh: '铅字晨报',
-    zhShort: '晨报',
     pt: 'Gazeta',
     ptShort: 'Gazeta',
     en: 'Gazette',
@@ -1405,7 +1363,7 @@ export function createFontSwitcherComponent(React, requireFn) {
     font: controlledFont,
     style: controlledStyle,
     onChange,
-    lang = 'zh',
+    lang = 'en',
     id = 'dsh-font-switcher',
     compact = true,
     disabled = false,
@@ -1425,18 +1383,17 @@ export function createFontSwitcherComponent(React, requireFn) {
       if (controlledOpen === undefined) setInternalOpen(resolved);
       onOpenChange?.(resolved);
     };
-    const isZh = String(lang || '').toLowerCase().startsWith('zh');
     const isPt = String(lang || '').toLowerCase().startsWith('pt');
-    const label = (pt, en, zh) => (isPt ? pt : isZh ? zh : en);
+    const label = (pt, en) => (isPt ? pt : en);
     const preset = getDshFontPreset(activeFont);
     const P = resolveHostPrimitives(React, requireFn);
-    const triggerLabel = label(`Combinação de fontes: ${preset.pt}`, `Font pairing: ${preset.en}`, `字体搭配：${preset.zh}`);
+    const triggerLabel = label(`Combinação de fontes: ${preset.pt}`, `Font pairing: ${preset.en}`);
     const visibleText = compact
-      ? label(preset.ptShort, preset.enShort, preset.zhShort)
-      : label(preset.pt, preset.en, preset.zh);
+      ? label(preset.ptShort, preset.enShort)
+      : label(preset.pt, preset.en);
     const items = DSH_FONTS.map(option => ({
       id: option.id,
-      label: label(`${option.pt} (${option.enShort})`, `${option.en}`, `${option.zh} (${option.enShort})`),
+      label: label(`${option.pt} (${option.enShort})`, `${option.en}`),
     }));
     const selectFont = nextId => {
       const applied = writeDshFont(nextId);
@@ -1478,7 +1435,7 @@ export function createFontSwitcherComponent(React, requireFn) {
             }
           },
         },
-        h('span', { className: 'dsh-font-glyph', 'aria-hidden': 'true' }, isZh ? '字' : 'Aa'),
+        h('span', { className: 'dsh-font-glyph', 'aria-hidden': 'true' }, 'Aa'),
         h('span', { className: 'dsh-font-label' }, visibleText),
         renderDshIcon(React, { name: 'down', size: 13 }),
       ),
@@ -1501,7 +1458,7 @@ export function createStyleSwitcherComponent(React, requireFn) {
     onChange,
     onFontChange,
     showFontSwitcher = true,
-    lang = 'zh',
+    lang = 'en',
     id = 'dsh-style-switcher',
     compact = false,
     disabled = false,
@@ -1514,18 +1471,17 @@ export function createStyleSwitcherComponent(React, requireFn) {
     const activeFont = normalizeDshFont(controlledFont ?? syncedFont);
     const [open, setOpen] = typeof React.useState === 'function' ? React.useState(false) : [false, () => {}];
     const [fontOpen, setFontOpen] = typeof React.useState === 'function' ? React.useState(false) : [false, () => {}];
-    const isZh = String(lang || '').toLowerCase().startsWith('zh');
     const isPt = String(lang || '').toLowerCase().startsWith('pt');
-    const label = (pt, en, zh) => (isPt ? pt : isZh ? zh : en);
+    const label = (pt, en) => (isPt ? pt : en);
     const preset = getDshStylePreset(activeStyle);
     const P = resolveHostPrimitives(React, requireFn);
-    const triggerLabel = label(`Estilo de interface: ${preset.pt}`, `UI style: ${preset.en}`, `界面风格：${preset.zh}`);
+    const triggerLabel = label(`Estilo de interface: ${preset.pt}`, `UI style: ${preset.en}`);
     const visibleText = compact
-      ? label(preset.ptShort, preset.enShort, preset.zhShort)
-      : label(preset.pt, preset.en, preset.zh);
+      ? label(preset.ptShort, preset.enShort)
+      : label(preset.pt, preset.en);
     const items = DSH_STYLES.map(option => ({
       id: option.id,
-      label: label(`${option.pt} (${option.enShort})`, `${option.en}`, `${option.zh} (${option.enShort})`),
+      label: label(`${option.pt} (${option.enShort})`, `${option.en}`),
     }));
     const selectStyle = nextId => {
       const applied = writeDshStyle(nextId);

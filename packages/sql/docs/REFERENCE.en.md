@@ -4,7 +4,7 @@
 
 [Português (Brasil)](./REFERENCE.pt-BR.md) · [Overview](../README.en.md)
 
-![dsh-sql whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-whale-girl.png)
+![dsh-sql E F Cunha plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-efcunha.png)
 
 Connect SQLite, MySQL or PostgreSQL to manage connections in a visual live Settings panel, query data, and batch-inspect schemas and statistics from DSH. Includes engine-level read-only protection, sensitive column redaction (`redactColumns`), result and timeout limits, configurable approval-gated writes, and separate connection and permission checks.
 

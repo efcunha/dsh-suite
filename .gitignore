@@ -23,3 +23,6 @@ coverage/
 
 # Estado local de plugins
 .code-security/
+
+# Previews gerados pelos scripts de marca
+scripts/icon-preview.png

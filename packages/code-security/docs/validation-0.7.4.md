@@ -1,9 +1,9 @@
-# 0.7.4 验证记录（2026-10-28）
+# Registro de validação 0.7.4 (2026-10-28)
 
-Windows 默认回归 88 项：85 通过、3 项增强扫描器因本次未配置可执行文件而跳过，不记作通过。增强引擎的独立跨平台结果以该提交 CI 为准。
+Regressão padrão no Windows: 88 testes, 85 aprovados e 3 ignorados porque os scanners reforçados não tinham executável configurado nesta rodada; ignorados não são contados como aprovados. O resultado independente dos motores reforçados nos demais sistemas segue o CI daquele commit.
 
-真实 Git 对照复现旧版本在 info/attributes 下执行 clean 且漏读改动。当前版本在任何 diff 前拒绝该有效规则，保留上一扫描状态。全局属性文件被隔离；linked worktree common 目录、binary 属性与非 ASCII 伪注释也有回归。普通 Git 正向对照确实执行同一无害标记脚本。
+O controle real com Git reproduziu a falha da versão antiga, que executava o filtro `clean` sob `info/attributes` e deixava de ler as alterações. A versão atual recusa essa regra válida antes de qualquer diff e preserva o estado da varredura anterior. O arquivo global de atributos é isolado; o diretório `common` de linked worktrees, os atributos `binary` e os pseudo-comentários não ASCII também têm regressão. O controle positivo com Git comum executa de fato o mesmo script de marcação inofensivo.
 
-官方 DSH 0.2.1-rc.4 原生 secure_diff 读到新增 eval 行并报告 SEC-001；info/attributes 路径明确返回错误且未执行过滤器。未将未完成检查报告为通过。
+O `secure_diff` nativo do DSH 0.2.1-rc.4 oficial leu a linha `eval` adicionada e reportou SEC-001; o caminho `info/attributes` devolveu erro explícito sem executar o filtro. Nenhuma verificação incompleta foi reportada como aprovada.
 
-Web 插件加载与列表验收通过；具体工作台/发布包结果另行记录。没有声称真实 Electron 桌面验收，也不声称抵御另一个进程持续恶意修改 Git 元数据的文件系统竞态。
+O carregamento do plugin web e a aceitação da listagem passaram; os resultados específicos da estação de trabalho e do pacote publicado ficam registrados à parte. Não se afirma aceitação desktop real no Electron nem proteção contra uma corrida de sistema de arquivos em que outro processo altera continuamente os metadados do Git.

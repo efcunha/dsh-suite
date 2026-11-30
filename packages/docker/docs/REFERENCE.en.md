@@ -2,9 +2,7 @@
 
 # dsh-docker
 
-[中文](./REFERENCE.zh.md)
-
-![dsh-docker whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/assets/cover-whale-girl.png)
+![dsh-docker E F Cunha plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/docker/assets/cover-efcunha.png)
 
 Inspect and manage local Docker containers and images from DSH, read logs and run operations under the configured controls. Health checks distinguish engine connectivity from approval availability.
 

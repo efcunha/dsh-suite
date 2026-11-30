@@ -2,9 +2,7 @@
 
 # dsh-code-security
 
-[中文](./REFERENCE.zh.md)
-
-![dsh-code-security whale girl plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/assets/cover-whale-girl.png)
+![dsh-code-security E F Cunha plugin cover](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/assets/cover-efcunha.png)
 
 Inspect code and Git changes from DSH, review finding evidence and verify fixes. Built-in local rules can be complemented by Semgrep, Betterleaks and OSV, with findings, skips and incomplete checks reported separately.
 

@@ -4,7 +4,7 @@
 
 [English](./REFERENCE.en.md) · [Visão geral](../README.md)
 
-![Capa do plugin dsh-sql (garota baleia)](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-whale-girl.png)
+![Capa do plugin dsh-sql (marca E F Cunha)](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/sql/assets/cover-efcunha.png)
 
 Conecte SQLite, MySQL ou PostgreSQL e, no DSH, gerencie conexões por um painel visual de configuração com aplicação imediata, consulte dados e inspecione esquemas e estatísticas em lote. Oferece proteção somente leitura no nível do motor, mascaramento de colunas sensíveis (`redactColumns`), limites de resultado e de tempo limite, porta de aprovação configurável para operações de escrita de alto risco e relatórios separados de estado da conexão e das permissões.
 

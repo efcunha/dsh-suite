@@ -4,6 +4,13 @@
 
 > Cada versão traz a entrada em português do Brasil e, entre parênteses, a linha equivalente em inglês.
 
+## [Não publicado]
+
+- Identidade visual do plugin trocada pela marca E F Cunha Soft House: novo ícone com o cubo da casa e o emblema da função do plugin, capa e banner regerados, e diagrama de workflow com a paleta e o ícone atualizados.
+- Documentação, interface e código do plugin sem qualquer texto em chinês: removidos o README e o guia em chinês, a locale `zh.json`, os diagramas em chinês e as traduções na interface; a página de atualizações passa a exibir português do Brasil.
+- Keep the plugin's visual identity on the E F Cunha Soft House mark: new icon with the house cube and the plugin's function emblem, regenerated cover and banner, and the workflow diagram updated with the current palette and icon.
+- Remove every Chinese text from the plugin's documentation, interface, and code: dropped the Chinese README and guide, the `zh.json` locale, the Chinese diagrams, and the interface translations; the updates page now shows Brazilian Portuguese.
+
 ## 0.9.6-ptbr.1 (2026-11-28)
 
 - Conversão do plugin para português do Brasil: interface do painel de configurações, descrições das ferramentas, mensagens de erro/validação, notas de aprovação e schema de configuração traduzidos.
@@ -31,7 +38,7 @@
 
 ## 0.9.1 (2026-11-23)
 
-- Atualizados os comentários de configuração do `cordis.patch.yml` (com `url`, `ssl`, `readOnly` por conexão e `redactColumns`) e a documentação de referência bilíngue `docs/REFERENCE.{zh,en}.md` (com o painel visual de configurações da v0.9.0, `redactColumns`, links de troca de idioma e a redação das atualizações automáticas de versão menor e de correção). (Updated `cordis.patch.yml` config comments (`url`, `ssl`, per-connection `readOnly`, `redactColumns`) and bilingual `docs/REFERENCE.{zh,en}.md` (v0.9.0 visual Settings panel, `redactColumns`, peer language links, and compatible minor+patch auto-update wording).)
+- Atualizados os comentários de configuração do `cordis.patch.yml` (com `url`, `ssl`, `readOnly` por conexão e `redactColumns`) e a documentação de referência bilíngue `docs/REFERENCE.{pt-BR,en}.md` (com o painel visual de configurações da v0.9.0, `redactColumns`, links de troca de idioma e a redação das atualizações automáticas de versão menor e de correção). (Updated `cordis.patch.yml` config comments (`url`, `ssl`, per-connection `readOnly`, `redactColumns`) and bilingual `docs/REFERENCE.{pt-BR,en}.md` (v0.9.0 visual Settings panel, `redactColumns`, peer language links, and compatible minor+patch auto-update wording).)
 
 ## 0.9.0 (2026-11-23)
 
@@ -125,7 +132,7 @@
 
 ## 0.5.8 (2026-10-30)
 
-- Lista nativa de plugins e página de detalhes passaram a contar com um ícone de baleia-ruiva gerado especialmente: avatar grande, emblema de função distinto, margem transparente e legibilidade em 30 / 36 px; a capa original foi mantida. (Add purpose-made whale-girl artwork with a distinct function emblem, transparent padding and small-size readability; preserve the original cover.)
+- Lista nativa de plugins e página de detalhes passaram a contar com um ícone de marca CloudPilot gerado especialmente: avatar grande, emblema de função distinto, margem transparente e legibilidade em 30 / 36 px; a capa original foi mantida. (Add purpose-made CloudPilot artwork with a distinct function emblem, transparent padding and small-size readability; preserve the original cover.)
 
 ## 0.5.7 (2026-10-29)
 

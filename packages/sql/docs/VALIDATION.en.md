@@ -64,10 +64,6 @@ This page collects the validation history of the original README, preserving the
 - Official DSH 0.2.1-rc.3, native web version: the tool entry rejected the multi-statement and PRAGMA writes of the original Issue #3; the browser approval card showed the DROP that came after the 200-character limit and, on refusal, the real SQLite data remained intact. The browser used was Chrome in the background; the native Electron window was not validated.
 - To run the optional PostgreSQL regression: write the connection object JSON into the `DSH_SQL_TEST_POSTGRES` environment variable on a dedicated test environment and run `pnpm test`; when it is not set, the integration item is explicitly skipped, without starting or downloading any database.
 
-## Original Chinese record (translated)
-
-Validation host: Harness `0.2.0-rc.1` built from the official source code (commit `407e65c8`) + Node `24.16.0` (2026-09-28). All 53 plugin checks passed in an isolated environment; in the same host, 18 plugins loaded together, registering 6 tools, with the tool schemas and the health-check contract approved. No real ports or external services were used in this round.
-
 ## Original English record
 
 Validation host: Harness `0.2.0-rc.1` built from official sources (commit `407e65c8`) with Node `24.16.0` on 2026-09-28. All 53 plugin tests pass in an isolated environment; all 18 plugins mount together in one host registering 6 tools, with tool schemas and health-check contracts passing. No live ports or external services were exercised in this round.

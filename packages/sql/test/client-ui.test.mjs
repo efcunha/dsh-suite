@@ -349,7 +349,7 @@ test('templates/client.js, build scripts, and built lib/client.js (if present) p
   }
 })
 
-test('wrapped client registers all 3 settings slots + whale-girl section icon and keeps the panel in pt-BR regardless of the UI locale', () => {
+test('wrapped client registers all 3 settings slots + CloudPilot section icon and keeps the panel in pt-BR regardless of the UI locale', () => {
   const { source } = loadClientSource()
   const env = executeClientInVm(source, { initialLocale: 'zh-CN' })
 
@@ -383,7 +383,7 @@ test('wrapped client registers all 3 settings slots + whale-girl section icon an
   assert.equal(section.meta.label(), 'Banco de dados')
   assert.equal(tab.meta.label(), 'Banco de dados')
 
-  // Verify whale-girl icon renders an <img> with data:image/webp;base64
+  // Verify CloudPilot icon renders an <img> with data:image/webp;base64
   const iconTree = env.mockReact.renderTree(env.mockReact.React.createElement(icon.component, { size: 20 }))
   assert.equal(iconTree.type, 'img')
   assert.match(iconTree.props.src, /^data:image\/webp;base64,/)

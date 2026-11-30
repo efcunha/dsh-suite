@@ -6,6 +6,11 @@ Todas as mudanças relevantes deste plugin são anotadas aqui. O formato segue o
 
 ## [Não publicado]
 
+### Adicionado
+
+- Identidade visual do plugin trocada pela marca E F Cunha Soft House: novo ícone com o cubo da casa e o emblema da função do plugin, e a página de atualizações passa a exibir português do Brasil.
+- Remove every Chinese text from the plugin's documentation, interface, and code: dropped the Chinese reference guide, the `zh.json` locale, and the interface translations; the updates page now shows Brazilian Portuguese.
+
 ## [0.1.0] — 2026-11-29
 
 ### Adicionado

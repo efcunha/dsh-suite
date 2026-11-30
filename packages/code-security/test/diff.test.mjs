@@ -45,10 +45,10 @@ test('scanDiff checks added private keys, .env secrets and disabled audit at the
 })
 
 test('parseDiff decodes Git octal UTF-8 and quoted filename escapes', () => {
-  const encoded = [...Buffer.from('中文')].map(byte => '\\' + byte.toString(8).padStart(3, '0')).join('')
+  const encoded = [...Buffer.from('café')].map(byte => '\\' + byte.toString(8).padStart(3, '0')).join('')
   const header = '"b/src/' + encoded + '\\tquoted\\".js"'
   const files = parseDiff(['diff --git a/x b/x', '--- a/x', '+++ ' + header, '@@ -0,0 +1 @@', '+eval(input)'].join('\n'), 'C:/repo')
-  assert.equal(files[0]?.file, 'src/中文\tquoted".js')
+  assert.equal(files[0]?.file, 'src/café\tquoted".js')
   assert.deepEqual(files[0]?.added, [{ line: 1, text: 'eval(input)' }])
 })
 

@@ -9,19 +9,19 @@
  *    is active under `harness`, soften to breathable slate (#1f232b / #272c36),
  *    never pitch black (#000 / #090a0f / #151517).
  * 2. 13 SWITCHABLE PRESETS via `[data-dsh-style]` + 8 FONT PAIRINGS via `[data-dsh-font]`:
- *    - `harness`   (原生清透 / Native Airy)
- *    - `cream`     (米白纸感 / Warm Cream — stacked paper, dashed rows, bookmark tab)
- *    - `claude`    (Claude 暖书卷 / Claude Warmth — editorial serif, paper grain, borderless cards)
- *    - `pixel8bit` (8-Bit 掌机 / Bright 8-Bit — dot-matrix header, 2px borders, ▶ cursor, pixel progress)
- *    - `mint`      (晴空薄荷 / Airy Mint — mint daylight wash, white cards, emerald gradient primary)
- *    - `glass`     (晴昼琉璃 / Daylight Glass — visionOS-style vivid aurora mesh, deep frosted panes, indigo glow primary)
- *    - `eink`      (护眼墨水屏 / E-Ink Paper — matte warm paper, #171716 ink, 60ms snappy transitions)
- *    - `blueprint` (工程晒图 / Blueprint — cyanotype grid, Prussian #0d3b66 ink, safety-orange #e05a2b, `+` ticks)
- *    - `risograph` (波普孔版 / Riso Zine — halftone header, 2px #18181b outlines, #ff3e7f/#2563eb offset shadows)
- *    - `win98`     (云母流光 / Mica Fluent — Windows 11 Mica backdrop, 4px/8px Fluent radii, #005fb8 accent; id kept for saved prefs)
- *    - `songhui`   (宋韵朱砂 / Song Xuan — gold-flecked Xuan paper, 3px double #b83b2a masthead, seal stamps)
- *    - `frutiger`  (晴空水晶 / Aqua Crystal — liquid-crystal panes with edge refraction, aqua pills)
- *    - `gazette`   (铅字晨报 / Gazette — warm newsprint, 4px double #161514 masthead, 1px column rules, #9b1c1c seal)
+ *    - `harness`   (Native Airy)
+ *    - `cream`     (Warm Cream — stacked paper, dashed rows, bookmark tab)
+ *    - `claude`    (Claude Warmth — editorial serif, paper grain, borderless cards)
+ *    - `pixel8bit` (Bright 8-Bit — dot-matrix header, 2px borders, ▶ cursor, pixel progress)
+ *    - `mint`      (Airy Mint — mint daylight wash, white cards, emerald gradient primary)
+ *    - `glass`     (Daylight Glass — visionOS-style vivid aurora mesh, deep frosted panes, indigo glow primary)
+ *    - `eink`      (E-Ink Paper — matte warm paper, #171716 ink, 60ms snappy transitions)
+ *    - `blueprint` (Blueprint — cyanotype grid, Prussian #0d3b66 ink, safety-orange #e05a2b, `+` ticks)
+ *    - `risograph` (Riso Zine — halftone header, 2px #18181b outlines, #ff3e7f/#2563eb offset shadows)
+ *    - `win98`     (Mica Fluent — Windows 11 Mica backdrop, 4px/8px Fluent radii, #005fb8 accent; id kept for saved prefs)
+ *    - `songhui`   (Song Xuan — gold-flecked Xuan paper, 3px double #b83b2a masthead, seal stamps)
+ *    - `frutiger`  (Aqua Crystal — liquid-crystal panes with edge refraction, aqua pills)
+ *    - `gazette`   (Gazette — warm newsprint, 4px double #161514 masthead, 1px column rules, #9b1c1c seal)
  *    - Dual-layer Chinese + Latin typography per preset + independent `[data-dsh-font]` overrides
  *      (`auto`, `songkai`, `fangsong`, `poster`, `retro98`, `serif`, `arcade`, `modern`)
  * 3. SHARED v3 LAYOUT & MOTION PRIMITIVES:
@@ -58,7 +58,7 @@
   --dsh-display-weight: 650;
   --dsh-display-tracking: -0.01em;
   --dsh-body-tracking: normal;
-  --dsh-serif-font: "Palatino Linotype", Georgia, "Noto Serif SC", "STZhongsong", "华文中宋", "STSong", "华文宋体", serif;
+  --dsh-serif-font: "Palatino Linotype", Georgia, "Noto Serif SC", "STZhongsong", "STSong", serif;
   --dsw-font-family: var(--dsh-font-body);
   --dsw-font-markdown-base: var(--dsh-font-body);
 }
@@ -82,7 +82,7 @@
 }
 
 /* --------------------------------------------------------------------------
- * 2. Preset 1: `harness` — 原生清透 / Native Airy
+ * 2. Preset 1: `harness` — Native Airy
  * -------------------------------------------------------------------------- */
 [data-dsh-style="harness"],
 :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):where([data-dsh-style="harness"], :has([data-dsh-style="harness"])) {
@@ -162,7 +162,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 3. Preset 2: `cream` — 米白纸感 / Warm Cream (Deepened Materiality)
+ * 3. Preset 2: `cream` — Warm Cream (Deepened Materiality)
  *    - Stacked-paper double-edge card shadow
  *    - Dashed notebook row dividers
  *    - Warm bookmark-style active tab accent
@@ -217,7 +217,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 0 1px 2px rgba(68, 52, 32, 0.06), 3px 3px 0 #ebe3d1;
   --dsh-card-hover-shadow: 0 4px 10px rgba(68, 52, 32, 0.10), 4px 4px 0 #e2d7be;
   --dsh-surface-spotlight: rgba(166, 94, 46, 0.08);
-  --dsh-font-display: "Trebuchet MS", "STKaiti", "华文楷体", "Noto Serif SC SemiBold", serif;
+  --dsh-font-display: "Trebuchet MS", "STKaiti", "Noto Serif SC SemiBold", serif;
   --dsh-font-body: "Source Sans 3", "Noto Sans SC", "Microsoft YaHei UI", sans-serif;
   --dsh-font-mono: "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 700;
@@ -248,7 +248,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 4. Preset 3: `claude` — Claude 暖书卷 / Claude Warmth (Deepened Materiality)
+ * 4. Preset 3: `claude` — Claude Warmth (Deepened Materiality)
  *    - Editorial serif on headings, reader/detail titles & card titles (`[data-dsh-serif]`)
  *    - Subtle warm paper texture
  *    - Soft borderless surface cards
@@ -303,8 +303,8 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 0 1px 3px rgba(31, 30, 27, 0.05), 0 0 0 1px rgba(145, 139, 126, 0.13);
   --dsh-card-hover-shadow: 0 8px 22px rgba(31, 30, 27, 0.08), 0 0 0 1px rgba(145, 139, 126, 0.20);
   --dsh-surface-spotlight: rgba(201, 100, 66, 0.08);
-  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", "华文中宋", serif;
-  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", "华文宋体", serif;
+  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", serif;
+  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", serif;
   --dsh-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: -0.01em;
@@ -346,7 +346,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 5. Preset 4: `pixel8bit` — 8-Bit 掌机 / Bright 8-Bit (Deepened Materiality)
+ * 5. Preset 4: `pixel8bit` — Bright 8-Bit (Deepened Materiality)
  *    - 1px dot-matrix header pattern (`6px 6px`)
  *    - 2px solid #1e2826 borders + 2px 2px 0 pixel shadows
  *    - Animated `▶` active row cursor + stepped pixel progress helper
@@ -404,9 +404,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 2px 2px 0px #1e2826;
   --dsh-card-hover-shadow: 4px 4px 0px #1e2826;
   --dsh-surface-spotlight: rgba(46, 125, 91, 0.12);
-  --dsh-font-display: "Cascadia Code SemiBold", "Cascadia Code", "YouYuan", "幼圆", "Noto Sans SC", monospace;
-  --dsh-font-body: "Cascadia Code", "Cascadia Mono", "YouYuan", "幼圆", "Noto Sans SC", monospace;
-  --dsh-font-mono: "Cascadia Mono", "Cascadia Code", "YouYuan", "幼圆", Consolas, monospace;
+  --dsh-font-display: "Cascadia Code SemiBold", "Cascadia Code", "YouYuan", "Noto Sans SC", monospace;
+  --dsh-font-body: "Cascadia Code", "Cascadia Mono", "YouYuan", "Noto Sans SC", monospace;
+  --dsh-font-mono: "Cascadia Mono", "Cascadia Code", "YouYuan", Consolas, monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.03em;
   --dsh-body-tracking: 0.03em;
@@ -501,7 +501,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 6. Preset 5: `mint` — 晴空薄荷 / Airy Mint (v4 refresh)
+ * 6. Preset 5: `mint` — Airy Mint (v4 refresh)
  *    - Fresh mint daylight wash with soft sky corner glow
  *    - Crisp white cards on pale mint layers, emerald gradient primary
  *    - Modern Segoe UI Variable + YaHei UI typography (no monospace)
@@ -605,7 +605,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 7. Preset 6: `glass` — 晴昼琉璃 / Daylight Glass (v4 refresh)
+ * 7. Preset 6: `glass` — Daylight Glass (v4 refresh)
  *    - visionOS-style daylight: vivid indigo / rose / teal / amber aurora mesh
  *    - Deep frosted panes (`blur(24px) saturate(180%)`) with white specular rims
  *    - Indigo-violet gradient primary with soft glow, modern sans typography
@@ -727,7 +727,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 8. Preset 7: `eink` — 护眼墨水屏 / E-Ink Paper (NEW!)
+ * 8. Preset 7: `eink` — E-Ink Paper (NEW!)
  *    - Warm matte e-paper (`#F2F1EC` base, `#EAE8E1` layer, `#F7F6F2` card)
  *    - High-contrast `#171716` charcoal ink, crisp `1px solid #9E9C93` rules
  *    - `2px–4px` sharp corners, ultra-snappy `60ms` transitions, zero chromatic distraction
@@ -786,8 +786,8 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: none;
   --dsh-card-hover-shadow: none;
   --dsh-surface-spotlight: rgba(23, 23, 22, 0.06);
-  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", "华文中宋", serif;
-  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", "华文宋体", serif;
+  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", serif;
+  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", serif;
   --dsh-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: normal;
@@ -812,7 +812,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 9. Preset 8: `blueprint` — 工程晒图 / Blueprint (NEW!)
+ * 9. Preset 8: `blueprint` — Blueprint (NEW!)
  *    - Light cyanotype drafting paper (`#eaf3fb`) + dual millimeter grid (`24px` + `6px`)
  *    - Prussian engineering blue (`#0d3b66`) ink & `1px solid #1b5e8a` crisp rules
  *    - Industrial safety-orange (`#e05a2b`) primary accent + technical monospace
@@ -869,9 +869,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 0 0 0 1px #1b5e8a;
   --dsh-card-hover-shadow: 0 3px 0 #1b5e8a;
   --dsh-surface-spotlight: rgba(27, 94, 138, 0.09);
-  --dsh-font-display: "Cascadia Mono SemiBold", "Cascadia Mono", "STZhongsong", "华文中宋", "FangSong", "仿宋", monospace;
-  --dsh-font-body: "Cascadia Mono", "STFangsong", "华文仿宋", "FangSong", "仿宋", monospace;
-  --dsh-font-mono: "Cascadia Mono", "STFangsong", "华文仿宋", "FangSong", "仿宋", monospace;
+  --dsh-font-display: "Cascadia Mono SemiBold", "Cascadia Mono", "STZhongsong", "FangSong", monospace;
+  --dsh-font-body: "Cascadia Mono", "STFangsong", "FangSong", monospace;
+  --dsh-font-mono: "Cascadia Mono", "STFangsong", "FangSong", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.02em;
   --dsh-body-tracking: 0.02em;
@@ -918,7 +918,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 10. Preset 9: `risograph` — 波普孔版 / Riso Zine (NEW!)
+ * 10. Preset 9: `risograph` — Riso Zine (NEW!)
  *     - Warm printmaking paper (`#faf6ee`), bold `2px solid #18181b` outlines
  *     - Vibrant offset hard shadows (`3px 3px 0 #18181b` buttons, `4px 4px 0 #2563eb`/`#ff3e7f` cards/dialogs)
  *     - Subtle halftone dot pattern (`7px 7px`) on header
@@ -975,7 +975,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 4px 4px 0px #2563eb;
   --dsh-card-hover-shadow: 5px 5px 0px #ff3e7f;
   --dsh-surface-spotlight: rgba(253, 224, 71, 0.35);
-  --dsh-font-display: Impact, "Arial Black", "Noto Sans SC Black", "SimHei", "黑体", sans-serif;
+  --dsh-font-display: Impact, "Arial Black", "Noto Sans SC Black", "SimHei", sans-serif;
   --dsh-font-body: "Source Sans 3", "Noto Sans SC Medium", "Noto Sans SC", sans-serif;
   --dsh-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 900;
@@ -1021,7 +1021,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 11. Preset 10: `win98` — 云母流光 / Mica Fluent (v4: replaces Retro 98)
+ * 11. Preset 10: `win98` — Mica Fluent (v4: replaces Retro 98)
  *     The `win98` id is kept so saved preferences keep working.
  *     - Windows 11 Fluent "Mica": softly tinted desktop backdrop, translucent layers
  *     - 4px controls / 8px cards & flyouts, bottom-stroke control elevation
@@ -1157,7 +1157,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 12. Preset 11: `songhui` — 宋韵朱砂 / Song Xuan (NEW!)
+ * 12. Preset 11: `songhui` — Song Xuan (NEW!)
  *     - Warm gold-flecked Xuan paper (`#f7f3e8`, subtle `18px` gold-dust radial dots)
  *     - Double cinnabar masthead border (`3px double #b83b2a`)
  *     - Cinnabar seal-stamp primary buttons (`#b83b2a` with `#fbf9f2` ink, `2px` crisp corners)
@@ -1213,9 +1213,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: 0 1px 2px rgba(66, 52, 32, 0.05);
   --dsh-card-hover-shadow: 0 6px 16px rgba(66, 52, 32, 0.09);
   --dsh-surface-spotlight: rgba(184, 59, 42, 0.07);
-  --dsh-font-display: "STZhongsong", "华文中宋", "Noto Serif SC Black", "SimSun", "宋体", serif;
-  --dsh-font-body: "Palatino Linotype", "STKaiti", "华文楷体", "KaiTi", "楷体", "Noto Serif SC", serif;
-  --dsh-font-mono: "Cascadia Mono", Consolas, "STFangsong", "华文仿宋", monospace;
+  --dsh-font-display: "STZhongsong", "Noto Serif SC Black", "SimSun", serif;
+  --dsh-font-body: "Palatino Linotype", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  --dsh-font-mono: "Cascadia Mono", Consolas, "STFangsong", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.04em;
   --dsh-body-tracking: normal;
@@ -1249,7 +1249,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 13. Preset 12: `frutiger` — 晴空水晶 / Aqua Crystal (v4 refresh)
+ * 13. Preset 12: `frutiger` — Aqua Crystal (v4 refresh)
  *     - Clear sky-aqua daylight with a white sun bloom
  *     - "Liquid crystal" panes: light blur, high saturation, bright edge refraction
  *       (top-left specular + bottom-right rim) instead of the old split gloss
@@ -1384,7 +1384,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 }
 
 /* --------------------------------------------------------------------------
- * 14. Preset 13: `gazette` — 铅字晨报 / Gazette
+ * 14. Preset 13: `gazette` — Gazette
  *     - Warm newsprint base (`#f6f3ec`), `#ede8dd` layer, `#faf8f3` card, `#161514` ink
  *     - `4px double #161514` masthead border on `.pageHeader` / `.dsh-header`
  *     - Crisp `1px solid #161514` column rules, `0px–2px` editorial corners
@@ -1441,8 +1441,8 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
   --dsh-card-shadow: none;
   --dsh-card-hover-shadow: 2px 2px 0 #161514;
   --dsh-surface-spotlight: rgba(155, 28, 28, 0.06);
-  --dsh-font-display: Garamond, Georgia, "STZhongsong", "华文中宋", "Noto Serif SC Black", serif;
-  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", "华文宋体", serif;
+  --dsh-font-display: Garamond, Georgia, "STZhongsong", "Noto Serif SC Black", serif;
+  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", serif;
   --dsh-font-mono: "Cascadia Mono", Consolas, "Courier New", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: -0.01em;
@@ -1526,9 +1526,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="songkai"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="songkai"],
 [data-dsh-portal-synced][data-dsh-font="songkai"] {
-  --dsh-font-display: "STZhongsong", "华文中宋", "Noto Serif SC Black", "SimSun", "宋体", serif;
-  --dsh-font-body: "Palatino Linotype", "STKaiti", "华文楷体", "KaiTi", "楷体", "Noto Serif SC", serif;
-  --dsh-font-mono: "Cascadia Mono", Consolas, "STFangsong", "华文仿宋", monospace;
+  --dsh-font-display: "STZhongsong", "Noto Serif SC Black", "SimSun", serif;
+  --dsh-font-body: "Palatino Linotype", "STKaiti", "KaiTi", "Noto Serif SC", serif;
+  --dsh-font-mono: "Cascadia Mono", Consolas, "STFangsong", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.04em;
   --dsh-body-tracking: normal;
@@ -1541,9 +1541,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="fangsong"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="fangsong"],
 [data-dsh-portal-synced][data-dsh-font="fangsong"] {
-  --dsh-font-display: "Cascadia Mono SemiBold", "Cascadia Mono", "STZhongsong", "华文中宋", "FangSong", "仿宋", monospace;
-  --dsh-font-body: "Cascadia Mono", "STFangsong", "华文仿宋", "FangSong", "仿宋", monospace;
-  --dsh-font-mono: "Cascadia Mono", "STFangsong", "华文仿宋", "FangSong", "仿宋", monospace;
+  --dsh-font-display: "Cascadia Mono SemiBold", "Cascadia Mono", "STZhongsong", "FangSong", monospace;
+  --dsh-font-body: "Cascadia Mono", "STFangsong", "FangSong", monospace;
+  --dsh-font-mono: "Cascadia Mono", "STFangsong", "FangSong", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.02em;
   --dsh-body-tracking: 0.02em;
@@ -1556,7 +1556,7 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="poster"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="poster"],
 [data-dsh-portal-synced][data-dsh-font="poster"] {
-  --dsh-font-display: Impact, "Arial Black", "Noto Sans SC Black", "SimHei", "黑体", sans-serif;
+  --dsh-font-display: Impact, "Arial Black", "Noto Sans SC Black", "SimHei", sans-serif;
   --dsh-font-body: "Source Sans 3", "Noto Sans SC Medium", "Noto Sans SC", sans-serif;
   --dsh-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 900;
@@ -1571,9 +1571,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="retro98"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="retro98"],
 [data-dsh-portal-synced][data-dsh-font="retro98"] {
-  --dsh-font-display: Tahoma, "SimSun", "NSimSun", "宋体", "新宋体", sans-serif;
-  --dsh-font-body: Tahoma, "SimSun", "NSimSun", "宋体", "新宋体", sans-serif;
-  --dsh-font-mono: "Fixedsys", Consolas, "Courier New", "SimSun", "宋体", monospace;
+  --dsh-font-display: Tahoma, "SimSun", "NSimSun", sans-serif;
+  --dsh-font-body: Tahoma, "SimSun", "NSimSun", sans-serif;
+  --dsh-font-mono: "Fixedsys", Consolas, "Courier New", "SimSun", monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: normal;
   --dsh-body-tracking: normal;
@@ -1586,8 +1586,8 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="serif"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="serif"],
 [data-dsh-portal-synced][data-dsh-font="serif"] {
-  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", "华文中宋", serif;
-  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", "华文宋体", serif;
+  --dsh-font-display: "Palatino Linotype", Georgia, "Noto Serif SC SemiBold", "Noto Serif SC", "STZhongsong", serif;
+  --dsh-font-body: Georgia, "Noto Serif SC", "STSong", serif;
   --dsh-font-mono: "Cascadia Code", "Cascadia Mono", Consolas, monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: -0.01em;
@@ -1601,9 +1601,9 @@ body[data-ds-dark-theme] :where([role="dialog"], [role="alertdialog"], [role="me
 :root[data-dsh-font="arcade"] :where([role="dialog"], [role="alertdialog"], [role="menu"], dialog):has([data-dsh-style]),
 [data-dsh-style][data-dsh-font="arcade"],
 [data-dsh-portal-synced][data-dsh-font="arcade"] {
-  --dsh-font-display: "Cascadia Code SemiBold", "Cascadia Code", "YouYuan", "幼圆", "Noto Sans SC", monospace;
-  --dsh-font-body: "Cascadia Code", "Cascadia Mono", "YouYuan", "幼圆", "Noto Sans SC", monospace;
-  --dsh-font-mono: "Cascadia Mono", "Cascadia Code", "YouYuan", "幼圆", Consolas, monospace;
+  --dsh-font-display: "Cascadia Code SemiBold", "Cascadia Code", "YouYuan", "Noto Sans SC", monospace;
+  --dsh-font-body: "Cascadia Code", "Cascadia Mono", "YouYuan", "Noto Sans SC", monospace;
+  --dsh-font-mono: "Cascadia Mono", "Cascadia Code", "YouYuan", Consolas, monospace;
   --dsh-display-weight: 700;
   --dsh-display-tracking: 0.015em;
   --dsh-body-tracking: normal;

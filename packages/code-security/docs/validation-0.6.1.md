@@ -1,16 +1,16 @@
-# 0.6.1 验证记录
+# Registro de validação 0.6.1
 
-日期：2026-10-26。官方 Windows 宿主：DSH 0.2.1-rc.3。
+Data: 2026-10-26. Host oficial no Windows: DSH 0.2.1-rc.3.
 
-## 行为变化
+## Mudanças de comportamento
 
-移除旧 Git 不支持隔离属性时的无保护重试；明确返回检查未完成，并建议升级 Git 或改用全文件扫描，避免执行仓库过滤器后仍误报通过。
+Remove a retentativa sem proteção quando o Git antigo não suporta o isolamento de atributos; retorna explicitamente "verificação incompleta" e recomenda atualizar o Git ou usar a varredura completa do arquivo, evitando que a execução dos filtros do repositório ainda resulte em um falso "aprovado".
 
-## 验证与限制
+## Verificação e limites
 
-- Windows 本地：85 项，82 通过、3 跳过；没有把跳过计为通过。
-- 真实当前 Git 的 fsmonitor/clean filter 防护及阳性对照通过；不支持 --attr-source 的旧 Git 通过注入执行器模拟，未安装旧二进制。3 项外部扫描器检查明确跳过。
-- GitHub 的跨平台 CI 和 npm 发布完整性以该版本工作流及 registry 为准；本记录不把本地测试等同于已发布。
+- Windows local: 85 testes, 82 aprovados e 3 ignorados; nenhum teste ignorado foi contado como aprovado.
+- A proteção real do Git atual contra `fsmonitor`/`clean filter` e o controle positivo passaram; o Git antigo sem suporte a `--attr-source` foi simulado por injeção de executor, sem instalar binários antigos. As 3 verificações de scanners externos foram explicitamente ignoradas.
+- O CI multiplataforma do GitHub e a integridade da publicação no npm seguem o workflow e o registry daquela versão; este registro não equipara os testes locais a uma publicação concluída.
 
 ## English
 

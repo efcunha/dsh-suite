@@ -66,10 +66,6 @@ Esta página reúne o histórico de validação do README original, preservando 
 - DSH 0.2.1-rc.3 oficial, versão nativa web: a entrada das ferramentas rejeitou as múltiplas instruções e a escrita via PRAGMA do Issue #3 original; o cartão de aprovação no navegador exibiu o DROP que ficava depois dos 200 caracteres e, ao recusar, os dados reais do SQLite permaneceram intactos. O navegador usado foi o Chrome em segundo plano; a janela nativa do Electron não foi validada.
 - Para rodar a regressão opcional de PostgreSQL: grave o JSON do objeto de conexão na variável de ambiente `DSH_SQL_TEST_POSTGRES` em um ambiente de teste dedicado e execute `pnpm test`; quando ela não está definida, o item de integração é explicitamente ignorado, sem iniciar nem baixar banco algum.
 
-## Registro original em chinês (traduzido)
-
-Host de validação: Harness `0.2.0-rc.1` compilado a partir do código-fonte oficial (commit `407e65c8`) + Node `24.16.0` (2026-09-28). As 53 verificações do plugin passaram em ambiente isolado; no mesmo host, 18 plugins carregaram juntos, registrando 6 ferramentas, com os schemas das ferramentas e o contrato de verificação de saúde aprovados. Nesta rodada não foram usadas portas reais nem serviços externos.
-
 ## Registro original em inglês
 
 Validation host: Harness `0.2.0-rc.1` built from official sources (commit `407e65c8`) with Node `24.16.0` on 2026-09-28. All 53 plugin tests pass in an isolated environment; all 18 plugins mount together in one host registering 6 tools, with tool schemas and health-check contracts passing. No live ports or external services were exercised in this round.

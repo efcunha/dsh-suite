@@ -15,6 +15,8 @@ dsh-suite/
 │   ├── docker/          @stardustlc/dsh-docker    v0.5.25   operação de contêineres
 │   ├── redis/           dsh-redis                 v0.1.0    cache, datastore e locks distribuídos
 │   └── sql/             dsh-sql                   v0.9.6    acesso a PostgreSQL/MySQL/SQLite
+├── brand/               a marca E F Cunha, fonte de todas as imagens
+├── scripts/             geradores de ícones, capas, banners e diagramas
 ├── package.json         orquestrador de build/test
 └── .gitignore
 ```
@@ -134,8 +136,35 @@ precisa de um pacote já compilado para carregar.
 | `packages/code-security/docs/USAGE.md` | Como usar a segurança de código |
 | `packages/docker/docs/USAGE.md` | Como usar o Docker |
 
-Cada pacote também traz `README` (pt, en e zh quando o plugin tem as três) e `docs/REFERENCE.*.md` com a
+Cada pacote também traz `README` em português (BR) e em inglês, e `docs/REFERENCE.*.md` com a
 referência de configuração.
+
+## Marca
+
+A identidade visual da suíte é a **E F Cunha Soft House**: o cubo isométrico com as letras E e F e as
+trilhas de circuito, no gradiente azul da casa. O arquivo-fonte vive em `brand/`, e todo o resto das
+imagens da suíte é gerado a partir dele — não edite os PNG, SVG e WebP das capas, dos ícones e dos
+diagramas na mão.
+
+```bash
+# Ícones dos plugins, capas, banners e cartão da suíte
+python scripts/make-brand.py
+
+# Diagramas de workflow dos READMEs (claro, escuro e móvel, em pt-BR e en)
+python scripts/make-workflows.py
+```
+
+| Arquivo | O que é |
+| --- | --- |
+| `brand/efcunha-logo.png` | O logo completo da casa: cubo e wordmark |
+| `brand/efcunha-mark.png` | A marca: o cubo sozinho, em PNG com transparência |
+| `brand/efcunha-wordmark.png` | O texto "E F Cunha Soft House", sem o cubo |
+| `scripts/make-brand.py` | Gera os ícones (um por plugin), as capas, os banners e o cartão da suíte |
+| `scripts/make-workflows.py` | Gera os diagramas de workflow e embute o ícone do plugin neles |
+
+O ícone de cada plugin é o cubo da casa com o emblema da função do plugin num disco sobreposto
+(cilindro de banco de dados, pilha de barras, caixa em isométrico e escudo). O `assets/plugin-icon.source.json`
+de cada pacote registra como o arquivo foi produzido.
 
 ## Release
 

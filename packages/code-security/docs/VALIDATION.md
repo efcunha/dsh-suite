@@ -1,92 +1,86 @@
-# dsh-code-security 验证记录
+# Registro de validação do dsh-code-security
 
-## 2026-10-28：0.7.4
+## 2026-10-28: 0.7.4
 
-[本次修复与验收边界](validation-0.7.4.md)。
+[Corrigendas e limites de aceitação desta rodada](validation-0.7.4.md).
 
-## 2026-10-26：0.6.1
+## 2026-10-26: 0.6.1
 
-[本次修复、回归与未验收范围](validation-0.6.1.md)。
+[Corrigidas, regressão e escopo não verificado desta rodada](validation-0.6.1.md).
 
-本页整理原 README 的历史验证说明，保留当时的版本、日期与范围。自动测试、启动检查、浏览器操作和真实服务验收分别记录，不能相互替代。更详细的版本验收文件仍保留在仓库中。
+Esta página reúne o histórico de validação do README original, preservando as versões, datas e escopos da época. Testes automatizados, verificações de inicialização, operações no navegador e aceitação em serviços reais são registrados separadamente e não se substituem. Os arquivos mais detalhados de aceitação por versão continuam no repositório.
 
-## Bundle 安装
+## Instalação do bundle
 
-本页记录的验证均在 DSH 的 **desktop** 与 **web** 配置中完成。以下说明与组装该验证 bundle 时使用的安装方式一致。
+As validações registradas nesta página foram feitas nos perfis **desktop** e **web** do DSH. As instruções abaixo correspondem à forma de instalação usada ao montar o bundle de validação.
 
-### 在 DSH 中安装
+### Instalar no DSH
 
-本插件以 npm 包形式分发，可安装到 DSH 的 **desktop** 配置（本机应用）或 **web** 配置（DSH web）。
+Este plugin é distribuído como pacote npm e pode ser instalado no perfil **desktop** (aplicativo local) ou no perfil **web** (DSH web) do DSH.
 
-**desktop 配置：**
+**Perfil desktop:**
 
 ```bash
 dsh plugin --profile desktop add dsh-code-security
 ```
 
-**web 配置：**
+**Perfil web:**
 
 ```bash
 dsh plugin --profile web add dsh-code-security
 ```
 
-在界面中，等价操作是 **Plugins → Add plugin** 并填写包名。安装后需**重启 DSH**：配置组合会在启动时重建。
+Pelo painel, o caminho equivalente é **Plugins → Add plugin** e informar o nome do pacote. Depois de instalar, é preciso **reiniciar o DSH**: a composição do perfil é remontada no boot.
 
-宿主要求：DSH `>=0.2.2-rc.3`。
+Requisito do host: DSH `>=0.2.2-rc.3`.
 
-### npm 版本与本仓库的差异
+### Versão do npm × versão deste repositório
 
-上述命令安装的是 **npm 上已发布的最新版本**，它可能**早于**本仓库中的代码——用 `npm view dsh-code-security version`
-核对，并与本包 `package.json` 中的 `version` 比较。若要运行此处的代码，请用 `link:` 安装本地目录：
-它会创建符号链接，插件直接从该目录加载代码——无需重新构建，也无需发布：
+O comando acima instala a **última versão publicada no npm**, que pode ser **anterior** ao código deste repositório — confira `npm view dsh-code-security version` e compare com a `version` do `package.json` deste pacote. Para rodar exatamente o código daqui, instale a pasta local por `link:`, que cria um link simbólico para a pasta e carrega o código de lá, sem recompilar e sem publicar:
 
 ```bash
 dsh plugin --profile desktop add link:/absolute/path/dsh-suite/packages/code-security
 dsh plugin --profile web    add link:/absolute/path/dsh-suite/packages/code-security
 ```
 
-套件的完整指南（包矩阵、本地安装、移除、更新与验证）见
-[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md)。
+O guia completo da suíte (matriz de pacotes, instalação local, remoção, atualização e verificação) está em
+[`docs/INSTALL.md`](https://github.com/efcunha/dsh-suite/blob/main/docs/INSTALL.md).
 
-### 安装验证
+### Verificação da instalação
 
-- `pnpm install` 与 `pnpm test` 可在本地 checkout 中复现该包的测试套件；未指定原生程序路径时，三项原生引擎集成测试明确跳过。
-- `dsh --profile desktop --dump-config` 可核对插件是否已进入该配置，并显示 `cordis.patch.yml` 中应用的 `config`。
-- 验证结束后如需从配置中移除插件：
+- `pnpm install` e `pnpm test` reproduzem a suíte de testes deste pacote em um checkout local; quando o caminho dos programas nativos não é informado, os três testes de integração dos motores nativos são explicitamente ignorados.
+- `dsh --profile desktop --dump-config` permite conferir se o plugin já entrou na composição e mostra o `config` aplicado pelo `cordis.patch.yml`.
+- Depois da verificação, para remover o plugin da composição:
 
 ```bash
 dsh plugin --profile desktop remove dsh-code-security
 dsh plugin --profile web    remove dsh-code-security
 ```
 
-移除后重启 DSH；版本矩阵、更新流程与完整的安装/移除说明见上面的套件指南。
+Depois de remover, reinicie o DSH; a matriz de versões, o fluxo de atualização e as instruções completas de instalação/remoção estão no guia da suíte acima.
 
-## 0.4.1（2026-10-15）
+## 0.4.1 (2026-10-15)
 
-79 项 Windows 测试全部通过，包含下列三个真实原生引擎。新增同一行同时命中注入与高熵密钥的回归，确认其他规则的证据、返回值、历史、基线和导出也不再带出原值；截断的字符串使用相同判断。其余功能与客户端沿用 0.4.0 的验收范围。
+Todos os 79 testes do Windows passaram, incluindo os três motores nativos reais a seguir. A nova regressão para uma mesma linha que acerta tanto a detecção de injeção quanto a chave de alta entropia confirma que a evidência das outras regras, os valores de retorno, o histórico, as baselines e as exportações também não carregam mais o valor original; strings truncadas usam o mesmo critério. O restante das funções e do cliente mantém o escopo de aceitação da versão 0.4.0.
 
-## 0.4.0（2026-10-15）
+## 0.4.0 (2026-10-15)
 
-本地环境：Windows、Node 24.16.0、官方 npm DSH 0.2.1-alpha.3。全部使用 E 盘隔离目录与合成数据，没有复制用户密钥或修改前台桌面窗口。
+Ambiente local: Windows, Node 24.16.0, DSH oficial do npm 0.2.1-alpha.3. Tudo usou diretórios isolados na unidade E e dados sintéticos, sem copiar chaves do usuário nem mexer na janela de desktop em primeiro plano.
 
-- **78 项 Windows 测试通过，无跳过**，包含真实 Betterleaks 1.9.0、Semgrep CE 1.181.0、OSV-Scanner 2.7.0。普通未安装原生引擎的测试运行会明确跳过这三项，不能等同于原生验收。
-- **真实原生引擎**：合成令牌/占位符和脱敏、局部变量传播、参数化 SQL、DOMPurify 导入与同名参数、传递依赖的离线公告/修复版本/缺库/损坏锁文件。OSV 另覆盖 Git 忽略了临时目录的真实仓库，避免跳过快照后产生空结果。
-- **官方 DSH 网页端实际操作**：项目登记与空态、检查工具、增强扫描、脱敏证据、SARIF 下载、离线漏洞编号/修复版本、缺失程序、取消、修复复查、中文/英文切换、390px 窄屏。浏览器控制插件不可用，使用独立的无头系统 Chrome 与 Playwright；控制台/页面错误为 0，无横向溢出。
-- **自动检查回归**：默认关闭、未跟踪文件、手动结果隔离、已接受基线过滤、新一轮取消、过期事件竞态及被动上下文注册；不启动模型或擅自接受基线。
-- **发布包安装**：用官方 CLI 将最终本地 tarball 安装到新的隔离 profile，核对版本、十个工具、PEP 621、脱敏、SARIF、客户端及三份规则文件。公开 registry 与 CI 产物的一致性由独立发布流程核对。
+- **78 testes do Windows passaram, sem pulos**, incluindo Betterleaks 1.9.0, Semgrep CE 1.181.0 e OSV-Scanner 2.7.0 reais. Uma execução normal sem os motores nativos instalados deixa esses três testes explicitamente ignorados, o que não equivale à aceitação nativa.
+- **Motores nativos reais**: tokens/placeholders sintéticos e mascaramento, propagação de variáveis locais, SQL parametrizado, importação do DOMPurify e parâmetros com o mesmo nome, avisos offline e versões de correção de dependências transitivas, biblioteca ausente e lock file corrompido. O OSV ainda cobriu um repositório real com diretórios temporários ignorados pelo Git, para evitar um resultado vazio depois do snapshot ignorado.
+- **Operação real no DSH web oficial**: registro de projeto e estado vazio, ferramentas de verificação, varredura reforçada, evidências mascaradas, download de SARIF, identificadores de vulnerabilidade e versões de correção offline, programas ausentes, cancelamento, reverificação de correções, troca de idioma e tela estreita de 390px. O plugin de controle do navegador não estava disponível, então foram usados um Chrome headless do sistema e o Playwright; erros de console/página: 0, sem estouro horizontal.
+- **Regressão das verificações automáticas**: desligadas por padrão, arquivos não rastreados, isolamento dos resultados manuais, filtragem de baselines já aceitas, cancelamento de uma nova rodada, corrida de eventos vencidos e registro passivo de contexto; sem iniciar modelo nem aceitar baseline por conta própria.
+- **Instalação do pacote publicado**: com a CLI oficial, o tarball local final foi instalado em um perfil isolado novo e conferido em versão, dez ferramentas, PEP 621, mascaramento, SARIF, cliente e os três arquivos de regras. A consistência entre o registry público e os artefatos de CI é verificada por um processo de publicação independente.
 
-**验收边界**：本轮未操作原生桌面窗口；网页版结果不记作桌面端验收。文件预览仅验证了未打开对应聊天时的明确提示，没有完成活动聊天中的文件跳转。已知漏洞在线查询曾在真实 OSV 程序中检查样例依赖；离线匹配使用合成数据库，不代表完整公共漏洞库覆盖或准确率测评。未调用用户的真实模型完成一轮任务。
+**Limites de aceitação**: nesta rodada não se operou a janela nativa de desktop; os resultados do web não contam como aceitação desktop. A pré-visualização de arquivo só validou a mensagem explícita quando a conversa correspondente não está aberta, e o salto de arquivo dentro de uma conversa ativa não foi concluído. A consulta online de vulnerabilidades conhecidas foi exercida contra programas OSV reais com dependências de exemplo; o casamento offline usa um banco sintético e não representa cobertura completa nem medição de acurácia do banco público de vulnerabilidades. Nenhuma tarefa foi concluída com o modelo real do usuário.
 
-CI 新增 Windows/Linux × Node 22/24，以及两种系统上的固定原生引擎任务；每个运行结果可在 [Actions](https://github.com/STARDUSTLC666/dsh-code-security/actions) 独立查看。扫描通过、相关功能测试通过、包已发布和桌面操作通过是不同结论。
-
-## 原中文记录
-
-2026-09-13 修复：保留宿主 `subprocess.spawn` 的服务对象，避免方法独立传递后因 `this` 丢失而报错。该路径已在隔离宿主进程服务中实测通过。`secure_diff` 已通过真实宿主进程服务读取隔离 Git 仓库差异，正确识别变更文件和新增行。
+O CI passou a incluir Windows/Linux × Node 22/24, além de tarefas com os motores nativos fixados nos dois sistemas; cada resultado pode ser conferido de forma independente em [Actions](https://github.com/STARDUSTLC666/dsh-code-security/actions). Varredura aprovada, testes das funções aprovados, pacote publicado e operação desktop aprovada são conclusões diferentes.
 
 ## Original English record
 
 2026-09-13 fix: retain the service receiver when calling `subprocess.spawn`, preventing failures caused by passing the method as an unbound callback. Verified against a real isolated host subprocess service. `secure_diff` reads a real isolated Git repository through the host subprocess service and reports the changed file and added line.
 
-## 0.3.6 原验证说明
+## 0.3.6 Nota de validação original
 
-验证宿主：官方源码构建的 Harness `0.2.0-rc.1`（commit `407e65c8`）+ Node `24.16.0`（2026-09-28）。31 项插件测试在隔离环境全部通过；同一个宿主里 18 个插件共同加载，注册 10 个工具，工具 schema 与健康检查契约通过。本轮未启用真实端口与外部服务。
+Host de validação: Harness `0.2.0-rc.1` compilado a partir do código-fonte oficial (commit `407e65c8`) + Node `24.16.0` (2026-09-28). As 31 verificações do plugin passaram em ambiente isolado; no mesmo host, 18 plugins carregaram juntos, registrando 10 ferramentas, com os schemas das ferramentas e o contrato de verificação de saúde aprovados. Nesta rodada não foram usadas portas reais nem serviços externos.

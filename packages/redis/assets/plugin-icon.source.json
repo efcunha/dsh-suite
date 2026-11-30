@@ -1,9 +1,11 @@
 {
-  "source": "original vector-ish artwork drawn with Pillow",
-  "script": "scripts/make-icon.py",
-  "description": "Emblema original de pilha de barras (a forma que o Redis usa para representar seus tipos de dado), em índigo com a barra superior em ciano e contorno navy.",
-  "license": "MIT (criado para este repositório)",
-  "transform": "desenho 1024x1024 -> recorte pela área opaca -> redução LANCZOS para 204x204 -> WebP 256x256 com fundo transparente",
+  "source": "brand/efcunha-mark.png",
+  "generator": "scripts/make-brand.py",
+  "brand": "CloudPilot",
+  "package": "dsh-redis",
+  "emblem": "pilha de barras (os tipos empilhados do Redis)",
+  "license": "MIT (marca e arte criadas para este repositorio)",
+  "transform": "marca 982x677 -> separacao da engrenagem por componente conexo -> traco dilatado 9px -> emblema da funcao no lugar da engrenagem -> recorte pela area opaca -> reducao LANCZOS para 204x204 no tile arredondado 224x224 -> WebP 256x256",
   "width": 256,
   "height": 256
 }

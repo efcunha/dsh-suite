@@ -1,16 +1,16 @@
-# 0.4.3 验证记录
+# Registro de validação 0.4.3
 
-日期：2026-10-26。官方 Windows 宿主：DSH 0.2.1-rc.3。
+Data: 2026-10-26. Host oficial no Windows: DSH 0.2.1-rc.3.
 
-## 行为变化
+## Mudanças de comportamento
 
-确认门读取宿主当前会话的真实审批策略；never 模式不再被误报为用户拒绝，自检明确显示无法询问的原因与解决选项。默认确认保护保持启用。
+Os gates de confirmação leem a política de aprovação efetiva da sessão atual do host; no modo never a execução é negada com opções acionáveis em vez de ser reportada como rejeição do usuário, e o autoteste mostra o mesmo estado. Os gates padrão continuam habilitados.
 
-## 验证与限制
+## Verificação e limites
 
-- Windows 本地：41 项，41 通过、0 跳过；没有把跳过计为通过。
-- 官方 RC.3 的 tools.execute 实际调用确认 never 拒绝与健康诊断；Docker 引擎未运行，容器生命周期未验收。
-- GitHub 的跨平台 CI 和 npm 发布完整性以该版本工作流及 registry 为准；本记录不把本地测试等同于已发布。
+- Windows local: 41 testes, 41 aprovados e 0 ignorados; nenhum teste ignorado foi contado como aprovado.
+- Na chamada real de `tools.execute` do RC.3 oficial foram conferidos a negação no modo never e o diagnóstico de saúde; o daemon do Docker não estava em execução, e o ciclo de vida de contêineres não foi aceito.
+- O CI multiplataforma do GitHub e a integridade da publicação no npm seguem o workflow e o registry daquela versão; este registro não equipara os testes locais a uma publicação concluída.
 
 ## English
 

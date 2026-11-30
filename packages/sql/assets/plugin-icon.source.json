@@ -1,17 +1,11 @@
 {
-  "source": "built-in image_gen",
-  "characterReference": "dsh-dream/assets/cover-whale-girl.png",
-  "styleAnchor": "generated dsh-dream icon",
-  "sourceSha256": "f516bc798345b6c796a3cf28aa98bd943391c9f25a29b18357b24a922586ea52",
-  "promptFile": "assets/plugin-icon.prompt.txt",
-  "transform": "preserve generated alpha; contain inside 224x224; add 16px transparent margin; encode 256x256 WebP quality 90",
+  "source": "brand/efcunha-mark.png",
+  "generator": "scripts/make-brand.py",
+  "brand": "CloudPilot",
+  "package": "dsh-sql",
+  "emblem": "cilindro de banco de dados",
+  "license": "MIT (marca e arte criadas para este repositorio)",
+  "transform": "marca 982x677 -> separacao da engrenagem por componente conexo -> traco dilatado 9px -> emblema da funcao no lugar da engrenagem -> recorte pela area opaca -> reducao LANCZOS para 204x204 no tile arredondado 224x224 -> WebP 256x256",
   "width": 256,
-  "height": 256,
-  "alphaBounds": {
-    "left": 22,
-    "top": 22,
-    "right": 236,
-    "bottom": 230
-  },
-  "originalCoverUnchanged": true
+  "height": 256
 }

@@ -1,219 +1,226 @@
-# 更新记录
+# Registro de alterações
+
+## [Não publicado]
+
+- Identidade visual do plugin trocada pela marca E F Cunha Soft House: novo ícone com o cubo da casa e o emblema da função do plugin, capa e banner regerados, e diagrama de workflow com a paleta e o ícone atualizados.
+- Documentação, interface e código do plugin sem qualquer texto em chinês: removidos o README e o guia em chinês, a locale `zh.json`, os diagramas e as capturas em chinês e as traduções na interface; a página de atualizações passa a exibir português do Brasil.
+- Keep the plugin's visual identity on the E F Cunha Soft House mark: new icon with the house cube and the plugin's function emblem, regenerated cover and banner, and the workflow diagram updated with the current palette and icon.
+- Remove every Chinese text from the plugin's documentation, interface, and code: dropped the Chinese README and guide, the `zh.json` locale, the Chinese diagrams and screenshots, and the interface translations; the updates page now shows Brazilian Portuguese.
 
 ## 0.10.5 (2026-11-28)
 
-- 更新详情页现在会保留较新检查的结果，慢轮询返回时不再把版本或任务状态退回旧值。
+- A página de detalhes das atualizações agora preserva o resultado mais recente da verificação: um polling lento que retorna depois não reverte mais a versão ou o status da tarefa para valores antigos.
 - Keep newer update-check results and job status when an older background request finishes later.
 
 ## 0.10.4 (2026-11-25)
 
-- 限制策略读取与 glob 规模，修复字面字符误匹配，为 diff/路径解析设置上限，并核对已打开扫描记录的文件身份。
+- Limita a leitura da política e o tamanho dos globs, corrige o falso casamento de caracteres literais, impõe limites à análise de diff/caminhos e confere a identidade dos arquivos dos registros de varredura abertos.
 - Bound policy loading, compile literal-safe policy globs, cap diff/path parsing, and verify opened scan-state identity.
 
 
 ## 0.10.3 (2026-11-25)
 
-- 扫描源码、依赖清单及增量审查时，核验打开前后的文件身份与工作区边界，拒绝扫描途中被替换的外部链接，并明确报告覆盖不完整。
-- 目录改为逐项流式遍历，限制超大目录的访问数量；依赖扫描对不存在的目标继续返回不完整覆盖结果。
-- 为安全策略 glob 编译加入有界 LRU 缓存，减少重复匹配开销，策略修改后立即按新规则生效。
+- Ao varrer código-fonte, manifestos de dependências e revisões incrementais, verifica a identidade dos arquivos antes e depois da leitura e os limites do workspace, recusa links externos substituídos durante a varredura e reporta explicitamente a cobertura incompleta.
+- A travessia de diretórios passa a ser feita item a item, com limite de itens acessados em diretórios muito grandes; a varredura de dependências continua retornando cobertura incompleta para alvos inexistentes.
+- A compilação dos globs da política de segurança passa a usar cache LRU limitado, reduzindo o custo de casamentos repetidos e aplicando as novas regras assim que a política muda.
 - Verify file identity and workspace boundaries before consuming source, dependency, and incremental-review documents; reject substituted external links and report incomplete coverage.
 - Stream directory traversal with a visit budget, and retain incomplete results for missing dependency-scan targets.
 - Cache compiled policy globs with a bounded LRU while applying policy edits immediately.
 
 ## 0.10.2 (2026-11-24)
 
-- 工作台顶栏新增 **「移出项目列表」** 入口与确认弹窗（`remove-workspace`），可从 `workspaces.json` 移除工作区记录、中止进行中扫描并关闭自动检查，绝不删除磁盘上的源代码文件。
-- 外部删除或移动工作区目录后，列表刷新、窗口切回（`focus` / `visibilitychange`）及 8 秒静默同步会自动隐藏失效目录并切到存活工作区；未扫到前点击返回结构化 `404 workspace_missing` 并自动清理，未扫到前手动移出亦可直接成功。
+- A barra superior da estação de trabalho ganhou a ação **"Remover da lista de projetos"** com diálogo de confirmação (`remove-workspace`): remove o registro do workspace em `workspaces.json`, interrompe varreduras em andamento e desliga as verificações automáticas, sem nunca apagar do disco os arquivos de código-fonte.
+- Após a remoção ou movimentação externa de um diretório de workspace, a atualização da lista, o retorno da janela (`focus` / `visibilitychange`) e a sincronização silenciosa de 8 segundos ocultam o diretório inválido e trocam para um workspace existente; antes da varredura, um clique devolve o `404 workspace_missing` estruturado com a limpeza automática, e a remoção manual antes da varredura também funciona.
 - Add a header **Remove from project list** action (`remove-workspace`) with confirmation dialog that removes the workbench catalog entry, stops active jobs, and disables auto-checks without deleting local source files.
 - Auto-hide deleted or moved workspace folders on list refresh, window focus/visibility return, and lightweight 8s sync, returning structured `404 workspace_missing` on stale open and cleanly switching to remaining live workspaces.
 
 ## 0.10.1 (2026-11-23)
 
-- 修复桌面端工作台来源校验：放行精确的 DSH Desktop 来源 `Origin: dsh-app://app`（含 `Sec-Fetch-Site` 豁免），同时继续要求专用请求头与 JSON 格式，并对跨源/无效来源返回 HTTP 403。
-- 统一工作台前端请求路径构造（`new URL(..., document.baseURI)`）与位置复制剪贴板降级（`W.writeClipboardText`）；修正旧 Git `--attr-source` 失败关闭说明矛盾，并在文档与 `cordis.patch.yml` 完整列出全部 8 项插件配置键，同步更新参考与工作台文档。
+- Corrige a validação de origem da estação de trabalho no desktop: libera exatamente a origem do DSH Desktop `Origin: dsh-app://app` (com isenção de `Sec-Fetch-Site`), mantendo a exigência do cabeçalho dedicado e do formato JSON e devolvendo HTTP 403 para origens cruzadas ou inválidas.
+- Unifica a construção dos caminhos de requisição no front-end da estação de trabalho (`new URL(..., document.baseURI)`) e o fallback de cópia para a área de transferência (`W.writeClipboardText`); corrige a contradição na descrição do comportamento fail-closed do `--attr-source` em Git antigo, lista as 8 chaves de configuração do plugin por completo na documentação e no `cordis.patch.yml` e atualiza os documentos de referência e da estação de trabalho.
 - Fix DSH Desktop workbench compatibility by exempting exact `Origin: dsh-app://app` (both `Origin` and `Sec-Fetch-Site`) while keeping action-header/JSON checks and returning HTTP 403 for cross-origin or malformed origins.
 - Standardize frontend fetch URL resolution via `new URL(..., document.baseURI)` and clipboard copy fallback via `W.writeClipboardText`; align `--attr-source` docs with fail-closed behavior, document all 8 `cordis.patch.yml` config keys, and update reference/workbench docs.
 
 ## 0.10.0 (2026-11-22)
 
-- **全新默认「精密雷达态势仪（OP-SEC Hardware Instrument Cockpit）」工作台视图**：
-  - `检查结果` 默认呈现 Braun / Teenage Engineering 灵感硬件仪器台：暖陶瓷机身（深色宿主自动柔和适配为阳极深板岩金属）、凹陷深橄榄 OLED 态势屏（左侧安全态势仪表盘、总数/新增计数、范围与规则遥测；右侧 **24 点可点击 LED 雷达矩阵**，点击任意亮灯立即定位下方代码显微舱）。
-  - 新增 3D 物理按压机械键帽控制行（`全部 / 严重 / 高 / 中 / 低 / 新增` 带 LED 指示灯筛选键、朱红 `▶ 检查代码`、`复查修复`、`◀ 上一条 / 下一条 ▶` 步进器）与 **代码显微检视舱**（`文件:行` 徽章、故障高亮代码切片、CWE 修复建议及机械操作键），顶部支持 **`仪器台 / 列表`** 一键切换回经典双栏视图。
-  - 修复 `1280×800` 中窄窗口下顶栏项目选择器与标签页挤压重叠问题，完整保留 `0.9.7` 窄屏与弹窗适配。
-  - 全面更新 5 步 `? 引导`（`CoachmarkTour`）、中英文使用流程文档、流程示意 SVG 与实机截图。
+- **Nova visão padrão da estação de trabalho "Instrumento de Radar de Precisão (OP-SEC Hardware Instrument Cockpit)"**:
+  - O painel "Resultados da verificação" passa a exibir por padrão uma mesa de instrumentos inspirada em Braun / Teenage Engineering: moldura de cerâmica morna (que se adapta suavemente a metal ardósia escuro anodizado no host escuro), tela OLED recuada em verde-oliva escuro (medidor de postura de segurança à esquerda, contagem total/novos, telemetria de escopo e regras; à direita a **matriz de radar LED de 24 pontos clicáveis**, em que clicar em qualquer LED aceso leva direto à câmara de microscopia de código abaixo).
+  - Nova linha de controle com teclas mecânicas 3D de acionamento físico (`Todos / Crítico / Alto / Médio / Baixo / Novos` com chaves de filtro com indicador por LED, `▶ Verificar código` em vermelho vivo, `Reverificar correções`, `◀ Anterior / Próxima ▶` para navegar) e **câmara de microscopia do código** (badge `arquivo:linha`, recortes de código com o defeito destacado, recomendações de correção CWE e teclas de ação mecânicas), com alternância de uma tecla para voltar à visão clássica de duas colunas no topo via **`Instrumento / Lista`**.
+  - Corrige a sobreposição entre o seletor de projetos e as abas na barra superior em janelas médias estreitas de `1280×800`, preservando integralmente a adaptação de tela estreita e de diálogos da versão `0.9.7`.
+  - Atualização completa do guia de 5 passos `? Guia` (`CoachmarkTour`), dos documentos de fluxo de uso em português e inglês, dos SVGs de fluxo e da arte do README.
 - **New Default OP-SEC Hardware Instrument Cockpit View**:
   - **Findings** now defaults to a Braun / Teenage Engineering inspired hardware cockpit: warm ceramic bezel (auto-adapting to anodized dark slate in dark mode), recessed dark-olive OLED telemetry display (Security Posture gauge, live scope & active rule telemetry, plus an interactive **24-dot LED Scan Matrix** where clicking any lit LED selects that finding immediately), 3D mechanical severity filter & transport keycaps (`▶ Scan code`, `Recheck fixes`, `◀ Prev / Next ▶`), and a **Code Microscope Inspection Bay** with fault-highlighted code slices, CWE remediation guidance, and 1-click actions — with a compact **`Cockpit / List`** toggle to return to classic split view anytime.
   - Eliminated header tab / project-selector overlap at `1280×800` viewports while preserving `0.9.7` narrow-panel responsiveness.
-  - Updated the 5-step `? Tour`, Chinese/English usage flows, workflow SVGs, and README screenshots.
+  - Updated the 5-step `? Tour`, Portuguese/English usage flows, workflow SVGs, and README artwork.
 
 ## 0.9.7 (2026-11-21)
 
-- 修复窄工作台中项目选择器挤压操作按钮并将刷新/外观控件裁出可见区域的问题；扫描按钮在小窗口自动换行且保持可操作宽度。
-- 窄窗口中的安全工作台确认弹窗使用视口宽度布局，避免依赖项按钮与操作被边缘裁切。
+- Corrige o seletor de projetos espremendo os botões de ação na estação de trabalho estreita e cortando os controles de atualização/aparência da área visível; o botão de varredura quebra de linha em janelas pequenas e mantém uma largura utilizável.
+- O diálogo de confirmação da estação de trabalho de segurança usa o layout na largura do viewport, evitando que os botões de dependências e as ações sejam cortados nas bordas.
 - Fix the security workbench header overflowing narrow host panels: project selection, scan actions and appearance controls now wrap into visible rows.
 - Size the unsaved-settings confirmation dialog to the narrow viewport so its actions remain visible.
 
 ## 0.9.6 (2026-11-20)
 
-- 升级共享更新组件至 0.2.10，移除跨插件右下角浮动提醒，保留工作台及插件详情页更新控制。
+- Atualiza o componente compartilhado de atualizações para 0.2.10, removendo o lembrete flutuante no canto inferior direito entre plugins e mantendo o controle de atualização da estação de trabalho e da página de detalhes do plugin.
 
-- 扫描源码、依赖与差异时按块读取并重新校验实际字节预算与取消；证据/外部诊断先脱敏再截断，保留既有基线指纹。
+- Na leitura por blocos de código-fonte, dependências e diferenças, revalida o orçamento real de bytes e o cancelamento; evidências e diagnósticos externos são mascarados antes de serem truncados, preservando as impressões digitais de baseline já existentes.
 
 ## 0.9.5 (2026-11-20)
 
-- 更新共享更新组件至 0.2.9：取消在最终空闲检查期间到达时，不再启动插件更新；补齐提前取消及失败响应流的清理。扫描规则、权限及数据格式保持兼容。
+- Atualiza o componente compartilhado de atualizações para 0.2.9: um cancelamento que chega durante a verificação ociosa final deixa de iniciar a atualização do plugin; a limpeza do cancelamento antecipado e do fluxo de respostas com falha foi completada. As regras de varredura, permissões e o formato dos dados permanecem compatíveis.
 
 
-- 修复显式扫描/依赖目标通过父目录联接或越界路径读取工作区外文件的问题；在读取文件或写状态前拒绝，保留工作区内绝对路径和正常路径折叠。
+- Corrige o caso em que um alvo explícito de varredura/dependência lia arquivos fora do workspace por junções de diretório pai ou caminhos fora dos limites; a leitura do arquivo ou a escrita do estado é recusada antes de acontecer, preservando caminhos absolutos dentro do workspace e o colapso normal de caminhos.
 
 ## 0.9.4 (2026-11-20)
 
-- 升级共享更新组件至 `@stardustlc/dsh-updates@0.2.7`：对话页「有新版本」提醒浮卡支持无交互 15 秒自动收起（悬停、聚焦、查看记录或确认弹窗时自动暂停，安装成功提示 6 秒收起，安装中/失败/需要重启仍保持常驻不隐藏）。
+- Atualiza o componente compartilhado de atualizações para `@stardustlc/dsh-updates@0.2.7`: o cartão flutuante de aviso "nova versão" na página de conversa se recolhe sozinho após 15s sem interação (com pausa automática ao passar o mouse, focar, abrir o histórico ou exibir o diálogo de confirmação; o aviso de instalação bem-sucedida se recolhe em 6s, enquanto instalação em andamento, falha ou necessidade de reinício continuam visíveis).
 - Upgrade `@stardustlc/dsh-updates` to `0.2.7`: auto-dismiss idle update reminder cards after 15s and silent complete cards after 6s while pausing on hover/focus/notes/dialogs and keeping active, failed, or restart-required cards pinned.
 
 ## 0.9.3 (2026-11-20)
 
-- 升级共享更新组件至 `@stardustlc/dsh-updates@0.2.6`：端到端验收修复浮卡与日历按钮重叠、详情页/工作台挂载时瞬时让位及 `package-moved` / 包管理器报错诊断文案，继续保持过期检查自动刷新与 `bundle-in-use` 指导。
+- Atualiza o componente compartilhado de atualizações para `@stardustlc/dsh-updates@0.2.6`: correções verificadas ponta a ponta para a sobreposição entre o cartão flutuante e o botão de calendário, o deslocamento imediato na montagem da página de detalhes/estação de trabalho e o texto de diagnóstico de erros de `package-moved` / gerenciador de pacotes, mantendo a atualização automática de verificações expiradas e a orientação de `bundle-in-use`.
 - Upgrade `@stardustlc/dsh-updates` to `0.2.6`: E2E-verified fixes for floating Calendar FAB clearance, immediate reminder yield on native detail/workbench mount, and clearer `package-moved` / package-manager error messages, alongside auto-refresh and `bundle-in-use` guidance.
 
 ## 0.9.2 (2026-11-20)
 
-- 在备用弹窗中，子菜单优先处理 Escape，避免误关外层表单。
+- Em diálogos de fallback, os submenus consomem a tecla Escape antes, evitando fechar o formulário externo por engano.
 - Let nested controls consume Escape before closing a fallback dialog.
 
 ## 0.9.1 (2026-11-19)
 
-- 修复工作台弹窗及备用控件重挂载造成的失焦；原 issue #2 的遮挡场景仍待有效复现信息，不将此版本宣称为该遮挡问题的确认修复。
+- Corrige a perda de foco causada pela remontagem de diálogos e controles de fallback da estação de trabalho; o cenário de oclusão relatado na issue #2 ainda precisa de dados válidos de reprodução, e esta versão não é declarada como a correção confirmada desse problema.
 - Preserve modal/control identity and focus. The separately reported occlusion scenario still needs reproduction details.
 
 ## 0.9.0 (2026-11-18)
 
-- **Workbench UI v3 + 13 套明亮工作台主题 + 8 套双层中英字体搭配**：
-  - 统一 48px 单行顶栏、滑动标签指示器、可拖拽记忆宽度的分栏分割线、主题色微光骨架屏与列表行悬浮快捷操作（复制位置 / 打开文件）。
-  - 扩展至 **13 套明亮主题**（新增晴昼琉璃、护眼墨水屏、工程晒图、波普孔版、千禧复古、宋韵朱砂、晴空水晶、铅字晨报 `gazette`）与 **8 套 Windows 验证双层中英字体搭配**（默认 `arcade` 幼圆等宽 `Cascadia Code + YouYuan`，支持 `auto` 跟随风格专属字、`songkai`、`fangsong`、`poster`、`retro98`、`serif`、`modern` 独立切换与弹层同步）。
-  - 修复 `CoachmarkTour` 对带冒号 `React.useId()` 选择器的安全转义。
-- **Workbench UI v3 + 13 Bright Themes + 8 Dual-Layer Chinese/Latin Font Pairings**:
+- **Workbench UI v3 + 13 temas claros para a estação de trabalho + 8 pares de fontes de duas camadas (latina + CJK)**:
+  - Cabeçalho unificado de 48px em linha única, indicador de aba deslizante, divisórias com largura ajustável e memorizada, esqueletos com brilho na cor do tema e ações rápidas ao passar o mouse nas linhas da lista (copiar localização / abrir arquivo).
+  - Expansão para **13 temas claros** (`harness`, `cream`, `claude`, `pixel8bit`, `mint`, `glass`, `eink`, `blueprint`, `risograph`, `win98`, `songhui`, `frutiger`, `gazette`) e **8 pares de fontes de duas camadas validados no Windows**, com `arcade` (YouYuan Mono) como padrão e um seletor `[data-dsh-font]` independente, sincronizado nos menus e diálogos em camadas flutuantes.
+  - Corrige o escape seguro de seletores com dois-pontos gerados por `React.useId()` no `CoachmarkTour`.
+- **Workbench UI v3 + 13 Bright Themes + 8 Dual-Layer Latin/CJK Font Pairings**:
   - Unified 48px single-row header, sliding tab indicator, persistent resizable split panes, theme-tinted shimmer skeletons, and row hover quick actions (Copy location / Open file).
   - Expanded to **13 bright presets** (`harness`, `cream`, `claude`, `pixel8bit`, `mint`, `glass`, `eink`, `blueprint`, `risograph`, `win98`, `songhui`, `frutiger`, `gazette`) and **8 Windows-verified dual-layer font pairings** with `arcade` (YouYuan Mono) as default and independent `[data-dsh-font]` switcher synced across portaled menus and dialogs.
   - Safely escape colon-containing `React.useId()` selectors in `CoachmarkTour`.
 
 ## 0.8.7 (2026-11-18)
 
-- 升级共享更新组件至 `@stardustlc/dsh-updates@0.2.5`：独立安装插件详情页底栏去重（保留组合包组件委派与对话页热更新卡片），补齐 `bundle-in-use` 组合包占用提示说明，并在检查结果过期或远端版本变更时自动刷新元数据，彻底消除 `check-first` 卡顿。
+- Atualiza o componente compartilhado de atualizações para `@stardustlc/dsh-updates@0.2.5`: remove duplicatas no rodapé da página de detalhes de plugins instalados isoladamente (mantendo a delegação de componentes do conjunto e os cartões de hot update na conversa), completa a orientação de `bundle-in-use` para o conjunto já em uso e atualiza automaticamente os metadados quando a verificação expira ou a versão remota muda, eliminando de vez os travamentos de `check-first`.
 - Upgrade `@stardustlc/dsh-updates` to `0.2.5`: deduplicate standalone native plugin detail footers while keeping Suite delegation and in-chat reminder cards, surface clear `bundle-in-use` guidance, and automatically refresh expired update checks without `check-first` stalls.
 
 ## 0.8.6 (2026-11-18)
 
-- 升级共享更新组件至 `@stardustlc/dsh-updates@0.2.4`：对话页新增一键热更新提醒卡片，自动检查周期缩短至 6 小时，手动热更新后可顺手开启包含兼容功能小版本的空闲自动更新。
+- Atualiza o componente compartilhado de atualizações para `@stardustlc/dsh-updates@0.2.4`: novo cartão de lembrete de hot update com um clique na página de conversa, verificação automática a cada 6 horas e, após um hot update manual, opção de ativar as atualizações automáticas ociosas que incluem versões menores compatíveis.
 - Upgrade `@stardustlc/dsh-updates` to `0.2.4`: add an actionable in-chat hot-update reminder card, 6-hour background update checks, compatible minor+patch idle auto-updates, and a post-update opt-in prompt.
 
 ## 0.8.5 (2026-11-18)
 
-- **交互式聚光灯 + 自动转向箭头分步引导（Coachmark Tour）**：顶栏新增 `? 引导` 按钮，首次进入工作台温和引导一次（跳过或完成后写入 `localStorage` 永久不再打扰），支持真实按钮聚光灯高亮、视口边缘自动翻转小箭头、键盘 `←`/`→`/`Esc` 导航与气泡内一键复制对话指令；移除占高度的静态折叠流程说明框。
+- **Tour de coachmarks com holofote interativo + seta que se orienta sozinha**: novo botão `? Guia` na barra superior, com uma visita guiada discreta na primeira entrada na estação de trabalho (gravada em `localStorage` ao pular ou concluir, para não incomodar de novo), holofote real sobre o botão, seta que se vira automaticamente nas bordas da viewport, navegação por `←`/`→`/`Esc` e cópia do comando de conversa com um clique dentro do balão; o bloco estático de fluxo, que ocupava altura, foi removido.
 - **Interactive Spotlight + Directional Arrow Coachmark Tour**: add a header **? Tour** trigger with one-time non-intrusive first-visit onboarding (`localStorage` persisted), live target spotlighting, auto-flipping directional arrows, keyboard `←`/`→`/`Esc` navigation, and inline 1-click prompt copy, replacing the static collapsible workflow box.
 
 ## 0.8.4 (2026-11-18)
 
-- 同步 `@stardustlc/dsh-updates` 0.2.3：侧边栏工作台平时默认隐藏底部更新栏（零高度占用），仅在检测到兼容新版本或执行更新时浮现单行精简提示条；完整更新设置与检查入口统一保留在 DSH「插件」详情页底部。
+- Sincroniza `@stardustlc/dsh-updates` 0.2.3: a barra de atualizações no rodapé da estação de trabalho da barra lateral fica oculta por padrão (ocupação de altura zero) e só exibe uma faixa compacta de uma linha quando há nova versão compatível ou uma atualização em andamento; as configurações completas de atualização e o ponto de verificação permanecem no rodapé da página de detalhes "Plugins" do DSH.
 - Sync `@stardustlc/dsh-updates` 0.2.3: keep the sidebar workbench update footer hidden by default when up-to-date, surfacing a single-line compact strip only for actionable updates or active jobs while retaining full controls in native Plugin Details.
 
 ## 0.8.3 (2026-11-18)
 
-- 未扫描项目空状态内置「检查代码 / 检查改动」主操作按钮，漏洞卡片新增一键「复制修复指令」，并补齐可折叠四步安全巡检闭环指引与场景指令。
+- O estado vazio de projeto não verificado passa a ter os botões principais "Verificar código" / "Verificar alterações", os cartões de achado ganham a ação "Copiar prompt de correção" com um clique, e o guia recolhível de quatro passos do ciclo de inspeção de segurança foi completado com comandos de cenário.
 - Add inline **Scan code** and **Check changes** primary CTAs inside unscanned project states, contextual **Copy fix prompt** actions on finding cards, and a collapsible 4-step security workflow guide.
 
 ## 0.8.2 (2026-11-18)
 
-- 更新区底部新增克制、无打扰的 GitHub 点赞与问题反馈快捷链接，并完善中英文检索关键词。
+- A área de atualizações ganhou no rodapé links discretos de avaliação no GitHub e de feedback de problemas, sem atrapalhar, e as palavras-chave de busca em português e inglês foram ampliadas.
 - Add subtle, non-intrusive GitHub Star and issue feedback links in the update footer, and expand search keywords.
 
 ## 0.8.1 (2026-11-18)
 
-- 同步 `@stardustlc/dsh-updates` 0.2.1：恢复 Suite 整包统一更新（移除独立拆包迁移），保留整包与独立插件的原地热更新与失败自动回滚。
+- Sincroniza `@stardustlc/dsh-updates` 0.2.1: restaura a atualização unificada do pacote Suite (removendo a migração para pacotes separados), mantendo o hot reload no lugar e o rollback automático em caso de falha tanto para o conjunto quanto para os plugins isolados.
 - Sync `@stardustlc/dsh-updates` 0.2.1: restore unified Suite bundle updates (removing standalone conversion) while retaining in-place hot reload and automatic rollback.
 
 ## 0.8.0 (2026-11-18)
 
-- 升级至 Workbench UI v2 并深度适配 DeepSeek Harness `>=0.2.2-rc.3`：按需接入宿主组件（`Button`、`Input`、`Checkbox`、`Menu`、`Modal`）并保留独立测试回退，遵循窗口顶部与侧栏留白变量及弹层拖拽排除区域，支持 Cordis 4 `ctx.effect` 热重载卸载清理。
-- 新增五套共享界面风格切换（原生清透、米白纸感、Claude 暖书卷、8-Bit 像素、晴空薄荷），默认明亮通透，宿主深色模式下采用柔和石板色底面，并与弹层菜单实时同步；补齐小按钮微交互动画与减少动态效果无障碍适配。
+- Upgrade para o Workbench UI v2 com adaptação profunda ao DeepSeek Harness `>=0.2.2-rc.3`: conecta sob demanda os componentes do host (`Button`, `Input`, `Checkbox`, `Menu`, `Modal`) mantendo fallbacks independentes para os testes, respeita as variáveis de respiro do topo da janela e da barra lateral e as áreas de exclusão de arrasto das camadas flutuantes, e suporta a limpeza de descarregamento em hot reload via `ctx.effect` do Cordis 4.
+- Novo seletor com cinco estilos de interface compartilhados (nativo translúcido, papel marfim, Claude em tom de livro quente, pixel 8-Bit, menta de céu limpo), com padrão claro e translúcido, adaptação para uma base em ardósia suave no modo escuro do host e sincronização em tempo real com os menus flutuantes; microanimações de botões pequenos e suporte a `prefers-reduced-motion`.
 - Upgrade to Workbench UI v2 for DeepSeek Harness `>=0.2.2-rc.3`: integrate lazy host UI primitives with standalone fallbacks, window-chrome clearances, overlay drag exclusions, and Cordis 4 `ctx.effect` unload cleanup.
 - Add 5 synced `[data-dsh-style]` theme presets (`harness`, `cream`, `claude`, `pixel8bit`, `mint`) with airy daylight defaults, soft-slate dark mode adaptation, tactile button/icon micro-animations, and `prefers-reduced-motion` support.
 
 ## 0.7.14 (2026-11-17)
 
-- 版本与更新随当前工作台内容滚动，展开更新选项时保留工具设置和检查结果的可操作空间。
+- A versão e as atualizações rolam junto com o conteúdo ativo da estação de trabalho, de modo que as opções expandidas deixem espaço para as configurações das ferramentas e os resultados da verificação.
 - Scroll the update controls with the active workbench tab so expanded options leave room for settings and findings.
 
 ## 0.7.13 (2026-11-17)
 
-- 在工作台单独检查和安装兼容版本。自动安装默认关闭，可为该插件开启空闲时的稳定补丁更新。
+- Verificar e instalar versões compatíveis separadamente na estação de trabalho. A instalação automática fica desligada por padrão e pode ser habilitada para este plugin para aplicar correções estáveis enquanto ocioso.
 - Check and install compatible versions separately from the workbench. Automatic installation is off by default. Enable it for this plugin to apply stable patches while idle.
 
 ## 0.7.12 (2026-11-14)
 
-- 适配 DSH 0.2.2-rc.3：最低 Harness 版本声明提升至 0.2.2-rc.3，运行时代码未变。
+- Compatibilidade com DSH 0.2.2-rc.3: a declaração de versão mínima do Harness sobe para 0.2.2-rc.3; o código de execução não muda.
 - Support DSH 0.2.2-rc.3: raise the minimum Harness declaration to 0.2.2-rc.3; runtime code is unchanged.
 
 ## 0.7.11 (2026-11-06)
 
-- 结果顶部显示最近检查时间、范围和方式，说明保存记录与“新增”命中的含义，避免把旧报告误认为升级后新发现的漏洞。
-- 高熵检测区分带摘要字段名的 SHA 摘要、版本化用途标识与 URL 路径；同样内容放入凭据字段或未知上下文时仍需核对，测试目录不会自动豁免。
-- 私钥基线指纹绑定完整材料；替换或新增私钥后重新提示，报告仍全程脱敏。旧版仅按 BEGIN 行保存的私钥基线需重新核对一次。
+- O topo dos resultados mostra a hora, o escopo e o modo da última verificação, explica o significado dos registros salvos e das ocorrências "novas" e evita que relatórios antigos sejam lidos como vulnerabilidades recém-descobertas após uma atualização.
+- A detecção de alta entropia distingue resumos SHA com nome de campo de digest, identificadores de uso versionados e caminhos de URL; o mesmo conteúdo colocado em campos de credencial ou em contexto desconhecido ainda precisa ser conferido, e diretórios de teste não são automaticamente isentos.
+- A impressão digital da baseline de chave privada é vinculada ao material completo; substituir ou adicionar uma chave privada dispara um novo aviso e o relatório continua mascarado do início ao fim. As baselines de chave privada da versão antiga, salvas apenas pela linha BEGIN, precisam ser conferidas uma vez.
 - Show saved scan time and scope, reduce structured public-metadata false positives, and bind private-key acceptance to full material without exposing it.
 
 ## 0.7.10 (2026-11-04)
 
-- 同步共享界面：嵌入设置时继承宿主底色，输入框跟随主题，空状态保持可读宽度；新版 DSH 可显示插件设置图标。
+- Sincroniza a interface compartilhada: as superfícies embutidas herdam a cor de fundo do host, os campos de entrada seguem o tema, os estados vazios mantêm uma largura legível e as versões mais novas do DSH podem exibir o ícone de configurações do plugin.
 - Align embedded surfaces, themed inputs, readable empty states and optional native settings icons.
 
 
 ## 0.7.9 (2026-11-03)
 
-- 工作台展示 secure_health 的检查项；切换项目显示载入反馈；使用说明补齐排错。
+- A estação de trabalho exibe os itens de verificação do `secure_health`; trocar de projeto mostra um feedback de carregamento; e as instruções de uso recebem a seção de diagnóstico de problemas.
 - The workbench shows secure_health checks, switching projects shows loading feedback, and troubleshooting docs are added.
-- 同步共享 workbench-ui v1.1：Page 外的 Empty / Dialog / Status 自带样式与 `.dshw` 主题作用域，Status 新增 warn 色调。
+- Sincroniza o workbench-ui v1.1 compartilhado: Empty / Dialog / Status passam a ter estilos próprios e o escopo de tema `.dshw` fora de Page, e Status ganha um tom de aviso.
 - Sync workbench-ui v1.1: Empty / Dialog / Status now carry their own styles and `.dshw` theme scope outside Page, and Status gains a warn tone.
 
 ## 0.7.8 (2026-10-30)
 
-- 重整中英文首页：用途、三步流程图、安装入口与操作示例；详细配置与边界集中到完整说明。
-- 保留下载统计、独立更新选择、问题反馈和贡献入口；原封面与运行功能保留。
+- Reorganiza as páginas iniciais em português e inglês: finalidade, diagrama de fluxo em três passos, entrada de instalação e exemplos de operação; a configuração detalhada e os limites ficam na referência completa.
+- Mantém as estatísticas de download, a escolha de atualização independente, o feedback de problemas e a entrada de contribuição; a capa original e as funções de execução são preservadas.
 - Refresh bilingual landing pages, workflow artwork, quick starts and reference navigation.
 
 
 ## 0.7.7 (2026-10-30)
 
-- 原生插件列表与详情新增专门生成的鲸鱼娘图标：大头像、独立功能符号、透明留白，适合 30 / 36 px 显示；原封面保留。
-- Add purpose-made whale-girl artwork with a distinct function emblem, transparent padding and small-size readability; preserve the original cover.
+- A lista nativa de plugins e a página de detalhes ganharam um ícone de marca gerado especialmente para o CloudPilot: avatar grande, símbolo de função distinto, margem transparente e legibilidade em 30 / 36 px; a capa original foi mantida.
+- Add purpose-made CloudPilot artwork with a distinct function emblem, transparent padding and small-size readability; preserve the original cover.
 
 
-[返回简介](README.md) · [使用说明](docs/USAGE.md) · [验证记录](docs/VALIDATION.md)
+[Voltar à introdução](README.md) · [Instruções de uso](docs/USAGE.md) · [Registro de validação](docs/VALIDATION.md)
 
-[历史英文记录](docs/CHANGELOG.en.md)
+[Histórico em inglês](docs/CHANGELOG.en.md)
 
 ## 0.7.6 (2026-10-29)
 
-- 补齐中英文使用流程：准备、入口、具体操作与结果核对；新增累计 npm 下载徽章并保留月统计。
+- Completa os fluxos de uso em português e inglês: preparação, entrada, operação concreta e conferência do resultado; adiciona o selo de downloads acumulados do npm e mantém a contagem mensal.
 - Add practical getting-started workflows and lifetime npm download badges alongside monthly counts.
 
 ## 0.7.5 (2026-10-29)
 
-- 同步仓库与 npm 的简明介绍、中英文 README 和反馈入口；本次为文档与包元数据更新。
+- Sincroniza as descrições resumidas do repositório e do npm, os READMEs em português e inglês e as entradas de feedback; esta versão é apenas de documentação e metadados do pacote.
 - Sync npm descriptions and both README guides with the repository, including issue and pull-request links.
 
 ## 0.7.4 (2026-10-28)
 
-- 补全 Git 属性隔离：屏蔽全局属性文件和系统属性；info/attributes 含有效规则时停止 diff 并提示未完成，可改用全文件扫描。
-- 防止 clean 过滤器或 binary 属性隐藏危险文本，linked worktree 同样检查 common Git 目录；失败时保留先前扫描记录。
+- Completa o isolamento de atributos do Git: bloqueia o arquivo global de atributos e os atributos de sistema; quando o `info/attributes` contém regras válidas, o diff é interrompido com aviso de verificação incompleta, e a varredura completa do arquivo pode ser usada no lugar.
+- Impede que filtros `clean` ou atributos `binary` ocultem textos perigosos; linked worktrees também verificam o diretório `common` do Git; em caso de falha, o registro de varredura anterior é preservado.
 
 ## 0.7.3 (2026-10-27)
 
-- 修复分批更新时的新旧更新控件混用：保留原页面、草稿与安装保护，空闲后接管旧控制器，兼容旧入口。
+- Corrige a mistura entre os controles de atualização antigos e novos durante atualizações em lote: a página original, os rascunhos e a proteção de instalação são preservados, e o controlador antigo é assumido quando o sistema fica ocioso, mantendo a compatibilidade com as entradas antigas.
 
 ## 0.7.2 (2026-10-27)
 
-- 更新控件移至原有工作台或原生插件详情页底部；更新记录与选项原地展开，移除独立更新菜单与页面。
-- 保留原页面操作与草稿，自动安装默认关闭；安装前确认，遇到未保存修改或运行任务时暂停。
+- Os controles de atualização vão para o rodapé da estação de trabalho existente ou da página nativa de detalhes do plugin; o histórico e as opções de atualização são expandidos no próprio lugar, e o menu e a página de atualização independentes são removidos.
+- Mantém as operações e os rascunhos da página original, com a instalação automática desligada por padrão; confirma antes de instalar e pausa quando há modificações não salvas ou tarefas em execução.
 
 ## 0.7.1 (2026-10-27)
 
@@ -228,60 +235,60 @@
 
 ## 0.6.1（2026-10-26）
 
-- 移除旧 Git 不支持隔离属性时的无保护重试；明确返回检查未完成，并建议升级 Git 或改用全文件扫描，避免执行仓库过滤器后仍误报通过。
-- Windows 回归 82 项通过、3 项跳过；宿主与未验收范围见[本次记录](docs/validation-0.6.1.md)。
+- Remove a retentativa sem proteção quando o Git antigo não suporta o isolamento de atributos; retorna explicitamente "verificação incompleta" e recomenda atualizar o Git ou usar a varredura completa do arquivo, evitando que a execução dos filtros do repositório ainda resulte em um falso "aprovado".
+- Regressão no Windows: 82 testes aprovados e 3 ignorados; o host e o que ficou sem verificação estão em [registro desta rodada](docs/validation-0.6.1.md).
 
 ## 0.6.0（2026-10-25）
 
-- 安全检查主工作台，问题、证据、覆盖与工具配置分开；切项目保护未保存设置，并通过原生会话打开文件。
-- 提供 DSH 原生侧栏入口，保留设置页；统一中英、深浅色、窄屏、键盘焦点与真实空/失败状态。
-- 浏览器源码移至 templates/client.js、templates/panels/ 与共享组件，独立构建为 lib/client.js；移除重复的首次引导。
-- 官方 DSH 0.2.1-rc.3 Web 逐项实际操作验收，账户模拟和未验收范围见 [工作台说明](docs/WORKBENCH.md)。
+- A estação de trabalho principal da verificação de segurança separa problemas, evidências, cobertura e configuração das ferramentas; trocar de projeto preserva as configurações não salvas e a abertura de arquivos passa pelo sessão nativo.
+- Oferece uma entrada na barra lateral nativa do DSH e mantém a página de configurações; unifica os idiomas, os temas claro e escuro, a tela estreita, o foco por teclado e os estados reais de vazio/erro.
+- O código do navegador passa para `templates/client.js`, `templates/panels/` e os componentes compartilhados, com build independente gerando `lib/client.js`; o onboarding de primeira visita duplicado foi removido.
+- Verificação operação por operação no DSH 0.2.1-rc.3 Web oficial; as simulações de conta e o que ficou sem verificação estão na [documentação da estação de trabalho](docs/WORKBENCH.md).
 
 ## 0.5.1（2026-10-20）
 
-- 修复审查外来仓库时可能执行对方 `.git/config` 命令的问题：所有 git 调用加上 `-c core.fsmonitor=false`，`secure_diff` 与 `secure_scan` 的 `includeUntracked` 都不再触发被扫仓库的 fsmonitor 命令
-- 修复 `filter.<驱动>.clean` 能把新增的危险行从 diff 里删掉、让检查误判「通过」的问题：diff 改用 `--attr-source=<空树>`（Git 2.40+），工作区 `.gitattributes` 不再生效，clean 过滤器既不执行也不参与内容比较；更老的 Git 退回只关闭 fsmonitor
-- 新增 4 项回归测试：fsmonitor 不执行、clean 过滤器不执行且藏不掉 `eval(input)`、`--attr-source` 参数、`includeUntracked` 的 `ls-files` 路径；同步更新既有的 argv 断言
+- Corrige o risco de executar comandos do `.git/config` de outro repositório durante a revisão: todas as chamadas git recebem `-c core.fsmonitor=false`, e o `includeUntracked` de `secure_diff` e `secure_scan` não dispara mais o comando de fsmonitor do repositório varrido
+- Corrige o caso em que `filter.<driver>.clean` apagava do diff as linhas novas perigosas e levava a verificação a marcar "aprovado": o diff passa a usar `--attr-source=<árvore vazia>` (Git 2.40+), o `.gitattributes` do workspace deixa de valer, e o filtro `clean` não é executado nem participa da comparação de conteúdo; em Git mais antigo, o fallback apenas desliga o fsmonitor
+- 4 novos testes de regressão: o fsmonitor não é executado, o filtro `clean` não é executado e não consegue esconder `eval(input)`, o parâmetro `--attr-source` e o caminho `ls-files` de `includeUntracked`; as asserções de argv existentes foram atualizadas
 
 ## 0.5.0（2026-10-17）
 
-- 设置面板顶部新增「首次使用」分步引导：一次只讲一步，支持上一步/下一步/跳过，看完记在本机不再出现。
-- 引导内容与该插件的实际用法一致；可在开发者工具里清掉 `dsh-first-run:dsh-code-security:v1` 重新查看。
+- Novo guia passo a passo de "primeiro uso" no topo do painel de configurações: apresenta um passo por vez, com voltar/avançar/pular, e registra localmente ao final para não aparecer de novo.
+- O conteúdo do guia corresponde ao uso real do plugin; para vê-lo de novo, basta limpar `dsh-first-run:dsh-code-security:v1` nas ferramentas de desenvolvimento.
 ## 0.4.1 (2026-10-15)
 
-- 修复同一行同时命中高熵密钥和其他安全规则时，其他规则的证据仍带出原始字符串的问题；所有证据统一使用同一套高熵脱敏判断，也覆盖截断的字符串。
-- 回归检查模型返回值、历史、已接受基线、SARIF 与 Markdown，保留原始证据指纹用于跟踪。
+- Corrige o caso em que, na mesma linha, uma chave de alta entropia e outra regra de segurança são detectadas e a evidência da outra regra ainda expunha a string original; todas as evidências passam a usar o mesmo critério de mascaramento de alta entropia, inclusive para strings truncadas.
+- A regressão verifica os retornos do modelo, o histórico, as baselines aceitas, o SARIF e o Markdown, preservando as impressões digitais da evidência original para rastreamento.
 
 ## 0.4.0 (2026-10-15)
 
-- 增加 DSH 中英文设置工作台：项目选择、扫描/增量/复查、覆盖情况、问题筛选、脱敏证据、复制位置与报告下载。
-- 可选接入 Betterleaks 1.9.0、Semgrep CE 1.181.0 和 OSV-Scanner 2.7.0。扫描使用隔离快照，不执行项目安装/构建脚本；密钥在线验证关闭，OSV 联网查询需要明确选择。
-- 增加自有 MIT 数据流规则和可靠的 DOMPurify 绑定判断，区分模式提示与数据流证据。增强差异扫描读取暂存区/工作树实际内容，仅报告涉及新增行的问题。
-- 统一脱敏输出、历史、基线和导出，迁移旧记录时保留稳定指纹。修复 PEP 621 等 Python 依赖解析，错误/动态声明不再被当成空的安全清单。
-- 可按项目开启每轮结束后的安静增量检查，包含未跟踪文件、取消过期任务，仅为后续对话提供新增高风险提示；手动结果独立保存。
-- 复查保留上次范围与引擎，检查不完整时不判定关闭；成功复查更新当前报告。增加 Windows/Linux、Node 22/24 与固定原生引擎的 CI 检查。
+- Nova estação de trabalho de configurações do DSH em português e inglês: seleção de projeto, varredura/incremental/reverificação, cobertura, filtro de problemas, evidências mascaradas, cópia de localização e download de relatórios.
+- Integração opcional com Betterleaks 1.9.0, Semgrep CE 1.181.0 e OSV-Scanner 2.7.0. A varredura usa snapshots isolados e não executa scripts de instalação/build do projeto; a verificação online de chaves fica desligada e a consulta online ao OSV exige uma escolha explícita.
+- Novas regras próprias de fluxo de dados sob licença MIT e detecção confiável de vínculo com DOMPurify, separando indícios de padrão de evidência de fluxo de dados. A varredura reforçada de diferenças lê o conteúdo real da área de stage/worktree e só reporta problemas que envolvem linhas novas.
+- Unifica a saída mascarada, o histórico, as baselines e as exportações, preservando impressões digitais estáveis na migração de registros antigos. Corrige a resolução de dependências Python como PEP 621: declarações inválidas ou dinâmicas deixam de ser tratadas como um manifesto de segurança vazio.
+- Permite, por projeto, uma verificação incremental silenciosa ao final de cada turno, incluindo arquivos não rastreados e cancelando tarefas vencidas, fornecendo apenas avisos de alto risco novos para as conversas seguintes; os resultados manuais são salvos separadamente.
+- A reverificação mantém o escopo e os motores da rodada anterior, não considera um problema fechado quando a verificação fica incompleta e, quando bem-sucedida, atualiza o relatório atual. Acrescenta verificações de CI em Windows/Linux, Node 22/24 e com os motores nativos fixados.
 
 ## 0.3.8 (2026-10-12)
 
-- 修复增量扫描遗漏中文/转义文件名、私钥、`.env` 敏感项和禁用依赖审计配置的问题，报告真实证据行号。
-- 结合有限上下文识别已有豁免和跨行配置，仅报告涉及新增行的问题；校验差异块行数，格式错误或不完整时明确报错。
-- 全量、单文件与增量扫描统一排除策略和工作区相对路径，兼容旧记录中 `./` 前缀的基线指纹。
-- 固定 Git 输出格式与当前工作区范围，禁用外部 diff/textconv，拒绝被误当成 Git 选项的基线参数和错误类型的 `staged` 参数。
-- 补充隔离 Git 回归场景；范围、兼容注意事项及后续计划见[本轮迭代记录](docs/ITERATION-2026-10-12.md)。
+- Corrige a varredura incremental que deixava de fora nomes de arquivo com caracteres não ASCII ou escapados, chaves privadas, itens sensíveis em `.env` e manifestos de dependência com a auditoria desabilitada, reportando o número de linha real da evidência.
+- Usa contexto limitado para reconhecer isenções já existentes e configurações que atravessam linhas, reportando apenas os problemas que envolvem linhas novas; valida a contagem de linhas dos blocos de diferenças e sinaliza claramente formatos inválidos ou incompletos.
+- A varredura completa, de arquivo único e incremental passa a unificar a estratégia de exclusões e os caminhos relativos ao workspace, com compatibilidade com as impressões digitais de baseline que têm prefixo `./` nos registros antigos.
+- Fixa o formato de saída do Git e o escopo do workspace atual, desabilita diff/textconv externos e recusa parâmetros de baseline que seriam confundidos com opções do Git, assim como o parâmetro `staged` com tipo incorreto.
+- Acrescenta cenários de regressão com Git isolado; o escopo, as notas de compatibilidade e os próximos passos ficaram registrados no histórico de iterações do repositório.
 
 ## 0.3.7 (2026-10-05)
 
-- 扫描、策略、报告和 git diff 使用当前会话工作区；支持取消并跳过目录联接。锁定合并历史与基线写入，损坏记录和无效策略明确报错并保留原文件。
+- A varredura, a política, os relatórios e o `git diff` usam o workspace da sessão atual; há suporte a cancelamento e a diretórios com junção ignorados. O histórico de merge e a escrita de baselines são bloqueados, e registros corrompidos ou políticas inválidas geram erro explícito sem sobrescrever o arquivo original.
 
 ## 0.3.6 (2026-09-28)
 
-- 更新官方 Harness 0.2.0-rc.1 的兼容声明和共同加载验证；运行时代码未变。验证范围见[验证记录](docs/VALIDATION.md)。
+- Atualiza a declaração de compatibilidade com o Harness oficial 0.2.0-rc.1 e a verificação de carregamento conjunto; o código de execução não muda. O escopo da verificação está no [registro de validação](docs/VALIDATION.md).
 
 ## 0.3.5 (2026-09-28)
 
-扫描参数写错时明确报错，避免把 `paths`、`files` 或空目标误当成扫描整个工作区。修复标准模式中结果卡片误显示“0 个文件、未通过”的问题；文件数量、结论与问题列表现在使用实际扫描结果。
+Erros de parâmetro de varredura são sinalizados de forma explícita, evitando que `paths`, `files` ou um alvo vazio sejam interpretados como varredura de todo o workspace. Corrige o cartão de resultados que, no modo padrão, mostrava "0 arquivos, reprovado"; a contagem de arquivos, a conclusão e a lista de problemas passam a usar o resultado real da varredura.
 
-## 更早的改动
+## Mudanças anteriores
 
-完整历史可查阅 [GitHub 提交记录](https://github.com/STARDUSTLC666/dsh-code-security/commits/master)。
+O histórico completo está nos [registros de commit do GitHub](https://github.com/STARDUSTLC666/dsh-code-security/commits/master).

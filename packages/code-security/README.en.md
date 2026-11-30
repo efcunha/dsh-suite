@@ -1,4 +1,4 @@
-[简体中文](README.md) · **English**
+**English** · [Português (BR)](README.md)
 
 # Code Security
 
@@ -20,11 +20,11 @@ Code security workbench for DeepSeek Harness (`>=0.2.2-rc.3`): opens in the **OP
 | **Fix Recheck & Synced UI** | 1-click fix prompt copy to chat, **Recheck fixes** verification loop, `? Tour` walkthroughs & 13 synced styles × 8 fonts |
 
 <details>
-<summary>See a workbench example (OP-SEC Instrument Cockpit)</summary>
+<summary>See the E F Cunha brand of dsh-code-security</summary>
 
-![workbench example](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/screen-en.webp)
+![E F Cunha brand of dsh-code-security](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/brand-efcunha.webp)
 
-Captured from the live DeepSeek Harness workbench using demo data.
+Brand illustration of dsh-code-security, featuring the E F Cunha Soft House cube.
 
 </details>
 

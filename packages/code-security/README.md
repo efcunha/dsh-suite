@@ -1,4 +1,4 @@
-**Português (BR)** · [简体中文](README.zh.md) · [English](README.en.md)
+**Português (BR)** · [English](README.en.md)
 
 # Code Security
 
@@ -20,11 +20,11 @@ DeepSeek Harness (`>=0.2.2-rc.3`) estação de trabalho de segurança de código
 | **Ciclo de revalidação da correção e aparência** | A câmara de microscopia copia o prompt de correção em um clique para o assistente aplicar, e um segundo clique em "revalidar correção" confirma que o problema fechou sem regressão; `? guia` embutido, 13 temas × 8 fontes |
 
 <details>
-<summary>Ver captura real da estação de trabalho (OP-SEC, radar de precisão)</summary>
+<summary>Ver a marca E F Cunha do dsh-code-security</summary>
 
-![exemplo da estação de trabalho](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/screen-zh.webp)
+![marca E F Cunha do dsh-code-security](https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/brand-efcunha.webp)
 
-Imagem da interface real da estação de trabalho, no ambiente de validação, com dados de exemplo.
+Ilustração de marca do dsh-code-security, com o cubo da E F Cunha Soft House.
 
 </details>
 

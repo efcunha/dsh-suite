@@ -9,8 +9,8 @@ function HealthReport({ result }) {
       W.Status,
       { tone: result.ok === false ? 'error' : 'success', className: 'secw-inline-status' },
       result.ok === false
-        ? t('自检发现问题：按下面的检查项逐条处理。', 'Self-check found issues. Work through the checks below.', 'A autoverificação encontrou problemas: resolva cada item de verificação abaixo, um por um.')
-        : t('自检正常：下面是本次检查实际使用的配置与目录。', 'Self-check passed. These are the settings and paths this run uses.', 'A autoverificação passou. Estas são as configurações e os caminhos usados nesta execução.'),
+        ? t('Self-check found issues. Work through the checks below.', 'A autoverificação encontrou problemas: resolva cada item de verificação abaixo, um por um.')
+        : t('Self-check passed. These are the settings and paths this run uses.', 'A autoverificação passou. Estas são as configurações e os caminhos usados nesta execução.'),
     ),
     h(
       'ul',
@@ -19,7 +19,7 @@ function HealthReport({ result }) {
         h(
           'li',
           { key: index, 'data-ok': check.ok !== false },
-          h('strong', null, String(check.name) + t('：', ': ', ': ')),
+          h('strong', null, String(check.name) + t(': ', ': ')),
           String(check.detail ?? ''),
         ),
       ),
@@ -27,8 +27,8 @@ function HealthReport({ result }) {
     h(
       'p',
       { className: 'secw-muted' },
-      t('已选引擎：', 'Selected engines: ', 'Motores selecionados: ') +
-        (engines.length ? engines.map(engine => names[engine] || engine).join(', ') : t('无（只用内置规则）', 'None (built-in rules only)', 'Nenhum (apenas as regras embutidas)')),
+      t('Selected engines: ', 'Motores selecionados: ') +
+        (engines.length ? engines.map(engine => names[engine] || engine).join(', ') : t('None (built-in rules only)', 'Nenhum (apenas as regras embutidas)')),
     ),
   );
 }
@@ -39,9 +39,9 @@ function SecurityPromptChip({ prompt, label, variant = 'outline', className }) {
     label,
     variant,
     className,
-    copiedLabel: t('已复制', 'Copied', 'Copiado'),
-    statusText: t('已复制指令，粘贴到对话发送即可', 'Prompt copied — paste into chat', 'Instrução copiada — cole na conversa para enviar'),
-    failedText: t('复制失败', 'Copy failed', 'Falha ao copiar'),
+    copiedLabel: t('Copied', 'Copiado'),
+    statusText: t('Prompt copied — paste into chat', 'Instrução copiada — cole na conversa para enviar'),
+    failedText: t('Copy failed', 'Falha ao copiar'),
   });
 }
 
@@ -61,41 +61,35 @@ function remediationHint(finding) {
   const rule = String(finding?.ruleId || '').toUpperCase();
   if (finding?.engine === 'betterleaks' || cwe === 'CWE-798' || rule.startsWith('SEC-3')) {
     return t(
-      '立即轮换受影响密钥并改为环境变量或密钥管理服务注入；核对是否为公开常量或测试夹具，修复后点击「复查修复」确认关闭。',
       'Rotate the exposed secret and load credentials from environment or a secret vault; verify test fixtures, then click Recheck fixes.',
       'Rode imediatamente a rotação da chave exposta e passe a carregar as credenciais por variável de ambiente ou por um cofre de segredos; verifique se é uma constante pública ou um fixture de teste e, depois da correção, clique em Reverificar correções.',
     );
   }
   if (cwe === 'CWE-78') {
     return t(
-      '避免将外部输入拼接进 shell 命令字符串，优先改用参数数组（如 execFile / spawn 且 shell: false）并对参数做白名单校验。',
       'Avoid interpolating untrusted input into shell commands; use argument arrays (execFile / spawn with shell: false) and strict allowlists.',
       'Evite interpolar entrada não confiável em comandos de shell; use arrays de argumentos (execFile / spawn com shell: false) e listas de permissões estritas.',
     );
   }
   if (cwe === 'CWE-79') {
     return t(
-      '优先使用安全的文本插值而非直接写入 HTML；确需富文本渲染时使用未经遮蔽的 DOMPurify 净化并核对页面上下文。',
       'Prefer safe text interpolation over raw HTML sinks; when rendering HTML, sanitize with trusted DOMPurify for the exact DOM context.',
       'Prefira a interpolação segura de texto a pontos de escrita em HTML brutos; ao renderizar HTML, sanitizar com um DOMPurify confiável para o contexto exato do DOM.',
     );
   }
   if (cwe === 'CWE-89') {
     return t(
-      '使用参数化查询或预编译语句绑定变量，不要将请求参数直接拼接进 SQL 文本。',
       'Use parameterized queries or prepared statements instead of concatenating request input into SQL strings.',
       'Use consultas parametrizadas ou instruções preparadas em vez de concatenar a entrada da requisição em strings SQL.',
     );
   }
   if (cwe === 'CWE-95' || cwe === 'CWE-94') {
     return t(
-      '移除 eval / new Function 等动态代码求值，改用结构化解析器、安全表达式白名单或显式映射表。',
       'Replace dynamic evaluation (eval / new Function) with structured parsers, allowlisted expressions, or explicit dispatch tables.',
       'Substitua a avaliação dinâmica (eval / new Function) por parsers estruturados, expressões em lista de permissões ou tabelas de despacho explícitas.',
     );
   }
   return t(
-    '核对触发路径与输入边界，优先在源头做类型与范围校验；完成修改后点击「复查修复」对同一范围闭环重验。',
     'Verify trigger conditions and input boundaries, patch at the root cause, and click Recheck fixes on the same scope to confirm closure.',
     'Verifique as condições de gatilho e os limites da entrada, corrija a causa raiz e clique em Reverificar correções no mesmo escopo para confirmar o fechamento.',
   );
@@ -103,11 +97,11 @@ function remediationHint(finding) {
 
 function computePosture(report, allFindings) {
   if (report?.complete === false) {
-    return { score: 50, tone: 'warn', label: t('检查未完成', 'INCOMPLETE', 'INCOMPLETA') };
+    return { score: 50, tone: 'warn', label: t('INCOMPLETE', 'INCOMPLETA') };
   }
   const list = Array.isArray(allFindings) ? allFindings : [];
   if (!list.length) {
-    return { score: 100, tone: 'ok', label: t('态势正常', 'NOMINAL', 'NOMINAL') };
+    return { score: 100, tone: 'ok', label: t('NOMINAL', 'NOMINAL') };
   }
   let penalty = 0;
   let hasCritOrHigh = false;
@@ -127,9 +121,9 @@ function computePosture(report, allFindings) {
     }
   }
   const score = Math.max(8, Math.min(98, 100 - penalty));
-  if (hasCritOrHigh) return { score, tone: 'danger', label: t('高危告警', 'ALERT', 'ALERTA') };
-  if (hasMed) return { score, tone: 'warn', label: t('需要关注', 'CAUTION', 'ATENÇÃO') };
-  return { score, tone: 'ok', label: t('低风险提示', 'ADVISORY', 'ADVISÓRIO') };
+  if (hasCritOrHigh) return { score, tone: 'danger', label: t('ALERT', 'ALERTA') };
+  if (hasMed) return { score, tone: 'warn', label: t('CAUTION', 'ATENÇÃO') };
+  return { score, tone: 'ok', label: t('ADVISORY', 'ADVISÓRIO') };
 }
 
 function SecurityResults({
@@ -200,7 +194,7 @@ function SecurityResults({
       h(
         'div',
         { className: 'secw-skeleton-detail dsh-split-trailing' },
-        h(W.Skeleton, { variant: 'card', label: t('正在载入检查结果…', 'Loading scan results…', 'Carregando os resultados da verificação…') }),
+        h(W.Skeleton, { variant: 'card', label: t('Loading scan results…', 'Carregando os resultados da verificação…') }),
         h(W.Skeleton, { variant: 'text', lines: 4 }),
       ),
     );
@@ -210,7 +204,7 @@ function SecurityResults({
     return h(
       W.Empty,
       {
-        title: t('尚未检查此项目', 'This project has not been checked', 'Este projeto ainda não foi verificado'),
+        title: t('This project has not been checked', 'Este projeto ainda não foi verificado'),
         icon: 'shield',
         action: h(
           'div',
@@ -227,7 +221,7 @@ function SecurityResults({
                 'data-sec-empty-action': 'scan',
                 onClick: () => onRun?.('scan'),
               },
-              t('检查代码', 'Scan code', 'Verificar código'),
+              t('Scan code', 'Verificar código'),
             ),
             h(
               W.Button,
@@ -238,7 +232,7 @@ function SecurityResults({
                 'data-sec-empty-action': 'diff',
                 onClick: () => onRun?.('diff'),
               },
-              t('检查改动', 'Check changes', 'Verificar alterações'),
+              t('Check changes', 'Verificar alterações'),
             ),
           ),
           h(
@@ -246,25 +240,22 @@ function SecurityResults({
             { className: 'dsh-wb-prompt-chips' },
             h(SecurityPromptChip, {
               prompt: t(
-                '审查当前 Git 改动的安全问题，给出触发条件、文件位置和脱敏证据',
                 'Review current Git changes for security issues with triggers, file locations, and redacted evidence',
                 'Revise os problemas de segurança das alterações atuais do Git, com condições de gatilho, localizações de arquivo e evidências redigidas',
               ),
-              label: t('复制指令：审查 Git 改动', 'Copy prompt: Check Git diff', 'Copiar instrução: Verificar as alterações do Git'),
+              label: t('Copy prompt: Check Git diff', 'Copiar instrução: Verificar as alterações do Git'),
             }),
             h(SecurityPromptChip, {
               prompt: t(
-                '检查这个项目的安全问题并按高风险优先汇总',
                 'Check this project for security issues and prioritize high-risk findings',
                 'Verifique os problemas de segurança deste projeto e priorize os achados de alto risco',
               ),
-              label: t('复制指令：全仓巡检', 'Copy prompt: Scan project', 'Copiar instrução: Varrer o projeto'),
+              label: t('Copy prompt: Scan project', 'Copiar instrução: Varrer o projeto'),
             }),
           ),
         ),
       },
       t(
-        '直接点击下方按钮开始本地检查（内置规则无需额外安装），或一键复制指令发到项目聊天。',
         'Start a local check right below (built-in rules need no extra installation), or copy a prompt into your project chat.',
         'Inicie uma verificação local logo abaixo (as regras embutidas não exigem instalação extra) ou copie uma instrução para a conversa do projeto.',
       ),
@@ -272,13 +263,13 @@ function SecurityResults({
   }
 
   const filterItems = [
-    { id: 'all', label: t('全部问题', 'All findings', 'Todas as constatações') },
-    { id: 'new', label: t('仅新增', 'New only', 'Apenas as novas') },
-    { id: 'high-risk', label: t('高风险（严重+高）', 'High risk (Crit+High)', 'Alto risco (Crítica+Alta)') },
-    { id: 'critical', label: t('严重', 'Critical', 'Crítica') },
-    { id: 'high', label: t('高', 'High', 'Alta') },
-    { id: 'medium', label: t('中', 'Medium', 'Média') },
-    { id: 'low', label: t('低', 'Low', 'Baixa') },
+    { id: 'all', label: t('All findings', 'Todas as constatações') },
+    { id: 'new', label: t('New only', 'Apenas as novas') },
+    { id: 'high-risk', label: t('High risk (Crit+High)', 'Alto risco (Crítica+Alta)') },
+    { id: 'critical', label: t('Critical', 'Crítica') },
+    { id: 'high', label: t('High', 'Alta') },
+    { id: 'medium', label: t('Medium', 'Média') },
+    { id: 'low', label: t('Low', 'Baixa') },
   ];
   const newCount = Object.values(report.newCounts || {}).reduce((a, b) => a + Number(b), 0) || (fresh?.size || 0);
   const acceptedCount = Object.values(report.acceptedCounts || {}).reduce((a, b) => a + Number(b), 0);
@@ -290,7 +281,7 @@ function SecurityResults({
     {
       className: 'secw-view-toggle',
       role: 'group',
-      'aria-label': t('结果视图模式', 'Results view mode', 'Modo de visualização dos resultados'),
+      'aria-label': t('Results view mode', 'Modo de visualização dos resultados'),
       'data-tour': 'sec-view-toggle',
       'data-window-drag-exclude': '',
     },
@@ -304,7 +295,7 @@ function SecurityResults({
         'aria-pressed': viewMode === 'cockpit',
         onClick: () => setViewMode('cockpit'),
       },
-      t('仪器台', 'Cockpit', 'Instrumento'),
+      t('Cockpit', 'Instrumento'),
     ),
     h(
       'button',
@@ -316,7 +307,7 @@ function SecurityResults({
         'aria-pressed': viewMode === 'list',
         onClick: () => setViewMode('list'),
       },
-      t('列表', 'List', 'Lista'),
+      t('List', 'Lista'),
     ),
   );
 
@@ -327,18 +318,17 @@ function SecurityResults({
     h(
       'p',
       { className: 'secw-muted' },
-      h('strong', null, t('最近检查：', 'Last checked: ', 'Última verificação: ')),
+      h('strong', null, t('Last checked: ', 'Última verificação: ')),
       report.time && Number.isFinite(Date.parse(report.time))
-        ? h('time', { dateTime: report.time }, new Date(report.time).toLocaleString(portuguese() ? 'pt-BR' : english() ? 'en-US' : 'zh-CN'))
-        : t('时间未知', 'Unknown time', 'Horário desconhecido'),
-      ' · ' + t('范围：', 'Scope: ', 'Escopo: ') + scopePath,
-      ' · ' + (isDiffScope ? t('Git 改动', 'Git changes', 'Alterações do Git') : t('文件扫描', 'File scan', 'Varredura de arquivos')),
+        ? h('time', { dateTime: report.time }, new Date(report.time).toLocaleString(portuguese() ? 'pt-BR' : 'en-US'))
+        : t('Unknown time', 'Horário desconhecido'),
+      ' · ' + t('Scope: ', 'Escopo: ') + scopePath,
+      ' · ' + (isDiffScope ? t('Git changes', 'Alterações do Git') : t('File scan', 'Varredura de arquivos')),
     ),
     h(
       'p',
       { className: 'secw-muted' },
       t(
-        '这是保存的检查结果，更新插件不会自动重扫。“新增”指尚未接受的命中，测试夹具和公开常量需核对用途。',
         'These are saved results; plugin updates do not rerun checks. “New” means not accepted in the baseline. Review test fixtures and public constants in context.',
         'Estes são resultados salvos; atualizar o plugin não refaz as verificações. “Novas” significa ainda não aceitas na linha de base. Revise os fixtures de teste e as constantes públicas no contexto.',
       ),
@@ -355,12 +345,12 @@ function SecurityResults({
         'strong',
         null,
         report.complete === false
-          ? t('检查未完成', 'Check incomplete', 'Verificação incompleta')
+          ? t('Check incomplete', 'Verificação incompleta')
           : report.passed
-            ? t('未发现达到阈值的新增问题', 'No new findings reached the threshold', 'Nenhuma constatação nova atingiu o limiar')
-            : t('有问题需要核对', 'Findings need review', 'Há constatações que precisam de revisão'),
+            ? t('No new findings reached the threshold', 'Nenhuma constatação nova atingiu o limiar')
+            : t('Findings need review', 'Há constatações que precisam de revisão'),
       ),
-      ' · ' + t('新增 ', 'New ', 'Novas ') + newCount + ' · ' + t('已接受 ', 'Accepted ', 'Aceitas ') + acceptedCount,
+      ' · ' + t('New ', 'Novas ') + newCount + ' · ' + t('Accepted ', 'Aceitas ') + acceptedCount,
     ),
     viewToggle,
   );
@@ -376,10 +366,10 @@ function SecurityResults({
         splitKey: 'dsh-code-security:split-width',
         minWidth: 260,
         maxWidth: 560,
-        resizerLabel: t('调整问题列表宽度', 'Resize findings list', 'Redimensionar a lista de constatações'),
+        resizerLabel: t('Resize findings list', 'Redimensionar a lista de constatações'),
         selected: selectedId && displayedFindings.some(finding => finding.id === selectedId) ? selectedId : null,
         onBack: () => setSelectedId(null),
-        backLabel: t('返回问题列表', 'Back to findings', 'Voltar para as constatações'),
+        backLabel: t('Back to findings', 'Voltar para as constatações'),
         list: h(
           'div',
           { className: 'secw-master-pane' },
@@ -388,7 +378,7 @@ function SecurityResults({
             { className: 'dsh-wb-master-toolbar' },
             h(W.ChoiceMenu, {
               icon: 'filter',
-              label: t('问题筛选', 'Filter findings', 'Filtrar constatações'),
+              label: t('Filter findings', 'Filtrar constatações'),
               value: activeFilter,
               items: filterItems,
               className: 'secw-filter-menu',
@@ -399,7 +389,7 @@ function SecurityResults({
             ? h(
                 'div',
                 { className: 'secw-busy-skeleton' },
-                h(W.Skeleton, { variant: 'row', label: t('正在更新检查结果…', 'Updating scan results…', 'Atualizando os resultados da verificação…') }),
+                h(W.Skeleton, { variant: 'row', label: t('Updating scan results…', 'Atualizando os resultados da verificação…') }),
               )
             : null,
           visible.map(finding =>
@@ -419,32 +409,32 @@ function SecurityResults({
                 h(W.IconButton, {
                   icon: copiedId === finding.id ? 'check' : 'copy',
                   copied: copiedId === finding.id,
-                  label: copiedId === finding.id ? t('已复制', 'Copied', 'Copiado') : t('复制位置', 'Copy location', 'Copiar localização'),
+                  label: copiedId === finding.id ? t('Copied', 'Copiado') : t('Copy location', 'Copiar localização'),
                   'data-sec-quick-action': 'copy',
                   onClick: () => onCopy?.(finding),
                 }),
                 h(W.IconButton, {
                   icon: 'external',
-                  label: t('打开文件', 'Open file', 'Abrir arquivo'),
+                  label: t('Open file', 'Abrir arquivo'),
                   'data-sec-quick-action': 'open',
                   onClick: () => onOpen?.(finding),
                 }),
               ),
             }),
           ),
-          !displayedFindings.length ? h(W.Empty, { title: t('此筛选下没有问题。', 'No findings match this filter.', 'Nenhuma constatação corresponde a este filtro.'), icon: 'shield' }) : null,
+          !displayedFindings.length ? h(W.Empty, { title: t('No findings match this filter.', 'Nenhuma constatação corresponde a este filtro.'), icon: 'shield' }) : null,
           displayedFindings.length > limit
             ? h(
                 'div',
                 { className: 'secw-more-wrap' },
-                h(W.Button, { className: 'security-more', onClick: () => setLimit?.(n => n + 50) }, t('显示更多', 'Show more', 'Mostrar mais')),
+                h(W.Button, { className: 'security-more', onClick: () => setLimit?.(n => n + 50) }, t('Show more', 'Mostrar mais')),
               )
             : null,
           (report.findingsTotal ?? 0) > 200
             ? h(
                 'p',
                 { className: 'secw-muted security-list-note' },
-                t('面板最多展示 200 项，完整结果请导出报告。', 'The panel shows up to 200 findings. Export the full report for all results.', 'O painel mostra até 200 constatações. Exporte o relatório completo para ver todos os resultados.'),
+                t('The panel shows up to 200 findings. Export the full report for all results.', 'O painel mostra até 200 constatações. Exporte o relatório completo para ver todos os resultados.'),
               )
             : null,
         ),
@@ -460,13 +450,13 @@ function SecurityResults({
                 onOpen,
                 onCopy,
               })
-            : h(W.Empty, { title: t('没有匹配的问题', 'No matching findings', 'Nenhuma constatação correspondente'), icon: 'shield' }),
-          h(W.Details, { summary: t('检查覆盖范围', 'Check coverage', 'Cobertura da verificação'), className: 'secw-coverage-details' }, h(Coverage, { rows: report.coverage })),
+            : h(W.Empty, { title: t('No matching findings', 'Nenhuma constatação correspondente'), icon: 'shield' }),
+          h(W.Details, { summary: t('Check coverage', 'Cobertura da verificação'), className: 'secw-coverage-details' }, h(Coverage, { rows: report.coverage })),
           h(
             'div',
             { className: 'secw-detail-footer' },
-            h(W.Button, { icon: 'download', disabled: busy, onClick: () => download?.('sarif') }, t('下载 SARIF', 'Download SARIF', 'Baixar SARIF')),
-            h(W.Button, { icon: 'download', disabled: busy, onClick: () => download?.('markdown') }, t('下载 Markdown', 'Download Markdown', 'Baixar Markdown')),
+            h(W.Button, { icon: 'download', disabled: busy, onClick: () => download?.('sarif') }, t('Download SARIF', 'Baixar SARIF')),
+            h(W.Button, { icon: 'download', disabled: busy, onClick: () => download?.('markdown') }, t('Download Markdown', 'Baixar Markdown')),
           ),
         ),
       }),
@@ -500,12 +490,12 @@ function SecurityResults({
   };
 
   const filterKeys = [
-    { id: 'all', label: t('全部', 'ALL', 'TODAS'), count: counts.all, tone: 'neutral' },
-    { id: 'critical', label: t('严重', 'CRIT', 'CRÍT'), count: counts.critical, tone: 'critical' },
-    { id: 'high', label: t('高', 'HIGH', 'ALTA'), count: counts.high, tone: 'high' },
-    { id: 'medium', label: t('中', 'MED', 'MÉD'), count: counts.medium, tone: 'medium' },
-    { id: 'low', label: t('低', 'LOW', 'BAIX'), count: counts.low, tone: 'low' },
-    { id: 'new', label: t('新增', 'NEW', 'NOVAS'), count: counts.new, tone: 'warn' },
+    { id: 'all', label: t('ALL', 'TODAS'), count: counts.all, tone: 'neutral' },
+    { id: 'critical', label: t('CRIT', 'CRÍT'), count: counts.critical, tone: 'critical' },
+    { id: 'high', label: t('HIGH', 'ALTA'), count: counts.high, tone: 'high' },
+    { id: 'medium', label: t('MED', 'MÉD'), count: counts.medium, tone: 'medium' },
+    { id: 'low', label: t('LOW', 'BAIX'), count: counts.low, tone: 'low' },
+    { id: 'new', label: t('NEW', 'NOVAS'), count: counts.new, tone: 'warn' },
   ];
 
   const activeInfo = active ? describeFinding(active) : null;
@@ -513,7 +503,6 @@ function SecurityResults({
   const startLineNum = Math.max(1, Number(active?.line) || 1);
   const fixPrompt = active
     ? t(
-        '请核对并修复 ' + active.file + ':' + active.line + ' 的安全问题（' + active.ruleId + ' / ' + active.cwe + '），修完后对同一范围复查确认关闭',
         'Review and fix the security finding at ' + active.file + ':' + active.line + ' (' + active.ruleId + ' / ' + active.cwe + '), then recheck the same scope',
         'Revise e corrija a constatação de segurança em ' + active.file + ':' + active.line + ' (' + active.ruleId + ' / ' + active.cwe + '), depois reverifique o mesmo escopo',
       )
@@ -530,7 +519,7 @@ function SecurityResults({
       // Industrial Hardware Instrument Deck (Braun / Teenage Engineering ceramic bezel + recessed dark-olive OLED)
       h(
         'section',
-        { className: 'secw-cockpit-deck', 'data-dsh-card': '', 'aria-label': t('安全雷达态势仪器台', 'Security radar telemetry instrument deck', 'Instrumento de telemetria do radar de segurança') },
+        { className: 'secw-cockpit-deck', 'data-dsh-card': '', 'aria-label': t('Security radar telemetry instrument deck', 'Instrumento de telemetria do radar de segurança') },
         h(
           'div',
           { className: 'secw-deck-chassis-head' },
@@ -539,7 +528,7 @@ function SecurityResults({
             { className: 'secw-deck-model' },
             h('span', { className: 'secw-power-led', 'data-tone': posture.tone, 'aria-hidden': 'true' }),
             h('span', { className: 'secw-deck-serial' }, 'OP-SEC // RADAR-24'),
-            h('span', { className: 'secw-deck-edition' }, t('精密态势监测仪', 'TELEMETRY COCKPIT', 'PAINEL DE TELEMETRIA')),
+            h('span', { className: 'secw-deck-edition' }, t('TELEMETRY COCKPIT', 'PAINEL DE TELEMETRIA')),
           ),
           h(
             'div',
@@ -558,7 +547,7 @@ function SecurityResults({
             h(
               'div',
               { className: 'secw-oled-bay-head' },
-              h('span', { className: 'secw-oled-kicker' }, t('态势总览 · POSTURE', 'SECURITY POSTURE', 'POSTURA DE SEGURANÇA')),
+              h('span', { className: 'secw-oled-kicker' }, t('SECURITY POSTURE', 'POSTURA DE SEGURANÇA')),
               h('span', { className: 'secw-oled-badge', 'data-tone': posture.tone }, posture.label),
             ),
             h(
@@ -566,7 +555,7 @@ function SecurityResults({
               { className: 'secw-posture-row' },
               h(
                 'div',
-                { className: 'secw-gauge-wrap', 'aria-label': t('安全态势指数 ', 'Security posture score ', 'Índice de postura de segurança ') + posture.score },
+                { className: 'secw-gauge-wrap', 'aria-label': t('Security posture score ', 'Índice de postura de segurança ') + posture.score },
                 h(
                   'svg',
                   { className: 'secw-gauge-svg', viewBox: '0 0 110 64', 'aria-hidden': 'true' },
@@ -591,19 +580,19 @@ function SecurityResults({
                 h(
                   'div',
                   { className: 'secw-oled-stat' },
-                  h('span', { className: 'secw-oled-stat-label' }, t('命中总数', 'TOTAL', 'TOTAL')),
+                  h('span', { className: 'secw-oled-stat-label' }, t('TOTAL', 'TOTAL')),
                   h('strong', { className: 'secw-oled-stat-val', 'data-tone': allFindings.length ? 'amber' : 'mint' }, String(allFindings.length)),
                 ),
                 h(
                   'div',
                   { className: 'secw-oled-stat' },
-                  h('span', { className: 'secw-oled-stat-label' }, t('未接受新增', 'NEW', 'NOVAS')),
+                  h('span', { className: 'secw-oled-stat-label' }, t('NEW', 'NOVAS')),
                   h('strong', { className: 'secw-oled-stat-val', 'data-tone': newCount ? 'vermilion' : 'mint' }, String(newCount)),
                 ),
                 h(
                   'div',
                   { className: 'secw-oled-stat' },
-                  h('span', { className: 'secw-oled-stat-label' }, t('当前筛选', 'MATCH', 'CORRENTES')),
+                  h('span', { className: 'secw-oled-stat-label' }, t('MATCH', 'CORRENTES')),
                   h('strong', { className: 'secw-oled-stat-val', 'data-tone': 'mint' }, String(displayedFindings.length)),
                 ),
               ),
@@ -626,7 +615,7 @@ function SecurityResults({
                   { className: 'secw-oled-val', 'data-tone': active ? active.severity : 'mint', 'data-sec-oled-rule': '' },
                   active
                     ? (active.ruleId || 'RULE') + ' · ' + (active.cwe || 'CWE') + ' · ' + risk(active.severity)
-                    : t('NO SIGNAL · 通道静默', 'NO SIGNAL · ALL CLEAR', 'SEM SINAL · TUDO LIMPO'),
+                    : t('NO SIGNAL · ALL CLEAR', 'SEM SINAL · TUDO LIMPO'),
                 ),
               ),
             ),
@@ -638,7 +627,7 @@ function SecurityResults({
             h(
               'div',
               { className: 'secw-oled-bay-head' },
-              h('span', { className: 'secw-oled-kicker' }, t('24 通道 LED 雷达阵列', '24-DOT LED SCAN MATRIX', 'MATRIZ DE VARREDURA COM 24 LEDS')),
+              h('span', { className: 'secw-oled-kicker' }, t('24-DOT LED SCAN MATRIX', 'MATRIZ DE VARREDURA COM 24 LEDS')),
               h(
                 'span',
                 { className: 'secw-oled-coord' },
@@ -649,7 +638,7 @@ function SecurityResults({
             ),
             h(
               'div',
-              { className: 'secw-led-matrix', role: 'group', 'aria-label': t('24 点安全命中矩阵', '24-dot finding matrix', 'Matriz de constatações com 24 pontos') },
+              { className: 'secw-led-matrix', role: 'group', 'aria-label': t('24-dot finding matrix', 'Matriz de constatações com 24 pontos') },
               ledSlots.map((item, slotIdx) => {
                 if (!item) {
                   return h(
@@ -689,12 +678,12 @@ function SecurityResults({
             h(
               'div',
               { className: 'secw-led-legend' },
-              h('span', { className: 'secw-legend-item', 'data-sev': 'high' }, h('i', { 'aria-hidden': 'true' }), t('严重/高', 'Crit/High', 'Crít./Alta')),
-              h('span', { className: 'secw-legend-item', 'data-sev': 'medium' }, h('i', { 'aria-hidden': 'true' }), t('中', 'Med', 'Média')),
-              h('span', { className: 'secw-legend-item', 'data-sev': 'low' }, h('i', { 'aria-hidden': 'true' }), t('低', 'Low', 'Baixa')),
-              h('span', { className: 'secw-legend-item', 'data-sev': 'healthy' }, h('i', { 'aria-hidden': 'true' }), t('正常', 'OK', 'OK')),
+              h('span', { className: 'secw-legend-item', 'data-sev': 'high' }, h('i', { 'aria-hidden': 'true' }), t('Crit/High', 'Crít./Alta')),
+              h('span', { className: 'secw-legend-item', 'data-sev': 'medium' }, h('i', { 'aria-hidden': 'true' }), t('Med', 'Média')),
+              h('span', { className: 'secw-legend-item', 'data-sev': 'low' }, h('i', { 'aria-hidden': 'true' }), t('Low', 'Baixa')),
+              h('span', { className: 'secw-legend-item', 'data-sev': 'healthy' }, h('i', { 'aria-hidden': 'true' }), t('OK', 'OK')),
               matrixOverflow > 0
-                ? h('span', { className: 'secw-legend-overflow' }, '+' + matrixOverflow + ' ' + t('更多', 'more', 'mais'))
+                ? h('span', { className: 'secw-legend-overflow' }, '+' + matrixOverflow + ' ' + t('more', 'mais'))
                 : null,
             ),
           ),
@@ -705,7 +694,7 @@ function SecurityResults({
           { className: 'secw-keycap-row', 'data-tour': 'sec-keycaps' },
           h(
             'div',
-            { className: 'secw-keycap-bank secw-filter-keys', role: 'group', 'aria-label': t('严重级别机械筛选键', 'Severity filter keys', 'Teclas mecânicas de filtro por severidade') },
+            { className: 'secw-keycap-bank secw-filter-keys', role: 'group', 'aria-label': t('Severity filter keys', 'Teclas mecânicas de filtro por severidade') },
             filterKeys.map(key => {
               const pressed = activeFilter === key.id;
               return h(
@@ -739,7 +728,7 @@ function SecurityResults({
                 onClick: () => onRun?.('scan'),
               },
               h('span', { className: 'secw-key-glyph', 'aria-hidden': 'true' }, '▶'),
-              h('span', { className: 'secw-key-label' }, t('检查代码', 'Scan code', 'Verificar código')),
+              h('span', { className: 'secw-key-label' }, t('Scan code', 'Verificar código')),
             ),
             h(
               'button',
@@ -750,11 +739,11 @@ function SecurityResults({
                 disabled: actionDisabled || !report?.hasScan,
                 onClick: () => onRun?.('verify'),
               },
-              h('span', { className: 'secw-key-label' }, t('复查修复', 'Recheck fixes', 'Reverificar correções')),
+              h('span', { className: 'secw-key-label' }, t('Recheck fixes', 'Reverificar correções')),
             ),
             h(
               'div',
-              { className: 'secw-stepper-group', role: 'group', 'aria-label': t('命中条目步进器', 'Finding stepper', 'Navegador de constatações') },
+              { className: 'secw-stepper-group', role: 'group', 'aria-label': t('Finding stepper', 'Navegador de constatações') },
               h(
                 'button',
                 {
@@ -764,7 +753,7 @@ function SecurityResults({
                   disabled: displayedFindings.length <= 1,
                   onClick: () => stepFinding(-1),
                 },
-                '◀ ' + t('上一条', 'Prev', 'Anterior'),
+                '◀ ' + t('Prev', 'Anterior'),
               ),
               h(
                 'span',
@@ -780,7 +769,7 @@ function SecurityResults({
                   disabled: displayedFindings.length <= 1,
                   onClick: () => stepFinding(1),
                 },
-                t('下一条', 'Next', 'Próxima') + ' ▶',
+                t('Next', 'Próxima') + ' ▶',
               ),
             ),
           ),
@@ -790,13 +779,13 @@ function SecurityResults({
         ? h(
             'div',
             { className: 'secw-busy-skeleton' },
-            h(W.Skeleton, { variant: 'row', label: t('正在更新检查结果…', 'Updating scan results…', 'Atualizando os resultados da verificação…') }),
+            h(W.Skeleton, { variant: 'row', label: t('Updating scan results…', 'Atualizando os resultados da verificação…') }),
           )
         : null,
       // Code Microscope Inspection Bay directly beneath the OLED deck
       h(
         'section',
-        { className: 'secw-microscope', 'data-dsh-card': '', 'data-sec-microscope': '', 'data-tour': 'sec-microscope', 'aria-label': t('代码显微检视舱', 'Code microscope inspection bay', 'Baia de inspeção com microscópio de código') },
+        { className: 'secw-microscope', 'data-dsh-card': '', 'data-sec-microscope': '', 'data-tour': 'sec-microscope', 'aria-label': t('Code microscope inspection bay', 'Baia de inspeção com microscópio de código') },
         active
           ? h(
               'article',
@@ -811,7 +800,7 @@ function SecurityResults({
                     'div',
                     { className: 'secw-microscope-tags' },
                     h('span', { className: 'dsh-wb-tag', 'data-tone': active.severity }, risk(active.severity)),
-                    h('span', { className: 'dsh-wb-tag', 'data-tone': fresh?.has?.(active.id) ? 'warn' : undefined }, fresh?.has?.(active.id) ? t('新增', 'New', 'Nova') : t('已接受', 'Accepted', 'Aceita')),
+                    h('span', { className: 'dsh-wb-tag', 'data-tone': fresh?.has?.(active.id) ? 'warn' : undefined }, fresh?.has?.(active.id) ? t('New', 'Nova') : t('Accepted', 'Aceita')),
                     h('span', { className: 'secw-microscope-rule-pill' }, (active.ruleId || 'SEC') + ' · ' + (active.cwe || 'CWE')),
                   ),
                   h('h2', { className: 'secw-microscope-title', 'data-dsh-editorial-heading': '', 'data-dsh-serif': '' }, activeInfo.title),
@@ -826,7 +815,7 @@ function SecurityResults({
               // High-Contrast Framed Code Evidence Slice with Glowing Fault Marker
               h(
                 'div',
-                { className: 'secw-microscope-code-frame', role: 'region', 'aria-label': t('脱敏代码证据切片', 'Redacted code evidence slice', 'Trecho de evidência de código redigido') },
+                { className: 'secw-microscope-code-frame', role: 'region', 'aria-label': t('Redacted code evidence slice', 'Trecho de evidência de código redigido') },
                 h(
                   'div',
                   { className: 'secw-code-frame-bar' },
@@ -855,22 +844,22 @@ function SecurityResults({
                 h(
                   'div',
                   { className: 'secw-note-card' },
-                  h('h3', null, t('证据与触发说明', 'Evidence & Trigger', 'Evidência e gatilho')),
+                  h('h3', null, t('Evidence & Trigger', 'Evidência e gatilho')),
                   h('p', null, activeInfo.detail),
                   h(
                     'p',
                     { className: 'secw-muted' },
-                    t('置信度：', 'Confidence: ', 'Confiança: ') +
+                    t('Confidence: ', 'Confiança: ') +
                       risk(active.confidence) +
                       ' · ' +
-                      t('来源：', 'Sources: ', 'Fontes: ') +
-                      (active.sources || [active.engine || 'builtin']).map(engine => (engine === 'builtin' ? t('内置规则', 'Built-in rules', 'Regras embutidas') : names[engine] || engine)).join(', '),
+                      t('Sources: ', 'Fontes: ') +
+                      (active.sources || [active.engine || 'builtin']).map(engine => (engine === 'builtin' ? t('Built-in rules', 'Regras embutidas') : names[engine] || engine)).join(', '),
                   ),
                 ),
                 h(
                   'div',
                   { className: 'secw-note-card secw-note-remediation' },
-                  h('h3', null, t('修复建议', 'Remediation Guidance', 'Orientação de correção')),
+                  h('h3', null, t('Remediation Guidance', 'Orientação de correção')),
                   h('p', null, remediationHint(active)),
                 ),
               ),
@@ -888,7 +877,7 @@ function SecurityResults({
                     onClick: () => onCopy?.(active),
                   },
                   h(W.Icon, { name: copiedId === active.id ? 'check' : 'copy', size: 14 }),
-                  h('span', null, copiedId === active.id ? t('已复制', 'Copied', 'Copiado') : t('复制位置', 'Copy location', 'Copiar localização')),
+                  h('span', null, copiedId === active.id ? t('Copied', 'Copiado') : t('Copy location', 'Copiar localização')),
                 ),
                 h(
                   'button',
@@ -899,12 +888,12 @@ function SecurityResults({
                     onClick: () => onOpen?.(active),
                   },
                   h(W.Icon, { name: 'external', size: 14 }),
-                  h('span', null, t('打开文件', 'Open file', 'Abrir arquivo')),
+                  h('span', null, t('Open file', 'Abrir arquivo')),
                 ),
                 h(SecurityPromptChip, {
                   className: 'secw-microscope-prompt',
                   prompt: fixPrompt,
-                  label: t('复制修复指令', 'Copy fix prompt', 'Copiar instrução de correção'),
+                  label: t('Copy fix prompt', 'Copiar instrução de correção'),
                 }),
                 h(
                   'button',
@@ -916,7 +905,7 @@ function SecurityResults({
                     onClick: () => download?.('sarif'),
                   },
                   h(W.Icon, { name: 'download', size: 14 }),
-                  h('span', null, t('下载 SARIF', 'Download SARIF', 'Baixar SARIF')),
+                  h('span', null, t('Download SARIF', 'Baixar SARIF')),
                 ),
                 h(
                   'button',
@@ -928,7 +917,7 @@ function SecurityResults({
                     onClick: () => download?.('markdown'),
                   },
                   h(W.Icon, { name: 'download', size: 14 }),
-                  h('span', null, t('下载 Markdown', 'Download Markdown', 'Baixar Markdown')),
+                  h('span', null, t('Download Markdown', 'Baixar Markdown')),
                 ),
               ),
             )
@@ -938,7 +927,7 @@ function SecurityResults({
               h(
                 W.Empty,
                 {
-                  title: activeFilter !== 'all' ? t('此筛选下没有命中信号', 'No matching signals for this filter', 'Nenhum sinal corresponde a este filtro') : t('雷达通道全部正常', 'All radar channels clear', 'Todos os canais do radar estão limpos'),
+                  title: activeFilter !== 'all' ? t('No matching signals for this filter', 'Nenhum sinal corresponde a este filtro') : t('All radar channels clear', 'Todos os canais do radar estão limpos'),
                   icon: 'shield',
                   action: h(
                     'div',
@@ -947,27 +936,27 @@ function SecurityResults({
                       ? h(
                           'button',
                           { type: 'button', className: 'secw-keycap secw-keycap-action', onClick: () => applyFilter('all') },
-                          t('重置为全部', 'Reset to all', 'Redefinir para todas'),
+                          t('Reset to all', 'Redefinir para todas'),
                         )
                       : null,
                     h(
                       'button',
                       { type: 'button', className: 'secw-keycap secw-keycap-action', disabled: busy, onClick: () => download?.('sarif') },
                       h(W.Icon, { name: 'download', size: 14 }),
-                      h('span', null, t('下载 SARIF', 'Download SARIF', 'Baixar SARIF')),
+                      h('span', null, t('Download SARIF', 'Baixar SARIF')),
                     ),
                     h(
                       'button',
                       { type: 'button', className: 'secw-keycap secw-keycap-action', disabled: busy, onClick: () => download?.('markdown') },
                       h(W.Icon, { name: 'download', size: 14 }),
-                      h('span', null, t('下载 Markdown', 'Download Markdown', 'Baixar Markdown')),
+                      h('span', null, t('Download Markdown', 'Baixar Markdown')),
                     ),
                   ),
                 },
-                t('点击上方机械筛选键切换通道，或点「▶ 检查代码」发起新一轮本地扫描。', 'Use the filter keys above or press ▶ Scan code to start a fresh local scan.', 'Use as teclas de filtro acima ou pressione ▶ Verificar código para iniciar uma nova varredura local.'),
+                t('Use the filter keys above or press ▶ Scan code to start a fresh local scan.', 'Use as teclas de filtro acima ou pressione ▶ Verificar código para iniciar uma nova varredura local.'),
               ),
             ),
-        h(W.Details, { summary: t('检查覆盖范围', 'Check coverage', 'Cobertura da verificação'), className: 'secw-coverage-details' }, h(Coverage, { rows: report.coverage })),
+        h(W.Details, { summary: t('Check coverage', 'Cobertura da verificação'), className: 'secw-coverage-details' }, h(Coverage, { rows: report.coverage })),
       ),
     ),
   );

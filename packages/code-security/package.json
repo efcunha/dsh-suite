@@ -22,7 +22,6 @@
     "cordis.patch.yml",
     "README.md",
     "README.en.md",
-    "README.zh.md",
     "docs",
     "CHANGELOG.md",
     "THIRD_PARTY_NOTICES.md",
@@ -30,7 +29,7 @@
     "locale"
   ],
   "scripts": {
-    "build": "tsc -p tsconfig.json && node scripts/build-client.mjs && node scripts/build-updates.mjs",
+    "build": "tsc -p tsconfig.json && node scripts/build-client.mjs && node scripts/build-updates.mjs && node scripts/localize-updates.mjs",
     "typecheck": "tsc -p tsconfig.json --noEmit",
     "test": "npm run build && node --test \"test/*.test.mjs\"",
     "prepublishOnly": "npm run build"
@@ -63,8 +62,6 @@
     "secret-scanning",
     "semgrep",
     "osv",
-    "代码安全",
-    "漏洞扫描",
     "segurança-de-código",
     "varredura-de-vulnerabilidades"
   ],

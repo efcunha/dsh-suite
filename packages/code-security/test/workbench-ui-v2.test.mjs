@@ -526,7 +526,7 @@ test('HostMenuWithStyle & Cordis 4 ctx.effect unload cleanup work cleanly', asyn
   assert.equal(registered.size, 0, 'ctx.effect disposer unregisters all tools on Cordis 4 unload')
 })
 
-test('Unscanned project inline CTAs & interactive CoachmarkTour (? 引导, directional arrow, step progression, localStorage done)', async () => {
+test('Unscanned project inline CTAs & interactive CoachmarkTour (? Guia, directional arrow, step progression, localStorage done)', async () => {
   const copied = []
   const env = createMockEnv({ withHostPrimitives: false, onClipboardWrite: val => copied.push(val) })
   const { W, Workbench, SecurityResults } = env.client.probe

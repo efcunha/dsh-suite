@@ -140,15 +140,15 @@ test('secure_export gera SARIF e Markdown', async () => {
 })
 
 test('SARIF resolves a nested finding against the workspace with encoded paths', async (t) => {
-  const { dir, cfg } = await world({ 'src space/a#中.js': 'eval(user)\n' })
+  const { dir, cfg } = await world({ 'src space/a#é.js': 'eval(user)\n' })
   t.after(() => fs.rm(dir, { recursive: true, force: true }))
   const tools = buildSecureTools(cfg, dir, fakeRunner)
-  await tools.find(t => t.name === 'secure_scan').execute({ target: 'src space/a#中.js' }, {})
+  await tools.find(t => t.name === 'secure_scan').execute({ target: 'src space/a#é.js' }, {})
   const exported = await tools.find(t => t.name === 'secure_export').execute({ format: 'sarif' }, {})
   const run = JSON.parse(exported.text).runs[0]
   const location = run.results[0].locations[0].physicalLocation.artifactLocation
   assert.equal(location.uriBaseId, 'ROOTPATH')
   const base = run.originalUriBaseIds.ROOTPATH.uri
-  assert.equal(new URL(location.uri, base).href, pathToFileURL(path.join(dir, 'src space/a#中.js')).href)
+  assert.equal(new URL(location.uri, base).href, pathToFileURL(path.join(dir, 'src space/a#é.js')).href)
   assert.deepEqual(run.tool.driver.rules[0].shortDescription, { text: run.tool.driver.rules[0].name })
 })
