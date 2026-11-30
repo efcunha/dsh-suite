@@ -39,13 +39,14 @@ dsh-suite/
 Os três projetos que compõem a suíte vieram de repositórios independentes, preservados como referência
 upstream no campo `repository` de cada `package.json`:
 
-| Repositório upstream | Pacote nesta suíte | Perfis que consomem |
-| --- | --- | --- |
-| [efcunha/dsh-database](https://github.com/efcunha/dsh-database) | `packages/sql` (raiz do repo) e `packages/redis` (subpacote) | `dsh-sql`, `dsh-redis` |
-| [STARDUSTLC666/dsh-docker](https://github.com/STARDUSTLC666/dsh-docker) | `packages/docker` | `@stardustlc/dsh-docker` |
-| [STARDUSTLC666/dsh-code-security](https://github.com/STARDUSTLC666/dsh-code-security) | `packages/code-security` | `dsh-code-security` |
+| | Plugin | Ferramentas |
+| :-- | :-- | :-- |
+| <img src="assets/plugins/sql.webp" width="36" alt="SQL"> | **SQL** | `sql_list`, `sql_query`, `sql_exec`, `sql_schema`, `sql_stats`, `sql_health` |
+| <img src="assets/plugins/redis.webp" width="36" alt="Redis"> | **Redis** | 13 ferramentas de cache, datastore e lock distribuído |
+| <img src="assets/plugins/docker.webp" width="36" alt="Docker"> | **Docker** | `docker_ps`, `docker_logs`, `docker_images`, `docker_inspect`, `docker_exec`, `docker_manage`, `docker_health` |
+| <img src="assets/plugins/code-security.webp" width="36" alt="Code Security"> | **Code Security** | 10 ferramentas de varredura, diff, dependências e política |
 
-> O repositório `dsh-database` mantinha `packages/sql` na raiz e `packages/redis` como subpacote. Ao consolidar
+> O repositório `dsh-suite` mantinha `packages/sql` na raiz e `packages/redis` como subpacote. Ao consolidar
 > na suíte, os dois viraram pacotes irmãos — o campo `repository.directory` de `packages/redis` ainda aponta
 > para `packages/redis` do upstream, que é a referência correta do código de origem.
 

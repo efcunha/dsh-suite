@@ -77,13 +77,13 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/efcunha/dsh-database.git",
+    "url": "git+https://github.com/efcunha/dsh-suite.git",
     "directory": "packages/redis"
   },
   "bugs": {
-    "url": "https://github.com/efcunha/dsh-database/issues"
+    "url": "https://github.com/efcunha/dsh-suite/issues"
   },
-  "homepage": "https://github.com/efcunha/dsh-database#readme",
+  "homepage": "https://github.com/efcunha/dsh-suite#readme",
   "author": "stardustlc",
   "icon": "./assets/plugin-icon.webp"
 }

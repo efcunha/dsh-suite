@@ -62,5 +62,5 @@ desenho já usado pelo `dsh-sql` para o PostgreSQL. As 14 verificações de inte
 contra esse Redis, e no host as 13 ferramentas foram registradas com a conexão marcada como
 somente leitura.
 
-[Não publicado]: https://github.com/efcunha/dsh-database/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/efcunha/dsh-database/releases/tag/dsh-redis-v0.1.0
+[Não publicado]: https://github.com/efcunha/dsh-suite/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/efcunha/dsh-suite/releases/tag/dsh-redis-v0.1.0

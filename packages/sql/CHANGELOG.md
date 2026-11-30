@@ -191,4 +191,4 @@
 
 ## Mudanças anteriores
 
-O histórico completo pode ser consultado no [histórico de commits do GitHub](https://github.com/efcunha/dsh-database/commits/main).
+O histórico completo pode ser consultado no [histórico de commits do GitHub](https://github.com/efcunha/dsh-suite/commits/main).
