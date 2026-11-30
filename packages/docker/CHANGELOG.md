@@ -2,7 +2,7 @@
 
 ## [Não publicado]
 
-- Identidade visual do plugin trocada pela marca E F Cunha Soft House: novo ícone com o cubo da casa e o emblema da função do plugin, capa e banner regerados, e diagrama de workflow com a paleta e o ícone atualizados.
+- Identidade visual do plugin trocada pela marca E F Cunha Soft House: novo ícone com o cubo da casa e o emblema da função do plugin, capa e banner regerados, e o diagrama de workflow redesenhado na linguagem visual do banner oficial da casa (grade de pontos, hexágonos, curva de crescimento com o foguete).
 - Documentação, interface e código do plugin sem qualquer texto em chinês: removidos o README e o guia em chinês, a locale `zh.json`, os diagramas em chinês e as traduções na interface; a página de atualizações passa a exibir português do Brasil.
 - Keep the plugin's visual identity on the E F Cunha Soft House mark: new icon with the house cube and the plugin's function emblem, regenerated cover and banner, and the workflow diagram updated with the current palette and icon.
 - Remove every Chinese text from the plugin's documentation, interface, and code: dropped the Chinese README and guide, the `zh.json` locale, the Chinese diagrams, and the interface translations; the updates page now shows Brazilian Portuguese.

@@ -159,12 +159,20 @@ python scripts/make-workflows.py
 | `brand/efcunha-logo.png` | O logo completo da casa: cubo e wordmark |
 | `brand/efcunha-mark.png` | A marca: o cubo sozinho, em PNG com transparência |
 | `brand/efcunha-wordmark.png` | O texto "E F Cunha Soft House", sem o cubo |
+| `brand/efcunha-banner.png` | O banner oficial da casa, fonte da linguagem visual dos diagramas |
+| `brand/efcunha-rocket.png` | O foguete do banner, extraído para os diagramas |
+| `brand/efcunha-rocket-light.png` | O mesmo foguete na variante clara, para o tema escuro |
 | `scripts/make-brand.py` | Gera os ícones (um por plugin), as capas, os banners e o cartão da suíte |
-| `scripts/make-workflows.py` | Gera os diagramas de workflow e embute o ícone do plugin neles |
+| `scripts/make-workflows.py` | Gera os diagramas de workflow na linguagem visual do banner da casa |
 
 O ícone de cada plugin é o cubo da casa com o emblema da função do plugin num disco sobreposto
 (cilindro de banco de dados, pilha de barras, caixa em isométrico e escudo). O `assets/plugin-icon.source.json`
 de cada pacote registra como o arquivo foi produzido.
+
+Os diagramas de workflow são desenhados do zero pelo script, a partir das medidas do banner
+oficial: fundo com grade de pontos, hexágonos em contorno, a curva de crescimento com o foguete
+e o cubo da casa como marca. Cada pacote publica quatro variantes (claro, escuro e as duas
+móveis) em português do Brasil e em inglês.
 
 ## Release
 

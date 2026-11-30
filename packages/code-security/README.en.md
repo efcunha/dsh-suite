@@ -10,6 +10,13 @@ Code security workbench for DeepSeek Harness (`>=0.2.2-rc.3`): opens in the **OP
 
 **[Features](#features) · [Installing on DSH](#installing-on-dsh) · [Workflow](#start-using-it) · [Full guide](https://github.com/efcunha/dsh-suite/blob/main/packages/code-security/docs/REFERENCE.en.md)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-en-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-en-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-en-dark.svg">
+  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-en-light.svg" alt="Scan code or Git diff, LED radar and microscope, fix prompt and recheck. · workflow illustration" width="100%">
+</picture>
+
 ## Features
 
 | Pillar | Capabilities |

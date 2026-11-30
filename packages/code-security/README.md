@@ -10,6 +10,13 @@ DeepSeek Harness (`>=0.2.2-rc.3`) estação de trabalho de segurança de código
 
 **[Principais recursos](#principais-recursos) · [Instalação no DSH](#instalação-no-dsh) · [Como usar](#como-usar) · [Referência completa](https://github.com/efcunha/dsh-suite/blob/main/packages/code-security/docs/REFERENCE.pt.md)**
 
+<picture>
+  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-ptbr-mobile-dark.svg">
+  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-ptbr-mobile-light.svg">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-ptbr-dark.svg">
+  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-ptbr-light.svg" alt="Varredura do código, radar de LED e microscópio, correção e revalidação. · fluxo ilustrado" width="100%">
+</picture>
+
 ## Principais recursos
 
 | Módulo | Principais características |
