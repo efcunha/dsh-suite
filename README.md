@@ -2,7 +2,7 @@
   <img src="assets/logo-cloudpilot.png" alt="CloudPilot" width="720">
 </p>
 
-<h1 align="center">mcode-suite</h1>
+<h1 align="center">dhs-suite</h1>
 
 <p align="center">
   <img src="assets/plugins/sql.webp" width="72" alt="Plugin SQL">
