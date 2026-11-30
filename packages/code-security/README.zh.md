@@ -10,13 +10,6 @@ DeepSeek Harness（`>=0.2.2-rc.3`）代码安全工作台：默认 **OP-SEC 精�
 
 **[核心能力](#核心能力) · [在 DSH 中安装](#在-dsh-中安装) · [快速上手](#开始使用) · [完整说明](https://github.com/efcunha/dsh-suite/blob/main/packages/code-security/docs/REFERENCE.zh.md)**
 
-<picture>
-  <source media="(prefers-color-scheme: dark) and (max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-zh-mobile-dark.svg">
-  <source media="(max-width: 640px)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-zh-mobile-light.svg">
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-zh-dark.svg">
-  <img src="https://raw.githubusercontent.com/efcunha/dsh-suite/main/packages/code-security/docs/assets/intro/workflow-zh-light.svg" alt="看清改动中的安全问题，再核对修复结果。 · 流程示意" width="100%">
-</picture>
-
 ## 核心能力
 
 | 模块 | 核心特性 |
