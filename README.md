@@ -1,4 +1,17 @@
-# dsh-suite
+<p align="center">
+  <img src="assets/logo-cloudpilot.png" alt="CloudPilot" width="720">
+</p>
+
+<h1 align="center">mcode-suite</h1>
+
+<p align="center">
+  <img src="assets/plugins/sql.webp" width="72" alt="Plugin SQL">
+  <img src="assets/plugins/redis.webp" width="72" alt="Plugin Redis">
+  <img src="assets/plugins/docker.webp" width="72" alt="Plugin Docker">
+  <img src="assets/plugins/code-security.webp" width="72" alt="Plugin Code Security">
+</p>
+
+<p align="center"><strong>Quatro plugins de infraestrutura como plugins locais do DeepSeek Harness.</strong></p>
 
 Suíte de plugins do [DeepSeek Harness](https://github.com/DeepSeek-Harness) reunidos em um único repositório.
 
