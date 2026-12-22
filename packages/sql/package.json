@@ -65,7 +65,7 @@
     "dsh": ">=0.2.2-rc.3"
   },
   "dependencies": {
-    "mysql2": "^3.11.0",
+    "mysql2": "^3.25.0",
     "pg": "^8.23.0",
     "@stardustlc/dsh-updates": "0.2.11"
   },
